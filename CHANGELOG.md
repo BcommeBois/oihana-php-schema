@@ -8,6 +8,36 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-18** — **The media library as data: storages, catalogues, sizes, media properties** — feat(medias): the resources of a media library managed as data.
+  A media library whose storages and catalogues are written in a configuration file can only be changed by editing that
+  file and deploying it. Kept as documents instead, they are created, labelled, tuned and archived by a command or
+  through an API — and a client needs their shape, their write surface and what its caller may do with them.
+
+  - **`MediaStorage`** (`Intangible`) — where files are kept: `driver`, `root`, `cache`, `secret` (the name of the
+    setting holding the credentials, never the credentials), `minFreeBytes`, `alertFreeBytes`; as measured,
+    `totalBytes`, `freeBytes`, `usedBytes`, `mediaCount`; `catalogues`; `writes`, `can`.
+  - **`MediaCatalogue`** (`Collection`) — a collection of media sharing their rules: `mimeTypes`, `maxBytes`,
+    `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage` (a key, a projected array or a hydrated
+    `MediaStorage`), `trashDays`, `public`, `sizes`, `formats`, `quality`, `copies`, `order`; as measured, `usedBytes`,
+    `mediaCount`; `writes`, `can`.
+  - **`MediaSize`** (`StructuredValue`) — a named size of the copies: `name`, `width`, `height`, `fit`.
+  - **`MediaProperty`** (`Intangible`) — a property of a type of resource holding media: `resource`, `catalogues`,
+    `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData`.
+  - Storages and catalogues carry `color`, `protected` and `system` through `HasProtectedResource`, like the roles and
+    the permissions.
+  - **`writes` and `can` stay plain arrays**: `writes` (what a write honors, per verb then per field, the same for
+    everyone) speaks through the presence of its keys — an empty verb has no body, an empty map is a read-only
+    resource —, a meaning an object dropping its empty fields would lose; `can` (what this caller may do) is a map of
+    booleans. Same contract as `ThesaurusScheme::$writes`.
+  - **`constants\Write`** — the keys of a write descriptor (`TYPE`, `REQUIRED`, `ERASABLE`, `DEFAULT`), so a library
+    building a `writes` map needs no constant of its own.
+  - **Constants:** `constants\traits\medias\{MediaStorageTrait,MediaCatalogueTrait,MediaSizeTrait,MediaPropertyTrait}`,
+    gathered in `MediasTrait` and in `Oihana`.
+  - **Docs:** `wiki/{en,fr}/oihana/medias.md`, and the namespace in the indexes.
+  - **Tests:** `MediaStorageTest`, `MediaCatalogueTest`, `MediaSizeTest`, `MediaPropertyTest`, `WriteTest` — defaults,
+    constants and their aggregation, constructor, hydration of the storage, the sizes and the catalogues, an empty
+    `writes` kept, a `writes` map kept verbatim through `jsonSerialize()`.
+
 - **2026-11-06** — **The net buying price, in the buying unit** — feat(prices): the net buying price joins the buying chain.
   The net buying price was stated converted only (`BUYING_NET_CONVERTED`), while the buying chain that computes it —
   next to the discounted price, from the same supplier variations — speaks the buying unit, and hands its prices to

@@ -1,0 +1,195 @@
+<?php
+
+namespace xyz\oihana\schema\medias;
+
+use oihana\reflect\attributes\HydrateWith;
+
+use org\schema\creativeWork\Collection;
+
+use xyz\oihana\schema\auth\traits\HasProtectedResource;
+use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\traits\auth\ProtectedResourceTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
+
+/**
+ * A catalogue of a media library : a collection of media that share their rules, their storage and their rights.
+ *
+ * Its identity and its labels come from `Thing` (`name`, the handle ; `alternateName`, the label a reader sees, one by
+ * language ; `description`, `active`, `created`, `modified`) ; its protection flags from {@see HasProtectedResource}
+ * (`color`, `protected`, `system`).
+ *
+ * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`.
+ * - **Where and how long** : `storage` (a key, a projected array or a {@see MediaStorage}), `trashDays`.
+ * - **Who reads it** : `public`, whether a media may be read without a token once published.
+ * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
+ * - **Its display** : `order`.
+ * - **Its room, as measured** : `usedBytes`, `mediaCount`.
+ * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
+ *   {@see \xyz\oihana\schema\constants\Write}), the same for everyone ; `can`, what this caller may do.
+ *
+ * ### Example
+ * ```php
+ * use xyz\oihana\schema\medias\MediaCatalogue;
+ *
+ * $catalogue = new MediaCatalogue
+ * ([
+ *     'name'                       => 'posters' ,
+ *     'alternateName'              => [ 'en' => 'Posters' , 'fr' => 'Affiches' ] ,
+ *     MediaCatalogue::MIME_TYPES   => [ 'image/*' ] ,
+ *     MediaCatalogue::MAX_BYTES    => 20971520 ,
+ *     MediaCatalogue::STORAGE      => 'archive' ,
+ *     MediaCatalogue::PUBLIC       => true ,
+ *     MediaCatalogue::TRASH_DAYS   => 30 ,
+ *     MediaCatalogue::ORDER        => 2 ,
+ *     MediaCatalogue::CAN          => [ 'upload' => true , 'manage' => false ] ,
+ * ]);
+ * ```
+ *
+ * @see MediaSize
+ * @see MediaStorage
+ *
+ * @package xyz\oihana\schema\medias
+ * @category Medias
+ * @author  Marc Alcaraz (ekameleon)
+ * @since   1.5.0
+ */
+class MediaCatalogue extends Collection
+{
+    use HasProtectedResource   ,
+        MediaCatalogueTrait    ,
+        ProtectedResourceTrait ;
+
+    /**
+     * The @context of the json-ld representation of the thing.
+     */
+    public const string CONTEXT = Oihana::SCHEMA ;
+
+    /**
+     * What the caller may do with the catalogue, as a map of flags.
+     *
+     * @var array<string,bool>|null
+     */
+    public ?array $can ;
+
+    /**
+     * When the copies of the images are made : `demand` (by the first reader) or `upload` (after the sending).
+     *
+     * @var string|null
+     */
+    public ?string $copies ;
+
+    /**
+     * What a file the catalogue already holds does : `allow`, `refuse` or `reuse`.
+     *
+     * @var string|null
+     */
+    public ?string $duplicates ;
+
+    /**
+     * The formats of the copies, in the order the catalogue prefers them.
+     *
+     * @var array<string>|null
+     */
+    public ?array $formats ;
+
+    /**
+     * The largest file, in bytes.
+     *
+     * @var int|null
+     */
+    public ?int $maxBytes ;
+
+    /**
+     * The largest image, in pixels (width × height).
+     *
+     * @var int|null
+     */
+    public ?int $maxPixels ;
+
+    /**
+     * The bytes all the files of the catalogue may take, its trash included.
+     *
+     * @var int|null
+     */
+    public ?int $maxTotalBytes ;
+
+    /**
+     * The number of media of the catalogue.
+     *
+     * @var int|null
+     */
+    public ?int $mediaCount ;
+
+    /**
+     * The types of file the catalogue takes (`image/webp`, `image/*`, `application/pdf`…).
+     *
+     * @var array<string>|null
+     */
+    public ?array $mimeTypes ;
+
+    /**
+     * The display order of the catalogue.
+     *
+     * @var int|null
+     */
+    public ?int $order ;
+
+    /**
+     * What is kept of the data a photo tells of itself, a rule by data.
+     *
+     * @var array<string,string>|null
+     */
+    public ?array $photoData ;
+
+    /**
+     * Whether a media of the catalogue may be read without a token once published.
+     *
+     * @var bool|null
+     */
+    public ?bool $public ;
+
+    /**
+     * The quality of the copies, from 1 to 100.
+     *
+     * @var int|null
+     */
+    public ?int $quality ;
+
+    /**
+     * The named sizes of the copies of the images.
+     *
+     * @var array<MediaSize|array<mixed>>|null
+     */
+    #[ HydrateWith( MediaSize::class ) ]
+    public ?array $sizes ;
+
+    /**
+     * The storage that keeps the files the catalogue receives : a key, a projected array or a hydrated storage.
+     *
+     * @var string|array<mixed>|MediaStorage|null
+     */
+    #[ HydrateWith( MediaStorage::class ) ]
+    public null|string|array|MediaStorage $storage ;
+
+    /**
+     * The days a media thrown away stays in the trash before it is purged.
+     *
+     * @var int|null
+     */
+    public ?int $trashDays ;
+
+    /**
+     * The bytes the files of the catalogue take, its trash included.
+     *
+     * @var int|null
+     */
+    public ?int $usedBytes ;
+
+    /**
+     * The write surface of the catalogue : per HTTP verb, then per field, what a write honors. An empty map is a
+     * read-only catalogue.
+     *
+     * @var array<string,mixed>|null
+     */
+    public ?array $writes ;
+}
