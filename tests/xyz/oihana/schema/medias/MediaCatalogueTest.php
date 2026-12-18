@@ -39,6 +39,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertNull( $catalogue->sizes         ?? null );
         $this->assertNull( $catalogue->storage       ?? null );
         $this->assertNull( $catalogue->trashDays     ?? null );
+        $this->assertNull( $catalogue->unadmittedCount ?? null );
         $this->assertNull( $catalogue->usedBytes     ?? null );
         $this->assertNull( $catalogue->writes        ?? null );
     }
@@ -79,6 +80,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'storage'       , MediaCatalogue::STORAGE );
         $this->assertSame( 'system'        , MediaCatalogue::SYSTEM );
         $this->assertSame( 'trashDays'     , MediaCatalogue::TRASH_DAYS );
+        $this->assertSame( 'unadmittedCount' , MediaCatalogue::UNADMITTED_COUNT );
         $this->assertSame( 'usedBytes'     , MediaCatalogue::USED_BYTES );
         $this->assertSame( 'writes'        , MediaCatalogue::WRITES );
     }
@@ -198,6 +200,7 @@ class MediaCatalogueTest extends TestCase
             MediaCatalogue::QUALITY     => 80 ,
             MediaCatalogue::MEDIA_COUNT => 42 ,
             MediaCatalogue::USED_BYTES  => 1048576 ,
+            MediaCatalogue::UNADMITTED_COUNT => 3 ,
         ])->jsonSerialize();
 
         $this->assertSame( 'MediaCatalogue'            , $data[ Schema::AT_TYPE ] );
@@ -208,5 +211,6 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 80                          , $data[ MediaCatalogue::QUALITY ] );
         $this->assertSame( 42                          , $data[ MediaCatalogue::MEDIA_COUNT ] );
         $this->assertSame( 1048576                     , $data[ MediaCatalogue::USED_BYTES ] );
+        $this->assertSame( 3                           , $data[ MediaCatalogue::UNADMITTED_COUNT ] );
     }
 }

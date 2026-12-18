@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ## [Unreleased]
 
+### Added
+
+- **2026-12-18** — **A catalogue counts the media its types no longer take** — feat(medias): a catalogue tells how many of its media it no longer takes.
+  A type removed from the rules of a catalogue leaves its media there : they are still read and still linked, but a
+  client could not tell how many are left to move, throw away, or take again.
+
+  - **`MediaCatalogue::$unadmittedCount`** (`UNADMITTED_COUNT`) — as measured, beside `mediaCount` : the media of the
+    catalogue whose type it no longer takes, out of the trash.
+
 ## [1.5.0] - 2026-12-18
 
 What this version brings, in short :

@@ -195,6 +195,17 @@ trait MediaCatalogueTrait
     const string TRASH_DAYS = 'trashDays' ;
 
     /**
+     * The number of media of the catalogue whose type it no longer takes, out of the trash.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $unadmittedCount ;
+     * ```
+     */
+    const string UNADMITTED_COUNT = 'unadmittedCount' ;
+
+    /**
      * The bytes the files of the resource take.
      *
      * Related model property:

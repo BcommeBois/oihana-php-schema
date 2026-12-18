@@ -23,7 +23,7 @@ use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
  * - **Who reads it** : `public`, whether a media may be read without a token once published.
  * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
  * - **Its display** : `order`.
- * - **Its room, as measured** : `usedBytes`, `mediaCount`.
+ * - **Its room, as measured** : `usedBytes`, `mediaCount` ; `unadmittedCount`, the media its types no longer take.
  * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
  *   {@see \xyz\oihana\schema\constants\Write}), the same for everyone ; `can`, what this caller may do.
  *
@@ -177,6 +177,14 @@ class MediaCatalogue extends Collection
      * @var int|null
      */
     public ?int $trashDays ;
+
+    /**
+     * The number of media of the catalogue whose type it no longer takes, out of the trash : a type removed from its
+     * rules leaves them there, to be moved, thrown away, or taken again.
+     *
+     * @var int|null
+     */
+    public ?int $unadmittedCount ;
 
     /**
      * The bytes the files of the catalogue take, its trash included.
