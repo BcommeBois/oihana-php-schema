@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-18
+
+What this version brings, in short :
+
+- **A media library described as data** — the new `xyz\oihana\schema\medias` namespace : `MediaStorage`,
+  `MediaCatalogue`, `MediaSize`, `MediaProperty`, and `constants\Write`, the keys of a write surface.
+- **The write surface of a registry** — `ThesaurusScheme` gains `writes` (per verb, then per field) and `termType`.
+- **Business documents that say more about their lines** — the delivery note and the order of a line, its cost and
+  purchase prices, the price components the document prints, what is left to pay on an invoice, what became of a
+  mirrored document in its source, `datePublished`, the `RECEIVED` status, `QuantityOrigin`.
+- **Buying prices in the unit of the selling tariff** — `PriceType::BUYING_NET`, `BUYING_DISCOUNTED_CONVERTED`.
+- **Meetings** — the `xyz\oihana\schema\appointments` namespace (`Appointment`, `MeetingReport`, `FollowUp`), the
+  availability of an account, `PlanAction::$scheduledTime`.
+- **Statistics** — `StatisticsSummary`, `SellerStatistics`, `SalesObjectives`, the receivables of a customer, the
+  cost of what was delivered and not invoiced.
+- **Products** — `ApplicableResource` and `Product::$hasApplicableResource`.
+- **Hydration** — every class union also accepts `array`, a list of bare references survives the way back in, each
+  party of a document is read back as the class that names it, `termClassOf()`.
+
+⚠️ **Breaking** — read the entries marked so before upgrading : a meeting is one `Appointment` (`CustomerAppointment`
+and `InternalMeeting` removed, its counterpart keyed `about`, `assignedCompany` removed), `choise` is spelled `choice`
+without an alias, and `CreativeWork::$author` changed its declared type.
+
 ### Added
 
 - **2026-12-18** — **The media library as data: storages, catalogues, sizes, media properties** — feat(medias): the resources of a media library managed as data.
