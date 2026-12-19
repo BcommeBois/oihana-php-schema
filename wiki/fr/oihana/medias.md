@@ -76,8 +76,8 @@ Un stockage et un catalogue portent deux cartes, servies à côté de la ressour
 
 | Classe | Parent | Rôle |
 |---|---|---|
-| `MediaStorage`   | `Intangible`      | Où les fichiers sont gardés : `driver`, `root`, `cache`, `secret` (le **nom** du réglage qui porte les accès, jamais les accès eux-mêmes), `minFreeBytes`, `alertFreeBytes` ; mesurés, `totalBytes`, `freeBytes`, `usedBytes`, `mediaCount` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
-| `MediaCatalogue` | `Collection`      | Un ensemble de médias aux règles communes : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage`, `trashDays`, `public`, `sizes`, `formats`, `quality`, `copies`, `order` ; mesurés, `usedBytes`, `mediaCount` ; `writes`, `can` ; `color`, `protected`, `system`. |
+| `MediaStorage`   | `Intangible`      | Où les fichiers sont gardés : `driver`, `root`, `cache`, `secret` (le **nom** du réglage qui porte les accès, jamais les accès eux-mêmes), `minFreeBytes`, `alertFreeBytes` ; mesurés, `totalBytes`, `freeBytes`, `usedBytes` (corbeille comprise), `mediaCount` (hors corbeille), `trashCount`, `trashBytes` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
+| `MediaCatalogue` | `Collection`      | Un ensemble de médias aux règles communes : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage`, `trashDays`, `public`, `sizes`, `formats`, `quality`, `copies`, `order` ; mesurés, `usedBytes` (corbeille comprise), `mediaCount` (hors corbeille), `trashCount`, `trashBytes`, `unadmittedCount` ; `writes`, `can` ; `color`, `protected`, `system`. |
 | `MediaSize`      | `StructuredValue` | Une taille nommée des copies : `name`, `width`, `height`, `fit`. |
 | `MediaProperty`  | `Intangible`      | Une propriété qui porte des médias : `resource`, `catalogues`, `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData`. |
 

@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-19** — **A catalogue and a storage count their trash** — feat(medias): a catalogue and a storage count their trash.
+  A media thrown away stays in its catalogue until it is purged : a count that took it in announced media a listing
+  of the catalogue no longer shows, and nothing told what purging the trash would free.
+
+  - **`trashCount`** (`TRASH_COUNT`) and **`trashBytes`** (`TRASH_BYTES`) on `MediaCatalogue` and `MediaStorage` — as
+    measured : the media in the trash, and the bytes their files take.
+  - **`HasMediaUsage`** (`xyz\oihana\schema\medias\traits`) and **`MediaUsageTrait`** (its constants) — the four
+    measures of the room of a catalogue or a storage, `mediaCount`, `trashCount`, `trashBytes`, `usedBytes`, are written
+    once and shared by the two classes. `MediaCatalogueTrait` and `MediaStorageTrait` use `MediaUsageTrait` : their
+    constants, and those of `Oihana`, answer as before.
+  - **`mediaCount`** is now read out of the trash, on both : the media a listing shows. **`usedBytes`** keeps the trash,
+    the room the files take until they are purged. Only the documentation of the two fields changes ; the wiki
+    (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-18** — **A catalogue counts the media its types no longer take** — feat(medias): a catalogue tells how many of its media it no longer takes.
   A type removed from the rules of a catalogue leaves its media there : they are still read and still linked, but a
   client could not tell how many are left to move, throw away, or take again.

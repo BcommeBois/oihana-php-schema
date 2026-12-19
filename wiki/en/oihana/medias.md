@@ -76,8 +76,8 @@ A storage and a catalogue carry two maps, served beside the resource, and kept a
 
 | Class | Parent | Role |
 |---|---|---|
-| `MediaStorage`   | `Intangible`      | Where files are kept : `driver`, `root`, `cache`, `secret` (the **name** of the setting holding the credentials, never the credentials), `minFreeBytes`, `alertFreeBytes` ; as measured, `totalBytes`, `freeBytes`, `usedBytes`, `mediaCount` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
-| `MediaCatalogue` | `Collection`      | A collection of media with shared rules : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage`, `trashDays`, `public`, `sizes`, `formats`, `quality`, `copies`, `order` ; as measured, `usedBytes`, `mediaCount` ; `writes`, `can` ; `color`, `protected`, `system`. |
+| `MediaStorage`   | `Intangible`      | Where files are kept : `driver`, `root`, `cache`, `secret` (the **name** of the setting holding the credentials, never the credentials), `minFreeBytes`, `alertFreeBytes` ; as measured, `totalBytes`, `freeBytes`, `usedBytes` (the trash included), `mediaCount` (out of the trash), `trashCount`, `trashBytes` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
+| `MediaCatalogue` | `Collection`      | A collection of media with shared rules : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage`, `trashDays`, `public`, `sizes`, `formats`, `quality`, `copies`, `order` ; as measured, `usedBytes` (the trash included), `mediaCount` (out of the trash), `trashCount`, `trashBytes`, `unadmittedCount` ; `writes`, `can` ; `color`, `protected`, `system`. |
 | `MediaSize`      | `StructuredValue` | A named size of the copies : `name`, `width`, `height`, `fit`. |
 | `MediaProperty`  | `Intangible`      | A property holding media : `resource`, `catalogues`, `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData`. |
 

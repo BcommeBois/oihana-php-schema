@@ -8,6 +8,8 @@ namespace xyz\oihana\schema\constants\traits\medias;
  * Aggregated, through {@see \xyz\oihana\schema\constants\traits\MediasTrait}, into the global
  * {@see \xyz\oihana\schema\constants\Oihana} constants class.
  *
+ * The measures of its room (`mediaCount`, `trashCount`, `trashBytes`, `usedBytes`) come from {@see MediaUsageTrait}.
+ *
  * ```php
  * $storage[ MediaStorageTrait::DRIVER ] = 'disk' ;
  * ```
@@ -18,6 +20,8 @@ namespace xyz\oihana\schema\constants\traits\medias;
  */
 trait MediaStorageTrait
 {
+    use MediaUsageTrait ;
+
     /**
      * The free room, in bytes, under which the storage raises an alert.
      *
@@ -85,17 +89,6 @@ trait MediaStorageTrait
     const string FREE_BYTES = 'freeBytes' ;
 
     /**
-     * The number of media whose files the resource holds.
-     *
-     * Related model property:
-     *
-     * ```php
-     * public ?int $mediaCount ;
-     * ```
-     */
-    const string MEDIA_COUNT = 'mediaCount' ;
-
-    /**
      * The free room, in bytes, the storage always keeps : no file enters when it would leave less.
      *
      * Related model property:
@@ -138,17 +131,6 @@ trait MediaStorageTrait
      * ```
      */
     const string TOTAL_BYTES = 'totalBytes' ;
-
-    /**
-     * The bytes the files of the resource take.
-     *
-     * Related model property:
-     *
-     * ```php
-     * public ?int $usedBytes ;
-     * ```
-     */
-    const string USED_BYTES = 'usedBytes' ;
 
     /**
      * The write surface of the resource : per HTTP verb, then per field, what a write honors.

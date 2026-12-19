@@ -10,6 +10,7 @@ use xyz\oihana\schema\auth\traits\HasProtectedResource;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\auth\ProtectedResourceTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaStorageTrait;
+use xyz\oihana\schema\medias\traits\HasMediaUsage;
 
 /**
  * A storage of a media library : where the files of its catalogues are kept, by a driver.
@@ -20,7 +21,8 @@ use xyz\oihana\schema\constants\traits\medias\MediaStorageTrait;
  * - **Where** : `driver`, `root`, `cache` (the root of the copies). A storage reached through credentials names, in
  *   `secret`, the setting that holds them — never the credentials themselves.
  * - **Its room** : `minFreeBytes`, kept free whatever happens, and `alertFreeBytes`, under which it raises an alert ;
- *   and, as measured, `totalBytes`, `freeBytes`, `usedBytes`, `mediaCount`.
+ *   and, as measured, `totalBytes`, `freeBytes` ; `usedBytes`, `mediaCount`, `trashCount`, `trashBytes` from
+ *   {@see HasMediaUsage}.
  * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
  *   {@see \xyz\oihana\schema\constants\Write}), the same for everyone ; `can`, what this caller may do.
  *
@@ -50,7 +52,8 @@ use xyz\oihana\schema\constants\traits\medias\MediaStorageTrait;
  */
 class MediaStorage extends Intangible
 {
-    use HasProtectedResource   ,
+    use HasMediaUsage          ,
+        HasProtectedResource   ,
         MediaStorageTrait      ,
         ProtectedResourceTrait ;
 
@@ -103,13 +106,6 @@ class MediaStorage extends Intangible
     public ?int $freeBytes ;
 
     /**
-     * The number of media whose files the storage holds.
-     *
-     * @var int|null
-     */
-    public ?int $mediaCount ;
-
-    /**
      * The free room, in bytes, the storage always keeps : no file enters when it would leave less.
      *
      * @var int|null
@@ -136,13 +132,6 @@ class MediaStorage extends Intangible
      * @var int|null
      */
     public ?int $totalBytes ;
-
-    /**
-     * The bytes the files of the storage take.
-     *
-     * @var int|null
-     */
-    public ?int $usedBytes ;
 
     /**
      * The write surface of the storage : per HTTP verb, then per field, what a write honors. An empty map is a

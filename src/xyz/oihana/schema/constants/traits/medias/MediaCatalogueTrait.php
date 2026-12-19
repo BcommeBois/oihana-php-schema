@@ -8,6 +8,8 @@ namespace xyz\oihana\schema\constants\traits\medias;
  * Aggregated, through {@see \xyz\oihana\schema\constants\traits\MediasTrait}, into the global
  * {@see \xyz\oihana\schema\constants\Oihana} constants class.
  *
+ * The measures of its room (`mediaCount`, `trashCount`, `trashBytes`, `usedBytes`) come from {@see MediaUsageTrait}.
+ *
  * ```php
  * $catalogue[ MediaCatalogueTrait::TRASH_DAYS ] = 30 ;
  * ```
@@ -18,6 +20,8 @@ namespace xyz\oihana\schema\constants\traits\medias;
  */
 trait MediaCatalogueTrait
 {
+    use MediaUsageTrait ;
+
     /**
      * What the caller may do with the resource, as a map of flags.
      *
@@ -94,17 +98,6 @@ trait MediaCatalogueTrait
      * ```
      */
     const string MAX_TOTAL_BYTES = 'maxTotalBytes' ;
-
-    /**
-     * The number of media whose files the resource holds.
-     *
-     * Related model property:
-     *
-     * ```php
-     * public ?int $mediaCount ;
-     * ```
-     */
-    const string MEDIA_COUNT = 'mediaCount' ;
 
     /**
      * The types of file the resource takes (`image/webp`, `image/*`, `application/pdf`…).
@@ -204,17 +197,6 @@ trait MediaCatalogueTrait
      * ```
      */
     const string UNADMITTED_COUNT = 'unadmittedCount' ;
-
-    /**
-     * The bytes the files of the resource take.
-     *
-     * Related model property:
-     *
-     * ```php
-     * public ?int $usedBytes ;
-     * ```
-     */
-    const string USED_BYTES = 'usedBytes' ;
 
     /**
      * The write surface of the resource : per HTTP verb, then per field, what a write honors.

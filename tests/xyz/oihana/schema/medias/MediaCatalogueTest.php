@@ -38,6 +38,8 @@ class MediaCatalogueTest extends TestCase
         $this->assertNull( $catalogue->quality       ?? null );
         $this->assertNull( $catalogue->sizes         ?? null );
         $this->assertNull( $catalogue->storage       ?? null );
+        $this->assertNull( $catalogue->trashBytes    ?? null );
+        $this->assertNull( $catalogue->trashCount    ?? null );
         $this->assertNull( $catalogue->trashDays     ?? null );
         $this->assertNull( $catalogue->unadmittedCount ?? null );
         $this->assertNull( $catalogue->usedBytes     ?? null );
@@ -79,6 +81,8 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'sizes'         , MediaCatalogue::SIZES );
         $this->assertSame( 'storage'       , MediaCatalogue::STORAGE );
         $this->assertSame( 'system'        , MediaCatalogue::SYSTEM );
+        $this->assertSame( 'trashBytes'    , MediaCatalogue::TRASH_BYTES );
+        $this->assertSame( 'trashCount'    , MediaCatalogue::TRASH_COUNT );
         $this->assertSame( 'trashDays'     , MediaCatalogue::TRASH_DAYS );
         $this->assertSame( 'unadmittedCount' , MediaCatalogue::UNADMITTED_COUNT );
         $this->assertSame( 'usedBytes'     , MediaCatalogue::USED_BYTES );
@@ -201,6 +205,8 @@ class MediaCatalogueTest extends TestCase
             MediaCatalogue::MEDIA_COUNT => 42 ,
             MediaCatalogue::USED_BYTES  => 1048576 ,
             MediaCatalogue::UNADMITTED_COUNT => 3 ,
+            MediaCatalogue::TRASH_COUNT => 5 ,
+            MediaCatalogue::TRASH_BYTES => 524288 ,
         ])->jsonSerialize();
 
         $this->assertSame( 'MediaCatalogue'            , $data[ Schema::AT_TYPE ] );
@@ -212,5 +218,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 42                          , $data[ MediaCatalogue::MEDIA_COUNT ] );
         $this->assertSame( 1048576                     , $data[ MediaCatalogue::USED_BYTES ] );
         $this->assertSame( 3                           , $data[ MediaCatalogue::UNADMITTED_COUNT ] );
+        $this->assertSame( 5                           , $data[ MediaCatalogue::TRASH_COUNT ] );
+        $this->assertSame( 524288                      , $data[ MediaCatalogue::TRASH_BYTES ] );
     }
 }

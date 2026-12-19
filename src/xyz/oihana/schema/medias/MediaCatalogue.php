@@ -10,6 +10,7 @@ use xyz\oihana\schema\auth\traits\HasProtectedResource;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\auth\ProtectedResourceTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
+use xyz\oihana\schema\medias\traits\HasMediaUsage;
 
 /**
  * A catalogue of a media library : a collection of media that share their rules, their storage and their rights.
@@ -23,7 +24,8 @@ use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
  * - **Who reads it** : `public`, whether a media may be read without a token once published.
  * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
  * - **Its display** : `order`.
- * - **Its room, as measured** : `usedBytes`, `mediaCount` ; `unadmittedCount`, the media its types no longer take.
+ * - **Its room, as measured** : `usedBytes`, `mediaCount`, `trashCount`, `trashBytes` from {@see HasMediaUsage} ;
+ *   `unadmittedCount`, the media its types no longer take.
  * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
  *   {@see \xyz\oihana\schema\constants\Write}), the same for everyone ; `can`, what this caller may do.
  *
@@ -55,7 +57,8 @@ use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
  */
 class MediaCatalogue extends Collection
 {
-    use HasProtectedResource   ,
+    use HasMediaUsage          ,
+        HasProtectedResource   ,
         MediaCatalogueTrait    ,
         ProtectedResourceTrait ;
 
@@ -112,13 +115,6 @@ class MediaCatalogue extends Collection
      * @var int|null
      */
     public ?int $maxTotalBytes ;
-
-    /**
-     * The number of media of the catalogue.
-     *
-     * @var int|null
-     */
-    public ?int $mediaCount ;
 
     /**
      * The types of file the catalogue takes (`image/webp`, `image/*`, `application/pdf`…).
@@ -185,13 +181,6 @@ class MediaCatalogue extends Collection
      * @var int|null
      */
     public ?int $unadmittedCount ;
-
-    /**
-     * The bytes the files of the catalogue take, its trash included.
-     *
-     * @var int|null
-     */
-    public ?int $usedBytes ;
 
     /**
      * The write surface of the catalogue : per HTTP verb, then per field, what a write honors. An empty map is a
