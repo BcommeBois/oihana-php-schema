@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-21** — **A catalogue may let a link out to one person only** — docs(medias): tell the two kinds of link a catalogue lets out.
+  `MediaCatalogue::$security` named one way out, `link`. Its documentation now names `code` too : a share link made for one
+  person, who opens it with a code sent to his email address. Only the documentation changes ; the wiki
+  (`wiki/{fr,en}/oihana/medias.md`) says what each one opens.
+
 - **2026-12-21** — **A catalogue tells what of it may leave** — feat(medias): a catalogue tells what may reach someone without an account.
   A media library may share a folder or a file with someone who has no account, catalogue by catalogue : nothing told a
   client which ones let it.

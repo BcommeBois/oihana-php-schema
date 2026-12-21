@@ -153,8 +153,11 @@ class MediaCatalogue extends Collection
     public ?int $quality ;
 
     /**
-     * What of the catalogue may reach someone without an account : `external`, the ways out it lets (`link`), none in an
-     * empty list ; `maxExpires`, the most days such a share lasts, null when the catalogue does not shorten it.
+     * What of the catalogue may reach someone without an account :
+     *
+     * - `external`, the ways out it lets, none in an empty list : `link`, a share link opened by whoever holds its address ;
+     *   `code`, a share link made for one person, who opens it with a code sent to his email address ;
+     * - `maxExpires`, the most days such a share lasts, null when the catalogue does not shorten it.
      *
      * @var array{external?: list<string>, maxExpires?: int|null}|null
      */
