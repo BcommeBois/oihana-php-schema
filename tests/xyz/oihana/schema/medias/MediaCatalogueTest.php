@@ -197,14 +197,14 @@ class MediaCatalogueTest extends TestCase
     }
 
     /**
-     * The security goes through whole : an empty list and a null are said, not dropped.
+     * The security goes through whole : an empty list, a null and a false are said, not dropped.
      *
      * @throws ReflectionException
      */
     public function testSecurityIsServedWhole(): void
     {
-        $open   = [ 'external' => [ 'link' ] , 'maxExpires' => 15   ];
-        $closed = [ 'external' => []         , 'maxExpires' => null ];
+        $open   = [ 'external' => [ 'link' , 'code' , 'closed' ] , 'maxExpires' => 15   , 'notifyManagers' => true  ];
+        $closed = [ 'external' => []                             , 'maxExpires' => null , 'notifyManagers' => false ];
 
         foreach ( [ $open , $closed ] as $security )
         {

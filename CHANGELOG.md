@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-21** — **A catalogue may let a link out to a closed folder** — docs(medias): tell the links a catalogue lets out to a closed folder.
+  A closed folder is read only by the people it is shared with. A catalogue may now let a personal link open one.
+
+  - **`MediaCatalogue::$security`** — `external` takes a third value, `closed` : a share link made for one person, to a closed
+    folder. Neither `link` nor `code` lets such a link out.
+  - A third key, `notifyManagers` : whether the other people who manage the folder receive an email when one of them makes a
+    link to it, or resumes one. It is false by default.
+
+  Only the documentation and the type of the property change ; the wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-21** — **A catalogue may let a link out to one person only** — docs(medias): tell the two kinds of link a catalogue lets out.
   `MediaCatalogue::$security` named one way out, `link`. Its documentation now names `code` too : a share link made for one
   person, who opens it with a code sent to his email address. Only the documentation changes ; the wiki
