@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-21** — **A user tells the permissions he inherits** — feat(auth): a user tells the permissions he inherits.
+  When a role inherits from another one, the permissions of the latter appear neither in the `permissions` of the user nor
+  in those of his roles : a client that builds its menu from them hid what the user may in fact open.
+
+  - **`User::$inheritedPermissions`** (`INHERITED_PERMISSIONS`) — a list of `Permission`, apart from `permissions` :
+    computed when the user is read, never stored ; null when the reader does not tell them.
+    The wiki (`wiki/{fr,en}/oihana/auth.md`) says it.
+
 - **2026-12-19** — **A catalogue and a storage count their trash** — feat(medias): a catalogue and a storage count their trash.
   A media thrown away stays in its catalogue until it is purged : a count that took it in announced media a listing
   of the catalogue no longer shows, and nothing told what purging the trash would free.

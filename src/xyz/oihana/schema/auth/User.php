@@ -118,6 +118,20 @@ class User extends Person
     public array|null $identities ;
 
     /**
+     * The permissions this user receives through the inheritance of his roles
+     * — a role every other role inherits from, for example — and that neither
+     * his roles nor himself hold on their own : {@see User::$permissions} and
+     * the permissions of {@see User::$roles} do not show them.
+     *
+     * Computed when the user is read, never stored. Null when the reader does
+     * not tell them, empty when nothing is inherited.
+     *
+     * @var array<Permission>|null
+     */
+    #[HydrateWith( Permission::class ) ]
+    public array|null $inheritedPermissions ;
+
+    /**
      * The materialized status of the latest invitation associated with this
      * user. Used by the admin UI to filter and display lifecycle state
      * without querying the `invitations` collection. Maintained by the

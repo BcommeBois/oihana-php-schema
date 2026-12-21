@@ -21,6 +21,7 @@ class UserTraitTest extends TestCase
             'COLOR'                         => 'color' ,
             'DEVICES'                       => 'devices' ,
             'FIRST_LOGIN_AT'                => 'firstLoginAt' ,
+            'INHERITED_PERMISSIONS'         => 'inheritedPermissions' ,
             'INVITATION_STATUS'             => 'invitationStatus' ,
             'LAST_LOGIN'                    => 'lastLogin' ,
             'LOGINS_COUNT'                  => 'loginsCount' ,

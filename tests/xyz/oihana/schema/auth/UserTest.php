@@ -15,6 +15,7 @@ use xyz\oihana\schema\auth\Permission;
 use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\auth\User;
 use xyz\oihana\schema\business\BusinessIdentity;
+use xyz\oihana\schema\constants\Oihana;
 
 class UserTest extends TestCase
 {
@@ -30,6 +31,7 @@ class UserTest extends TestCase
         $this->assertNull( $user->devices           ?? null );
         $this->assertNull( $user->firstLoginAt      ?? null );
         $this->assertNull( $user->identities        ?? null );
+        $this->assertNull( $user->inheritedPermissions ?? null );
         $this->assertNull( $user->lastLogin         ?? null );
         $this->assertNull( $user->loginsCount       ?? null );
         $this->assertNull( $user->maxLevel          ?? null );
@@ -156,6 +158,25 @@ class UserTest extends TestCase
         $this->assertContainsOnlyInstancesOf( BusinessIdentity::class , $user->identities );
         $this->assertCount( 2 , $user->identities );
         $this->assertTrue( $user->identities[ 0 ]->isType( 'Seller' ) );
+    }
+
+    /**
+     * @throws ReflectionException
+     */
+    public function testInheritedPermissionsStandApartFromTheOwnOnes(): void
+    {
+        $user = new Reflection()->hydrate
+        (
+            [
+                Oihana::PERMISSIONS           => [ [ Oihana::SUBJECT => 'articles:update' ] ] ,
+                Oihana::INHERITED_PERMISSIONS => [ [ Oihana::SUBJECT => 'articles:list' ] , [ Oihana::SUBJECT => 'articles:get' ] ] ,
+            ] ,
+            User::class
+        ) ;
+
+        $this->assertContainsOnlyInstancesOf( Permission::class , $user->inheritedPermissions );
+        $this->assertSame( [ 'articles:list' , 'articles:get' ] , array_column( $user->inheritedPermissions , Oihana::SUBJECT ) );
+        $this->assertSame( [ 'articles:update' ] , array_column( $user->permissions , Oihana::SUBJECT ) );
     }
 
     public function testIdentitiesBySubjectTypeFilters(): void

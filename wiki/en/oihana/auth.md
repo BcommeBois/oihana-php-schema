@@ -55,7 +55,7 @@ echo json_encode( $application , JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 
 | Class            | Role                                                                                                  |
 |------------------|-------------------------------------------------------------------------------------------------------|
-| `User`           | Authenticated user — extends `org\schema\Person`, adds activation, login counters, pending-email workflow, blocked-for scope, tokens-invalid-before cutoff, metadata, devices and its **availability** (see below). |
+| `User`           | Authenticated user — extends `org\schema\Person`, adds activation, login counters, pending-email workflow, blocked-for scope, tokens-invalid-before cutoff, metadata, devices, the permissions it inherits through its roles (`inheritedPermissions`) and its **availability** (see below). |
 | `Invitation`     | Extends Schema.org `InviteAction` — email invitation lifecycle (pending / accepted / cancelled / expired / revoked). |
 | `PasswordReset`  | Extends Schema.org `UpdateAction` — password-reset workflow (token hash, redirect URL, sent timestamp, status). |
 | `Session`        | Active connection record — IP, user-agent, token hash, expiration, revocation reason. |

@@ -149,6 +149,20 @@ trait UserTrait
     const string IDENTITIES = 'identities' ;
 
     /**
+     * Permissions the user receives through the inheritance of the roles,
+     * which neither the roles nor the user hold on their own.
+     *
+     * Computed when the user is read, never stored.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public array|null $inheritedPermissions ;
+     * ```
+     */
+    const string INHERITED_PERMISSIONS = 'inheritedPermissions' ;
+
+    /**
      * Materialized lifecycle status of the latest invitation associated
      * with the user.
      *
