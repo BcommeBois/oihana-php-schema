@@ -23,27 +23,28 @@ class MediaCatalogueTest extends TestCase
     {
         $catalogue = new MediaCatalogue();
 
-        $this->assertNull( $catalogue->can           ?? null );
-        $this->assertNull( $catalogue->copies        ?? null );
-        $this->assertNull( $catalogue->duplicates    ?? null );
-        $this->assertNull( $catalogue->formats       ?? null );
-        $this->assertNull( $catalogue->maxBytes      ?? null );
-        $this->assertNull( $catalogue->maxPixels     ?? null );
-        $this->assertNull( $catalogue->maxTotalBytes ?? null );
-        $this->assertNull( $catalogue->mediaCount    ?? null );
-        $this->assertNull( $catalogue->mimeTypes     ?? null );
-        $this->assertNull( $catalogue->order         ?? null );
-        $this->assertNull( $catalogue->photoData     ?? null );
-        $this->assertNull( $catalogue->public        ?? null );
-        $this->assertNull( $catalogue->quality       ?? null );
-        $this->assertNull( $catalogue->sizes         ?? null );
-        $this->assertNull( $catalogue->storage       ?? null );
-        $this->assertNull( $catalogue->trashBytes    ?? null );
-        $this->assertNull( $catalogue->trashCount    ?? null );
-        $this->assertNull( $catalogue->trashDays     ?? null );
+        $this->assertNull( $catalogue->can             ?? null );
+        $this->assertNull( $catalogue->copies          ?? null );
+        $this->assertNull( $catalogue->duplicates      ?? null );
+        $this->assertNull( $catalogue->formats         ?? null );
+        $this->assertNull( $catalogue->maxBytes        ?? null );
+        $this->assertNull( $catalogue->maxPixels       ?? null );
+        $this->assertNull( $catalogue->maxTotalBytes   ?? null );
+        $this->assertNull( $catalogue->mediaCount      ?? null );
+        $this->assertNull( $catalogue->mimeTypes       ?? null );
+        $this->assertNull( $catalogue->order           ?? null );
+        $this->assertNull( $catalogue->photoData       ?? null );
+        $this->assertNull( $catalogue->public          ?? null );
+        $this->assertNull( $catalogue->quality         ?? null );
+        $this->assertNull( $catalogue->security        ?? null );
+        $this->assertNull( $catalogue->sizes           ?? null );
+        $this->assertNull( $catalogue->storage         ?? null );
+        $this->assertNull( $catalogue->trashBytes      ?? null );
+        $this->assertNull( $catalogue->trashCount      ?? null );
+        $this->assertNull( $catalogue->trashDays       ?? null );
         $this->assertNull( $catalogue->unadmittedCount ?? null );
-        $this->assertNull( $catalogue->usedBytes     ?? null );
-        $this->assertNull( $catalogue->writes        ?? null );
+        $this->assertNull( $catalogue->usedBytes       ?? null );
+        $this->assertNull( $catalogue->writes          ?? null );
     }
 
     public function testIsCollection(): void
@@ -63,30 +64,31 @@ class MediaCatalogueTest extends TestCase
 
     public function testConstants(): void
     {
-        $this->assertSame( 'can'           , MediaCatalogue::CAN );
-        $this->assertSame( 'color'         , MediaCatalogue::COLOR );
-        $this->assertSame( 'copies'        , MediaCatalogue::COPIES );
-        $this->assertSame( 'duplicates'    , MediaCatalogue::DUPLICATES );
-        $this->assertSame( 'formats'       , MediaCatalogue::FORMATS );
-        $this->assertSame( 'maxBytes'      , MediaCatalogue::MAX_BYTES );
-        $this->assertSame( 'maxPixels'     , MediaCatalogue::MAX_PIXELS );
-        $this->assertSame( 'maxTotalBytes' , MediaCatalogue::MAX_TOTAL_BYTES );
-        $this->assertSame( 'mediaCount'    , MediaCatalogue::MEDIA_COUNT );
-        $this->assertSame( 'mimeTypes'     , MediaCatalogue::MIME_TYPES );
-        $this->assertSame( 'order'         , MediaCatalogue::ORDER );
-        $this->assertSame( 'photoData'     , MediaCatalogue::PHOTO_DATA );
-        $this->assertSame( 'protected'     , MediaCatalogue::PROTECTED );
-        $this->assertSame( 'public'        , MediaCatalogue::PUBLIC );
-        $this->assertSame( 'quality'       , MediaCatalogue::QUALITY );
-        $this->assertSame( 'sizes'         , MediaCatalogue::SIZES );
-        $this->assertSame( 'storage'       , MediaCatalogue::STORAGE );
-        $this->assertSame( 'system'        , MediaCatalogue::SYSTEM );
-        $this->assertSame( 'trashBytes'    , MediaCatalogue::TRASH_BYTES );
-        $this->assertSame( 'trashCount'    , MediaCatalogue::TRASH_COUNT );
-        $this->assertSame( 'trashDays'     , MediaCatalogue::TRASH_DAYS );
+        $this->assertSame( 'can'             , MediaCatalogue::CAN );
+        $this->assertSame( 'color'           , MediaCatalogue::COLOR );
+        $this->assertSame( 'copies'          , MediaCatalogue::COPIES );
+        $this->assertSame( 'duplicates'      , MediaCatalogue::DUPLICATES );
+        $this->assertSame( 'formats'         , MediaCatalogue::FORMATS );
+        $this->assertSame( 'maxBytes'        , MediaCatalogue::MAX_BYTES );
+        $this->assertSame( 'maxPixels'       , MediaCatalogue::MAX_PIXELS );
+        $this->assertSame( 'maxTotalBytes'   , MediaCatalogue::MAX_TOTAL_BYTES );
+        $this->assertSame( 'mediaCount'      , MediaCatalogue::MEDIA_COUNT );
+        $this->assertSame( 'mimeTypes'       , MediaCatalogue::MIME_TYPES );
+        $this->assertSame( 'order'           , MediaCatalogue::ORDER );
+        $this->assertSame( 'photoData'       , MediaCatalogue::PHOTO_DATA );
+        $this->assertSame( 'protected'       , MediaCatalogue::PROTECTED );
+        $this->assertSame( 'public'          , MediaCatalogue::PUBLIC );
+        $this->assertSame( 'quality'         , MediaCatalogue::QUALITY );
+        $this->assertSame( 'security'        , MediaCatalogue::SECURITY );
+        $this->assertSame( 'sizes'           , MediaCatalogue::SIZES );
+        $this->assertSame( 'storage'         , MediaCatalogue::STORAGE );
+        $this->assertSame( 'system'          , MediaCatalogue::SYSTEM );
+        $this->assertSame( 'trashBytes'      , MediaCatalogue::TRASH_BYTES );
+        $this->assertSame( 'trashCount'      , MediaCatalogue::TRASH_COUNT );
+        $this->assertSame( 'trashDays'       , MediaCatalogue::TRASH_DAYS );
         $this->assertSame( 'unadmittedCount' , MediaCatalogue::UNADMITTED_COUNT );
-        $this->assertSame( 'usedBytes'     , MediaCatalogue::USED_BYTES );
-        $this->assertSame( 'writes'        , MediaCatalogue::WRITES );
+        $this->assertSame( 'usedBytes'       , MediaCatalogue::USED_BYTES );
+        $this->assertSame( 'writes'          , MediaCatalogue::WRITES );
     }
 
     public function testConstantsAggregatedIntoOihana(): void
@@ -95,6 +97,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'duplicates'    , Oihana::DUPLICATES );
         $this->assertSame( 'maxTotalBytes' , Oihana::MAX_TOTAL_BYTES );
         $this->assertSame( 'mimeTypes'     , Oihana::MIME_TYPES );
+        $this->assertSame( 'security'      , Oihana::SECURITY );
         $this->assertSame( 'storage'       , Oihana::STORAGE );
         $this->assertSame( 'trashDays'     , Oihana::TRASH_DAYS );
     }
@@ -191,6 +194,25 @@ class MediaCatalogueTest extends TestCase
 
         $this->assertSame( $writes , $data[ MediaCatalogue::WRITES ] );
         $this->assertSame( [] , $data[ MediaCatalogue::WRITES ][ 'delete' ] );
+    }
+
+    /**
+     * The security goes through whole : an empty list and a null are said, not dropped.
+     *
+     * @throws ReflectionException
+     */
+    public function testSecurityIsServedWhole(): void
+    {
+        $open   = [ 'external' => [ 'link' ] , 'maxExpires' => 15   ];
+        $closed = [ 'external' => []         , 'maxExpires' => null ];
+
+        foreach ( [ $open , $closed ] as $security )
+        {
+            $data = (array) new MediaCatalogue([ MediaCatalogue::SECURITY => $security ])->jsonSerialize();
+
+            $this->assertSame( $security , $data[ MediaCatalogue::SECURITY ] );
+            $this->assertSame( $security , new Reflection()->hydrate( [ MediaCatalogue::SECURITY => $security ] , MediaCatalogue::class )->security );
+        }
     }
 
     public function testJsonSerializeExposesTypeAndRules(): void

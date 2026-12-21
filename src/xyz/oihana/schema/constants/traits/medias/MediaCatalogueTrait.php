@@ -155,6 +155,17 @@ trait MediaCatalogueTrait
     const string QUALITY = 'quality' ;
 
     /**
+     * What of the catalogue may reach someone without an account.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $security ;
+     * ```
+     */
+    const string SECURITY = 'security' ;
+
+    /**
      * The named sizes of the copies of the images.
      *
      * Related model property:

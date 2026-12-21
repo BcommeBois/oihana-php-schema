@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-21** — **A catalogue tells what of it may leave** — feat(medias): a catalogue tells what may reach someone without an account.
+  A media library may share a folder or a file with someone who has no account, catalogue by catalogue : nothing told a
+  client which ones let it.
+
+  - **`MediaCatalogue::$security`** (`SECURITY`) — a map : `external`, the ways out the catalogue lets (`link`), and
+    `maxExpires`, the most days such a share lasts. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-21** — **A user tells the permissions he inherits** — feat(auth): a user tells the permissions he inherits.
   When a role inherits from another one, the permissions of the latter appear neither in the `permissions` of the user nor
   in those of his roles : a client that builds its menu from them hid what the user may in fact open.

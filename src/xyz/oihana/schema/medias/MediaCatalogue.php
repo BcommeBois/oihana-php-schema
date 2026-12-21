@@ -21,7 +21,8 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  *
  * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`.
  * - **Where and how long** : `storage` (a key, a projected array or a {@see MediaStorage}), `trashDays`.
- * - **Who reads it** : `public`, whether a media may be read without a token once published.
+ * - **Who reads it** : `public`, whether a media may be read without a token once published ; `security`, what of it may
+ *   reach someone without an account.
  * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
  * - **Its display** : `order`.
  * - **Its room, as measured** : `usedBytes`, `mediaCount`, `trashCount`, `trashBytes` from {@see HasMediaUsage} ;
@@ -150,6 +151,14 @@ class MediaCatalogue extends Collection
      * @var int|null
      */
     public ?int $quality ;
+
+    /**
+     * What of the catalogue may reach someone without an account : `external`, the ways out it lets (`link`), none in an
+     * empty list ; `maxExpires`, the most days such a share lasts, null when the catalogue does not shorten it.
+     *
+     * @var array{external?: list<string>, maxExpires?: int|null}|null
+     */
+    public ?array $security ;
 
     /**
      * The named sizes of the copies of the images.
