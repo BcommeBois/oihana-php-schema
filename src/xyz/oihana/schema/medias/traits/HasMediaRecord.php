@@ -36,6 +36,18 @@ trait HasMediaRecord
     public ?string $caption ;
 
     /**
+     * The files kept with the media, which are not media of their own : a picture that shows a PDF or a video, a text
+     * track… A list of maps, each with its `role`, its checksum (`sha256`), its type (`encodingFormat`), its size in
+     * bytes (`contentSize`) and, for an image, its `width` and its `height`.
+     *
+     * It says where these files are, not how a reader gets them : a library serves the copies of a picture in
+     * `thumbnail`.
+     *
+     * @var array<array<string,mixed>>|null
+     */
+    public ?array $companions ;
+
+    /**
      * What a photo tells of itself — its camera, its author, its copyright — : a text, a property and its value, or a
      * list of them.
      *

@@ -70,6 +70,7 @@ class MediaObjectTest extends TestCase
         MediaObject::CAPTION              => 'The poster, on the door' ,
         MediaObject::CATALOGUE            => 'posters' ,
         MediaObject::CLOSED_IN            => [ Schema::_KEY => '100043' ] ,
+        MediaObject::COMPANIONS           => [ [ 'role' => 'thumbnail' , Schema::ENCODING_FORMAT => 'image/webp' , Schema::WIDTH => 905 , Schema::HEIGHT => 1280 ] ] ,
         MediaObject::EXIF_DATA            => [ [ Schema::NAME => 'make' , Schema::VALUE => 'Acme' ] ] ,
         MediaObject::IN_CATALOGUE         => [ Schema::_KEY => 'posters' , Schema::NAME => 'posters' ] ,
         MediaObject::LINK_RULES           => [ 'passwordRequired' => true ] ,

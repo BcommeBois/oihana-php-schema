@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-23** — **A media tells the files kept with it** — feat(medias): tell the files kept with a media.
+  A PDF, a video or a sound has no picture of its own. A library may keep one beside the file, without making it a media :
+  the record of the media then says where it is. An application that wrote this list on a media lost it : a property the
+  class does not declare is not in its JSON.
+
+  - **`companions`** (`COMPANIONS`) — a list of maps, each with its `role`, its checksum, its type, its size and, for an
+    image, its dimensions. No property of schema.org tells it : `associatedMedia` names media of their own.
+
+  Declared by `HasMediaRecord`, for every type of file. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-23** — **A media tells its pages and its waveform** — feat(medias): tell the pages, the waveform and the exact length of a media.
   An application that wrote them on a media lost them : a property the class does not declare is not in its JSON.
 
