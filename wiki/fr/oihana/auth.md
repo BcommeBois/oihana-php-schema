@@ -93,7 +93,7 @@ $user = new User
 | `OAuthClient`     | Miroir d'un client côté IdP (par exemple Zitadel) — résout un `clientId` opaque en libellé humainement lisible. |
 | `WebApplication`  | Application OAuth2 côté navigateur (étend `WebApplication` de Schema.org). |
 | `WebAPI`          | API backend consommée par les applications (audience cible des tokens d'accès). |
-| `Service`         | Identité machine / Service Account adossé à un Machine User Zitadel — JWT private_key_jwt RFC 7523. |
+| `Service`         | Identité machine / Service Account adossé à un Machine User Zitadel — JWT private_key_jwt RFC 7523. `domain` nomme l'API à laquelle il appartient. |
 
 ### Autorisation (RBAC)
 

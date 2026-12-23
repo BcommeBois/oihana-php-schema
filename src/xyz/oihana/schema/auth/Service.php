@@ -69,6 +69,17 @@ class Service extends Thing
     public string|null $disabledReason ;
 
     /**
+     * The identifier of the API this service belongs to.
+     *
+     * Same meaning as {@see Permission::$domain}. It informs the reader : it grants nothing by itself.
+     *
+     * Example : `example-api`
+     *
+     * @var string|null
+     */
+    public string|null $domain ;
+
+    /**
      * The expiration date of this service (ISO 8601).
      * @var string|null
      */

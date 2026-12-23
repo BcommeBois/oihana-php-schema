@@ -93,7 +93,7 @@ $user = new User
 | `OAuthClient`     | Mirror of an IdP client (e.g. Zitadel) — resolves an opaque `clientId` to a human-readable label. |
 | `WebApplication`  | Browser-facing OAuth2 application (extends Schema.org `WebApplication`). |
 | `WebAPI`          | Backend API consumed by applications (audience target of the access tokens). |
-| `Service`         | Machine identity / Service Account backed by a Zitadel Machine User — JWT private_key_jwt RFC 7523. |
+| `Service`         | Machine identity / Service Account backed by a Zitadel Machine User — JWT private_key_jwt RFC 7523. `domain` names the API it belongs to. |
 
 ### Authorization (RBAC)
 

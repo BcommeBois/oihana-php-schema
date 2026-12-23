@@ -20,6 +20,7 @@ class ServiceTraitTest extends TestCase
             'DISABLED_AT'      => 'disabledAt'      ,
             'DISABLED_BY'      => 'disabledBy'      ,
             'DISABLED_REASON'  => 'disabledReason'  ,
+            'DOMAIN'           => 'domain'          ,
             'EXPIRES_AT'       => 'expiresAt'       ,
             'KEY_ID'           => 'keyId'           ,
             'KEYFILE'          => 'keyfile'         ,

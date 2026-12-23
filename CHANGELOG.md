@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-23** — **A service account tells the API it belongs to** — feat(auth): tell the API a service belongs to.
+  `Service::$domain`, the identifier of the API, as on a `Permission`. An application that read it on a `Service` lost it :
+  a property the class does not declare is not in its JSON. The constant is `Service::DOMAIN`.
+
 - **2026-12-23** — **A folder of a media library tells what closing it would do** — feat(medias): tell what closing a folder would do.
   `MediaFolder::$closing`, a map of numbers : how many media the closing would hide, how many shares it would pause…
   Computed for a reader who asks for it, never stored. An application that wrote it on a `MediaFolder` lost it : a property

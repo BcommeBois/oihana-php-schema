@@ -25,6 +25,7 @@ trait ServiceTrait
     const string DISABLED_AT     = 'disabledAt'     ;
     const string DISABLED_BY     = 'disabledBy'     ;
     const string DISABLED_REASON = 'disabledReason' ;
+    const string DOMAIN          = 'domain'         ;
     const string EXPIRES_AT      = 'expiresAt'      ;
     const string KEY_ID          = 'keyId'          ;
     const string KEYFILE         = 'keyfile'        ;

@@ -24,6 +24,7 @@ class ServiceTest extends TestCase
         $this->assertNull( $service->disabledAt       ?? null );
         $this->assertNull( $service->disabledBy       ?? null );
         $this->assertNull( $service->disabledReason   ?? null );
+        $this->assertNull( $service->domain           ?? null );
         $this->assertNull( $service->expiresAt        ?? null );
         $this->assertNull( $service->keyId            ?? null );
         $this->assertNull( $service->keyfile          ?? null );
@@ -55,6 +56,7 @@ class ServiceTest extends TestCase
         $this->assertSame( 'disabledAt'     , Service::DISABLED_AT     );
         $this->assertSame( 'disabledBy'     , Service::DISABLED_BY     );
         $this->assertSame( 'disabledReason' , Service::DISABLED_REASON );
+        $this->assertSame( 'domain'         , Service::DOMAIN          );
         $this->assertSame( 'expiresAt'      , Service::EXPIRES_AT      );
         $this->assertSame( 'keyId'          , Service::KEY_ID          );
         $this->assertSame( 'keyfile'        , Service::KEYFILE         );
@@ -78,6 +80,7 @@ class ServiceTest extends TestCase
             'disabledAt'     => '2026-05-01T08:00:00Z'           ,
             'disabledBy'     => 'admin-7'                        ,
             'disabledReason' => 'security policy violation'      ,
+            'domain'         => 'example-api'                    ,
             'expiresAt'      => '2026-12-31T23:59:59Z'           ,
             'keyId'          => '365491048845303185'             ,
             'lastSeenIP'     => '203.0.113.42'                   ,
@@ -94,12 +97,26 @@ class ServiceTest extends TestCase
         $this->assertSame( '2026-05-01T08:00:00Z'            , $service->disabledAt     );
         $this->assertSame( 'admin-7'                         , $service->disabledBy     );
         $this->assertSame( 'security policy violation'       , $service->disabledReason );
+        $this->assertSame( 'example-api'                     , $service->domain         );
         $this->assertSame( '2026-12-31T23:59:59Z'            , $service->expiresAt      );
         $this->assertSame( '365491048845303185'              , $service->keyId          );
         $this->assertSame( '203.0.113.42'                    , $service->lastSeenIP     );
         $this->assertSame( '2026-04-24T10:00:00Z'            , $service->lastUsedAt     );
         $this->assertSame( [ 'foo' => 'bar' ]                , $service->metadata       );
         $this->assertTrue( $service->protected                                          );
+    }
+
+    /**
+     * The domain an application reads is in the JSON it serves.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheDomainIsServed(): void
+    {
+        $json = json_decode( (string) json_encode( new Service( [ 'domain' => 'example-api' ] ) ) , true );
+
+        $this->assertIsArray( $json );
+        $this->assertSame( 'example-api' , $json[ 'domain' ] ?? null );
     }
 
     public function testCreatedByAndDisabledByAcceptThing(): void
