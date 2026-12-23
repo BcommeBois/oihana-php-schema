@@ -8,6 +8,25 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-23** — **A class for each resource of a media library** — feat(medias): a class for each resource of a media library.
+  The storages, the catalogues and the properties of a library had their class ; its media, its folders, its links, its
+  shares and its journals had none, and their property names were left to each application.
+
+  - **One class per type of file** — `ImageObject`, `VideoObject`, `AudioObject`, each after the class of schema.org of the
+    same name ; `MediaObject`, the default one ; `DocumentObject`, `PdfObject`, `ArchiveObject`. A `SchemaResolver` chooses
+    it by `additionalType`. All of them take every property of a media (`HasMediaRecord`) : a media read in part, without
+    its type, loses nothing.
+  - **`MediaFolder`** (a `Collection`), **`MediaAttachment`** (the link between a resource and a media), **`MediaShare`**,
+    **`MediaShareLink`**, **`MediaShareEvent`** (an `Action`), **`MediaHistoryAction`** (a `CheckAction`).
+    ⚠️ `MediaShareLink::$password` and `$salt` are secrets : an application reads them, and never serves them.
+  - **`HasMediaPlace`**, **`HasMediaRecord`**, **`HasMediaShareTerms`** (`xyz\oihana\schema\medias\traits`) — what several
+    of these classes share, written once.
+  - **`MediaProperty::$author`, `$issues`** and **`MediaStorage::$author`** — read by an application, dropped by the
+    constructor until now.
+  - The property names, in the traits of `constants/traits/medias/`, gathered in `Oihana`.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) lists the classes, and says how to choose the one of a media.
+
 - **2026-12-21** — **A catalogue may let a link out to a closed folder** — docs(medias): tell the links a catalogue lets out to a closed folder.
   A closed folder is read only by the people it is shared with. A catalogue may now let a personal link open one.
 
@@ -58,6 +77,21 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
   - **`MediaCatalogue::$unadmittedCount`** (`UNADMITTED_COUNT`) — as measured, beside `mediaCount` : the media of the
     catalogue whose type it no longer takes, out of the trash.
+
+### Changed
+
+- **2026-12-23** — **A media keeps its whole numbers, and takes raw projections** — feat(medias): a class for each resource of a media library.
+  The types only widen : what was accepted still is.
+
+  - **`MediaObject::$bitrate`, `$contentSize`, `$height`, `$width`** — `null|int|float` instead of `?float`. A size read as
+    `1200` became `1200.0`, and a reader that asked for a whole number did not find it. ⚠️ A whole number given to them now
+    comes back as an `int`.
+  - **`MediaObject::$duration`** — takes a text in the ISO 8601 format (`PT1M30S`) and a `Duration`, as well as a number.
+    ⚠️ A number written as a text (`'90'`) now stays a text.
+  - **`Thing::$owner`** — takes an array, the raw projection of a join, as `author` already did.
+  - **`CreativeWork::$copyrightHolder`** — takes a text, the name of the holder.
+  - **`ImageObject::$exifData`** — takes a `PropertyValue` or a list of them.
+  - **`$thumbnail`** of `ImageObject`, `VideoObject` and `AudioObject` — takes a list ; the three have the same type.
 
 ## [1.5.0] - 2026-12-18
 

@@ -1,0 +1,114 @@
+<?php
+
+namespace xyz\oihana\schema\medias\traits;
+
+use oihana\reflect\attributes\HydrateWith;
+
+use org\schema\Person;
+use org\schema\PropertyValue;
+
+use xyz\oihana\schema\medias\MediaStorage;
+
+/**
+ * Provides what a media library knows of a media, whatever its type of file : {@see HasMediaPlace}, where its file
+ * lives and where it came from, its copies, its trash, its publication.
+ *
+ * `caption`, `exifData` and `thumbnail` belong to some types of file only in schema.org. They are declared here for all
+ * of them : a media read in part, without its type, is hydrated as a plain media, and a property its class does not
+ * declare is lost.
+ *
+ * The companion property name constants live in
+ * {@see \xyz\oihana\schema\constants\traits\medias\MediaRecordTrait}.
+ *
+ * @package xyz\oihana\schema\medias\traits
+ * @author  Marc Alcaraz (ekameleon)
+ * @since   1.6.0
+ */
+trait HasMediaRecord
+{
+    use HasMediaPlace ;
+
+    /**
+     * The caption of the media.
+     *
+     * @var string|null
+     */
+    public ?string $caption ;
+
+    /**
+     * What a photo tells of itself — its camera, its author, its copyright — : a text, a property and its value, or a
+     * list of them.
+     *
+     * @var string|array<mixed>|PropertyValue|null
+     */
+    public null|string|array|PropertyValue $exifData ;
+
+    /**
+     * Where the file of the media lives : kept by the library (`hosted`), at another address (`remote`), in the player
+     * of another site (`embedded`).
+     *
+     * @var string|null
+     */
+    public ?string $nature ;
+
+    /**
+     * How the media entered the library (`uploaded`, `harvested`, `generated`…).
+     *
+     * @var string|null
+     */
+    public ?string $provenance ;
+
+    /**
+     * Who published the media, null while it is not published, or when a service published it. The date is
+     * `datePublished`.
+     *
+     * @var string|array<mixed>|Person|null
+     */
+    public null|string|array|Person $publishedBy ;
+
+    /**
+     * The date a media of the trash is purged : the day it went there, plus the days its catalogue keeps it. Null out
+     * of the trash.
+     *
+     * @var string|null
+     */
+    public ?string $purgeDate ;
+
+    /**
+     * The identity of the file at the source it came from : the name of the source, the identifier of the file there,
+     * its date, its checksum.
+     *
+     * @var array<string,mixed>|null
+     */
+    public ?array $source ;
+
+    /**
+     * The storage that keeps the file of a hosted media : a key, a projected array or a hydrated storage.
+     *
+     * @var string|array<mixed>|MediaStorage|null
+     */
+    #[ HydrateWith( MediaStorage::class ) ]
+    public null|string|array|MediaStorage $storage ;
+
+    /**
+     * The copies of the image : its address, an image, or the list of its copies, each with its name, its size and its
+     * address.
+     *
+     * @var string|object|array|null
+     */
+    public string|object|array|null $thumbnail ;
+
+    /**
+     * The date the media went to the trash, null while it is not there.
+     *
+     * @var string|null
+     */
+    public ?string $trashed ;
+
+    /**
+     * Who put the media in the trash, null when a service or a command did.
+     *
+     * @var string|array<mixed>|Person|null
+     */
+    public null|string|array|Person $trashedBy ;
+}

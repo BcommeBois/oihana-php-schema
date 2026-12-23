@@ -214,9 +214,10 @@ trait CreativeWorkTrait
     public null|array|Organization|Person $contributor ;
 
     /**
-     * The party holding the legal copyright to the CreativeWork.
+     * The party holding the legal copyright to the CreativeWork, or its name.
+     * @var null|string|array|Organization|Person
      */
-    public null|array|Organization|Person $copyrightHolder ;
+    public null|string|array|Organization|Person $copyrightHolder ;
 
     /**
      * Text of a notice appropriate for describing the copyright aspects of this Creative Work,

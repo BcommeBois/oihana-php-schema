@@ -3,6 +3,7 @@
 namespace org\schema\creativeWork ;
 
 use org\schema\CreativeWork;
+use org\schema\Duration;
 use org\schema\GeoShape;
 use org\schema\MediaSubscription;
 use org\schema\Organization;
@@ -20,14 +21,16 @@ class MediaObject extends CreativeWork
     public ?CreativeWork $associatedArticle ; // TODO NewsArticle
 
     /**
-     * The bitrate of the item.
+     * The bitrate of the item. A whole number stays one.
+     * @var null|int|float
      */
-    public ?float $bitrate ;
+    public null|int|float $bitrate ;
 
     /**
-     * The contentSize of the item.
+     * The contentSize of the item. A whole number, as a count of bytes, stays one.
+     * @var null|int|float
      */
-    public ?float $contentSize ;
+    public null|int|float $contentSize ;
 
     /**
      * The contentUrl of the item.
@@ -35,9 +38,10 @@ class MediaObject extends CreativeWork
     public ?string $contentUrl ;
 
     /**
-     * The duration of the item.
+     * The duration of the item : a number, a text in the ISO 8601 format (`PT1M30S`) or a {@see Duration}.
+     * @var null|int|string|Duration
      */
-    public ?int $duration ;
+    public null|int|string|Duration $duration ;
 
     /**
      * The embedUrl of the item.
@@ -58,9 +62,10 @@ class MediaObject extends CreativeWork
     public null|string|int $endTime ;
 
     /**
-     * The height of the item.
+     * The height of the item. A whole number, as a count of pixels, stays one.
+     * @var null|int|float
      */
-    public ?float $height ;
+    public null|int|float $height ;
 
     /**
      * The ISO 3166-1 (ISO 3166-1 alpha-2) or ISO 3166-2 code, the place,
@@ -132,9 +137,10 @@ class MediaObject extends CreativeWork
     public null|string|int $uploadDate ;
 
     /**
-     * The width of the item.
+     * The width of the item. A whole number, as a count of pixels, stays one.
+     * @var null|int|float
      */
-    public ?float $width ;
+    public null|int|float $width ;
 }
 
 

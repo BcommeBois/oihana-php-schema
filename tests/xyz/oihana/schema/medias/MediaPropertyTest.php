@@ -20,7 +20,9 @@ class MediaPropertyTest extends TestCase
     {
         $property = new MediaProperty();
 
+        $this->assertNull( $property->author     ?? null );
         $this->assertNull( $property->catalogues ?? null );
+        $this->assertNull( $property->issues     ?? null );
         $this->assertNull( $property->max        ?? null );
         $this->assertNull( $property->maxBytes   ?? null );
         $this->assertNull( $property->mimeTypes  ?? null );
@@ -42,7 +44,9 @@ class MediaPropertyTest extends TestCase
 
     public function testConstants(): void
     {
+        $this->assertSame( 'author'     , MediaProperty::AUTHOR );
         $this->assertSame( 'catalogues' , MediaProperty::CATALOGUES );
+        $this->assertSame( 'issues'     , MediaProperty::ISSUES );
         $this->assertSame( 'max'        , MediaProperty::MAX );
         $this->assertSame( 'maxBytes'   , MediaProperty::MAX_BYTES );
         $this->assertSame( 'mimeTypes'  , MediaProperty::MIME_TYPES );
@@ -60,6 +64,21 @@ class MediaPropertyTest extends TestCase
         $this->assertSame( 'minWidth'   , Oihana::MIN_WIDTH );
         $this->assertSame( 'photoData'  , Oihana::PHOTO_DATA );
         $this->assertSame( 'resource'   , Oihana::RESOURCE );
+    }
+
+    /**
+     * The author is a key or a raw projection ; the issues say what is wrong, an empty list that all is well.
+     */
+    public function testAuthorAndIssues(): void
+    {
+        $author = [ Schema::_KEY => '100900' , Schema::GIVEN_NAME => 'Ada' ] ;
+
+        $property = new MediaProperty([ MediaProperty::AUTHOR => $author , MediaProperty::ISSUES => [ 'unknownCatalogue' ] ]);
+
+        $this->assertSame( $author                , $property->author );
+        $this->assertSame( [ 'unknownCatalogue' ] , $property->issues );
+        $this->assertSame( '100900'               , new MediaProperty([ MediaProperty::AUTHOR => '100900' ])->author );
+        $this->assertSame( []                     , new MediaProperty([ MediaProperty::ISSUES => [] ])->issues );
     }
 
     public function testConstructorCopiesTheProperty(): void

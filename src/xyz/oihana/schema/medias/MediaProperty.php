@@ -5,6 +5,7 @@ namespace xyz\oihana\schema\medias;
 use oihana\reflect\attributes\HydrateWith;
 
 use org\schema\Intangible;
+use org\schema\Person;
 
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\medias\MediaPropertyTrait;
@@ -21,6 +22,7 @@ use xyz\oihana\schema\constants\traits\medias\MediaPropertyTrait;
  *   {@see MediaCatalogue}.
  * - **What it takes** : `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData` — never more than its
  *   catalogues allow.
+ * - **What goes wrong** : `issues`, the catalogues it can no longer take its media from.
  *
  * ### Example
  * ```php
@@ -54,12 +56,27 @@ class MediaProperty extends Intangible
     public const string CONTEXT = Oihana::SCHEMA ;
 
     /**
+     * Who made the property, null when a service or a command did.
+     *
+     * @var string|array<mixed>|Person|null
+     */
+    public null|string|array|Person $author ;
+
+    /**
      * The catalogues the media of the property are taken from : keys, projected arrays or hydrated catalogues.
      *
      * @var array<string|array<mixed>|MediaCatalogue>|null
      */
     #[ HydrateWith( MediaCatalogue::class ) ]
     public ?array $catalogues ;
+
+    /**
+     * What is wrong with the catalogues of the property, a list of reasons (`archivedCatalogues`, `unknownCatalogue`…),
+     * empty when all is well. It is computed when the property is read, never stored.
+     *
+     * @var array<string>|null
+     */
+    public ?array $issues ;
 
     /**
      * The most media the property holds : `1` for a single media, more for a list.

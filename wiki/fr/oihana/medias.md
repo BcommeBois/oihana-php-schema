@@ -1,6 +1,6 @@
 # `xyz\oihana\schema\medias` — La médiathèque Oihana
 
-Le namespace `xyz\oihana\schema\medias` décrit une **médiathèque gérée comme des données** : où ses fichiers sont gardés, comment ils sont regroupés, à quoi ressemblent les copies des images, et quelles propriétés d'une ressource portent des médias.
+Le namespace `xyz\oihana\schema\medias` décrit une **médiathèque gérée comme des données** : ses médias et ses dossiers, où les fichiers sont gardés, comment ils sont regroupés, à quoi ressemblent les copies des images, quelles propriétés d'une ressource portent des médias, avec qui on les partage, et ce que disent ses journaux.
 
 > 🇬🇧 This page is also available in [English](../../en/oihana/medias.md).
 
@@ -11,7 +11,12 @@ Le namespace `xyz\oihana\schema\medias` décrit une **médiathèque gérée comm
 - un *MediaStorage* pour un lieu où les fichiers sont gardés — un pilote, une racine, la place qu'il garde libre et celle qu'il mesure,
 - un *MediaCatalogue* pour un ensemble de médias qui partagent leurs règles — les types de fichier admis, ses limites, son stockage, sa corbeille, sa lecture publique, ses copies,
 - un *MediaSize* pour une taille nommée des copies d'un catalogue (`thumb`, `medium`…),
-- un *MediaProperty* pour une propriété d'un type de ressource qui porte des médias — les photos d'un livre, la pochette d'un album.
+- un *MediaProperty* pour une propriété d'un type de ressource qui porte des médias — les photos d'un livre, la pochette d'un album,
+- un *ImageObject*, un *VideoObject*, un *AudioObject*, un *PdfObject*, un *DocumentObject*, un *ArchiveObject* ou un *MediaObject* pour un média, selon son type de fichier,
+- un *MediaFolder* pour un dossier, ouvert ou fermé,
+- un *MediaAttachment* pour le rattachement d'un média à une ressource — cette photo est la deuxième du livre,
+- un *MediaShare* pour un partage avec une personne qui a un compte, un *MediaShareLink* pour un lien de partage,
+- un *MediaShareEvent* pour une ligne du journal des partages, un *MediaHistoryAction* pour une ligne de l'historique de la place occupée.
 
 Les classes décrivent les ressources ; elles ne déplacent aucun octet. Lire, écrire et mesurer les fichiers est le travail de l'application qui les sert.
 
@@ -54,6 +59,44 @@ $property = new MediaProperty
 ]);
 ```
 
+## Une classe par type de fichier
+
+La classe d'un média suit son `additionalType`. Un PDF peut ainsi recevoir un jour une propriété à lui sans que les images la portent.
+
+```
+org\schema\…\ImageObject  ◄── ImageObject
+org\schema\…\VideoObject  ◄── VideoObject
+org\schema\…\AudioObject  ◄── AudioObject
+org\schema\…\MediaObject  ◄── MediaObject ◄── DocumentObject ◄── PdfObject
+                                           ◄── ArchiveObject
+```
+
+```php
+use org\schema\constants\Schema;
+use org\schema\helpers\SchemaResolver;
+
+$resolver = new SchemaResolver
+(
+    Schema::ADDITIONAL_TYPE ,
+    [
+        ArchiveObject::getSchemaType()  => ArchiveObject::class  , // https://schema.oihana.xyz/ArchiveObject
+        AudioObject::getSchemaType()    => AudioObject::class    ,
+        DocumentObject::getSchemaType() => DocumentObject::class ,
+        ImageObject::getSchemaType()    => ImageObject::class    ,
+        PdfObject::getSchemaType()      => PdfObject::class      ,
+        VideoObject::getSchemaType()    => VideoObject::class    ,
+    ] ,
+    MediaObject::class // les autres fichiers, et un média lu en partie, sans son type
+);
+
+$class = $resolver( $document );
+$media = new $class( $document );
+```
+
+- **Toutes ces classes déclarent les mêmes propriétés de médiathèque**, par `HasMediaRecord` : `caption`, `exifData` et `thumbnail` comprises, que schema.org réserve à certains types. Le constructeur écarte sans bruit une propriété que la classe ne déclare pas : un média lu en partie, sans son type, reçoit `MediaObject`, et ne doit rien perdre.
+- **Une image, une vidéo et un son n'héritent pas de notre `MediaObject`**, mais de la classe de schema.org du même nom. Pour accepter n'importe quel média, une propriété ou un paramètre se type donc avec `org\schema\creativeWork\MediaObject`, leur ancêtre commun.
+- `DigitalDocument` de schema.org n'est pas utilisé : ce n'est pas un média, il n'a ni adresse ni taille de fichier.
+
 ## `writes` et `can`
 
 Un stockage et un catalogue portent deux cartes, servies à côté de la ressource, et gardées en simples tableaux :
@@ -76,16 +119,29 @@ Un stockage et un catalogue portent deux cartes, servies à côté de la ressour
 
 | Classe | Parent | Rôle |
 |---|---|---|
-| `MediaStorage`   | `Intangible`      | Où les fichiers sont gardés : `driver`, `root`, `cache`, `secret` (le **nom** du réglage qui porte les accès, jamais les accès eux-mêmes), `minFreeBytes`, `alertFreeBytes` ; mesurés, `totalBytes`, `freeBytes`, `usedBytes` (corbeille comprise), `mediaCount` (hors corbeille), `trashCount`, `trashBytes` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
+| `MediaStorage`   | `Intangible`      | Où les fichiers sont gardés : `driver`, `root`, `cache`, `secret` (le **nom** du réglage qui porte les accès, jamais les accès eux-mêmes), `minFreeBytes`, `alertFreeBytes` ; `author` ; mesurés, `totalBytes`, `freeBytes`, `usedBytes` (corbeille comprise), `mediaCount` (hors corbeille), `trashCount`, `trashBytes` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
 | `MediaCatalogue` | `Collection`      | Un ensemble de médias aux règles communes : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage`, `trashDays`, `public`, `security` (ce que le catalogue permet de partager avec quelqu'un sans compte : `external`, les sortes de liens autorisées — `link`, ouvert par toute personne qui a son adresse ; `code`, réservé à une personne qui l'ouvre avec un code reçu par courriel ; `closed`, le même lien personnel, mais vers un dossier fermé, que ni `link` ni `code` n'autorisent — ; `maxExpires`, la durée maximale d'un partage, en jours ; `notifyManagers`, vrai si les autres personnes qui gèrent un dossier fermé reçoivent un courriel quand l'une d'elles crée ou rétablit un lien vers ce dossier, faux par défaut), `sizes`, `formats`, `quality`, `copies`, `order` ; mesurés, `usedBytes` (corbeille comprise), `mediaCount` (hors corbeille), `trashCount`, `trashBytes`, `unadmittedCount` ; `writes`, `can` ; `color`, `protected`, `system`. |
 | `MediaSize`      | `StructuredValue` | Une taille nommée des copies : `name`, `width`, `height`, `fit`. |
-| `MediaProperty`  | `Intangible`      | Une propriété qui porte des médias : `resource`, `catalogues`, `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData`. |
+| `MediaProperty`  | `Intangible`      | Une propriété qui porte des médias : `resource`, `catalogues`, `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData` ; `author` ; calculé, `issues` (ce qui ne va pas avec ses catalogues). |
+| `MediaObject`    | `MediaObject` de schema.org | Un média de n'importe quel type, et la classe par défaut. De `HasMediaRecord` : `nature`, `provenance`, `source`, `storage`, `caption`, `exifData`, `thumbnail` (ses copies), `trashed`, `trashedBy`, `purgeDate`, `publishedBy`. De `HasMediaPlace` : `catalogue`, `inCatalogue`, `ancestors`, `ancestorsTruncated`, `closedIn`, `service`, `can`, `linkRules`, `notifiesManagers`. |
+| `ImageObject`, `VideoObject`, `AudioObject` | La classe de schema.org du même nom | Une image, une vidéo, un son : les mêmes propriétés que `MediaObject`. |
+| `DocumentObject` | `MediaObject`     | Un texte, un tableur, une présentation. |
+| `PdfObject`      | `DocumentObject`  | Un PDF. |
+| `ArchiveObject`  | `MediaObject`     | Un fichier qui en contient d'autres (`zip`, `tar`…). |
+| `MediaFolder`    | `Collection`      | Un dossier d'un catalogue : `closed`, `closedDate`, et les propriétés de `HasMediaPlace`. Son dossier parent est `isPartOf`. |
+| `MediaAttachment` | `Intangible`     | Le rattachement d'un média à une ressource, une arête de la ressource vers le média : `property`, `position`, `origin`, `author`, `media`. Son `additionalType` est le type de la **ressource**. |
+| `MediaShare`     | `Intangible`      | Le partage d'un dossier ou d'un média avec un utilisateur ou un rôle : `recipient`, `role`, `allFiles`, `canShare`, `can` ; de `HasMediaShareTerms`, `object`, `catalogue`, `author`, `expires`, `status`, `mailAsked`, `mailStatus`, `notified`. |
+| `MediaShareLink` | `Intangible`      | Un lien de partage, pour quelqu'un sans compte : `type`, `email`, `canDownload`, `canResume`, `downloads`, `maxDownloads`, `opened`, `lastOpened`, `hasPassword`, `pauseReason`, `closedDate`, `vouchedBy`, `password`, `salt` ; et les propriétés de `HasMediaShareTerms`. |
+| `MediaShareEvent` | `Action`         | Une ligne du journal des partages : `link`, `user`, `folder`, `media`, `catalogue`, `ancestors`, `bytes`, `files`, `attempts`, `ip`, `purgeAt`. Sa nature est son `additionalType`, sa date son `startTime`. |
+| `MediaHistoryAction` | `CheckAction` | Une ligne de l'historique de la place occupée : `object`, `result`, `startTime` de schema.org, et `purgeAt`. |
 
-`MediaCatalogue::$storage` est une clé nue, un tableau projeté ou un `MediaStorage` hydraté ; `$sizes` s'hydrate en `MediaSize`, et les `catalogues` d'un stockage ou d'une propriété en `MediaCatalogue` (`#[HydrateWith]`, par la réflexion seulement).
+> ⚠️ `MediaShareLink::$password` (l'empreinte du mot de passe) et `MediaShareLink::$salt` sont des **secrets**. Ils sont déclarés parce que l'application les lit pour vérifier un visiteur ; elle ne doit jamais les servir. Retirez-les avant de sérialiser un lien.
+
+`MediaCatalogue::$storage` est une clé nue, un tableau projeté ou un `MediaStorage` hydraté ; `$sizes` s'hydrate en `MediaSize`, et les `catalogues` d'un stockage ou d'une propriété en `MediaCatalogue` (`#[HydrateWith]`, par la réflexion seulement). Il en va de même du `catalogue`, du `storage`, du `service` et des dossiers (`ancestors`, `closedIn`) d'un média ; une clé nue y reste une clé.
 
 ## Constantes associées
 
-Les clés des propriétés sont exposées par les traits de constantes de [`constants/traits/medias/`](../../../src/xyz/oihana/schema/constants/traits/medias) — `MediaStorageTrait`, `MediaCatalogueTrait`, `MediaSizeTrait`, `MediaPropertyTrait` — réunis dans `MediasTrait` et dans [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php). Les drapeaux de protection viennent de `ProtectedResourceTrait` ([auth](auth.md)).
+Les clés des propriétés sont exposées par les traits de constantes de [`constants/traits/medias/`](../../../src/xyz/oihana/schema/constants/traits/medias) — `MediaStorageTrait`, `MediaCatalogueTrait`, `MediaSizeTrait`, `MediaPropertyTrait`, `MediaRecordTrait` (les médias), `MediaPlaceTrait` (les médias et les dossiers), `MediaFolderTrait`, `MediaAttachmentTrait`, `MediaShareTrait`, `MediaShareLinkTrait`, `MediaShareTermsTrait` (les deux partages), `MediaShareEventTrait`, `MediaHistoryActionTrait` — réunis dans `MediasTrait` et dans [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php). Les drapeaux de protection viennent de `ProtectedResourceTrait` ([auth](auth.md)).
 
 ## Pour aller plus loin
 

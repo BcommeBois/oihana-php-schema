@@ -19,6 +19,17 @@ namespace xyz\oihana\schema\constants\traits\medias;
 trait MediaPropertyTrait
 {
     /**
+     * Who made the property.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Person $author ;
+     * ```
+     */
+    const string AUTHOR = 'author' ;
+
+    /**
      * The catalogues the media of the property are taken from.
      *
      * Related model property:
@@ -28,6 +39,17 @@ trait MediaPropertyTrait
      * ```
      */
     const string CATALOGUES = 'catalogues' ;
+
+    /**
+     * What is wrong with the catalogues of the property, a list of reasons.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $issues ;
+     * ```
+     */
+    const string ISSUES = 'issues' ;
 
     /**
      * The most media the property holds : `1` for a single media, more for a list.

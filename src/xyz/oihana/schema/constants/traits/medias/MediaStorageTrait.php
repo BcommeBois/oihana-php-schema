@@ -34,6 +34,17 @@ trait MediaStorageTrait
     const string ALERT_FREE_BYTES = 'alertFreeBytes' ;
 
     /**
+     * Who made the storage.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Person $author ;
+     * ```
+     */
+    const string AUTHOR = 'author' ;
+
+    /**
      * The root of the copies of the images of the storage.
      *
      * Related model property:

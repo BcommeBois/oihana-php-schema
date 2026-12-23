@@ -123,9 +123,11 @@ class Thing implements JsonSerializable
      * Represents any entity (person, organization, system, or other object)
      * that can be considered the possessor of this Thing.
      *
-     * @var null|string|Thing
+     * It may be the owner itself, its identifier, or a raw projection not yet hydrated.
+     *
+     * @var null|string|array|Thing
      */
-    public null|string|Thing $owner ;
+    public null|string|array|Thing $owner ;
 
     /**
      * Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role.

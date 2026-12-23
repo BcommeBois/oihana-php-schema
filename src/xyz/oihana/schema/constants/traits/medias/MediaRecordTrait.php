@@ -1,0 +1,152 @@
+<?php
+
+namespace xyz\oihana\schema\constants\traits\medias;
+
+/**
+ * Defines the property names of a media of a library, carried by {@see \xyz\oihana\schema\medias\traits\HasMediaRecord}
+ * and shared by the classes of every type of file.
+ *
+ * The names of its place in the library come from {@see MediaPlaceTrait}.
+ *
+ * Aggregated, through {@see \xyz\oihana\schema\constants\traits\MediasTrait}, into the global
+ * {@see \xyz\oihana\schema\constants\Oihana} constants class.
+ *
+ * ```php
+ * $media[ MediaObject::NATURE ] = 'hosted' ;
+ * ```
+ *
+ * @package xyz\oihana\schema\constants\traits\medias
+ * @author  Marc Alcaraz (ekameleon)
+ * @since   1.6.0
+ */
+trait MediaRecordTrait
+{
+    use MediaPlaceTrait ;
+
+    /**
+     * The caption of the media.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $caption ;
+     * ```
+     */
+    const string CAPTION = 'caption' ;
+
+    /**
+     * What a photo tells of itself — its camera, its author, its copyright — : a text, a property and its value, or a
+     * list of them.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|PropertyValue $exifData ;
+     * ```
+     */
+    const string EXIF_DATA = 'exifData' ;
+
+    /**
+     * Where the file of the media lives : kept by the library (`hosted`), at another address (`remote`), in the player
+     * of another site (`embedded`).
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $nature ;
+     * ```
+     */
+    const string NATURE = 'nature' ;
+
+    /**
+     * How the media entered the library (`uploaded`, `harvested`, `generated`…).
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $provenance ;
+     * ```
+     */
+    const string PROVENANCE = 'provenance' ;
+
+    /**
+     * Who published the media, null while it is not published, or when a service published it. The date is
+     * `datePublished`.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Person $publishedBy ;
+     * ```
+     */
+    const string PUBLISHED_BY = 'publishedBy' ;
+
+    /**
+     * The date a media of the trash is purged : the day it went there, plus the days its catalogue keeps it. Null out
+     * of the trash.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $purgeDate ;
+     * ```
+     */
+    const string PURGE_DATE = 'purgeDate' ;
+
+    /**
+     * The identity of the file at the source it came from : the name of the source, the identifier of the file there,
+     * its date, its checksum.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $source ;
+     * ```
+     */
+    const string SOURCE = 'source' ;
+
+    /**
+     * The storage that keeps the file of a hosted media : a key, a projected array or a hydrated storage.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|MediaStorage $storage ;
+     * ```
+     */
+    const string STORAGE = 'storage' ;
+
+    /**
+     * The copies of the image : its address, an image, or the list of its copies, each with its name, its size and its
+     * address.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public string|object|array|null $thumbnail ;
+     * ```
+     */
+    const string THUMBNAIL = 'thumbnail' ;
+
+    /**
+     * The date the media went to the trash, null while it is not there.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $trashed ;
+     * ```
+     */
+    const string TRASHED = 'trashed' ;
+
+    /**
+     * Who put the media in the trash, null when a service or a command did.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Person $trashedBy ;
+     * ```
+     */
+    const string TRASHED_BY = 'trashedBy' ;
+}

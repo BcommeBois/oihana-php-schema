@@ -50,9 +50,10 @@ class VideoObject extends MediaObject
     public ?int $sampleRate ;
 
     /**
-     * The thumbnail of the item.
+     * The thumbnail of the item : its address, an image, or the list of its copies.
+     * @var string|object|array|null
      */
-    public string|object|null $thumbnail ;
+    public string|object|array|null $thumbnail ;
 
     /**
      * The transcript of the item

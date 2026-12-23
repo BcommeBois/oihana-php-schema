@@ -5,6 +5,7 @@ namespace xyz\oihana\schema\medias;
 use oihana\reflect\attributes\HydrateWith;
 
 use org\schema\Intangible;
+use org\schema\Person;
 
 use xyz\oihana\schema\auth\traits\HasProtectedResource;
 use xyz\oihana\schema\constants\Oihana;
@@ -68,6 +69,13 @@ class MediaStorage extends Intangible
      * @var int|null
      */
     public ?int $alertFreeBytes ;
+
+    /**
+     * Who made the storage, null when a service or a command did.
+     *
+     * @var string|array<mixed>|Person|null
+     */
+    public null|string|array|Person $author ;
 
     /**
      * The root of the copies of the images of the storage.

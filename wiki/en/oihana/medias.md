@@ -1,6 +1,6 @@
 # `xyz\oihana\schema\medias` — Oihana media library
 
-The `xyz\oihana\schema\medias` namespace describes a **media library managed as data** : where its files are kept, how they are grouped, what the copies of the images look like, and which properties of a resource hold media.
+The `xyz\oihana\schema\medias` namespace describes a **media library managed as data** : its media and its folders, where the files are kept, how they are grouped, what the copies of the images look like, which properties of a resource hold media, who they are shared with, and what its journals say.
 
 > 🇫🇷 Cette page existe aussi en [français](../../fr/oihana/medias.md).
 
@@ -11,7 +11,12 @@ The `xyz\oihana\schema\medias` namespace describes a **media library managed as 
 - a *MediaStorage* for a place the files are kept in — a driver, a root, the room it keeps free and the room it reports,
 - a *MediaCatalogue* for a collection of media sharing their rules — the types of file it takes, its limits, its storage, its trash, whether it is public, its copies,
 - a *MediaSize* for one named size of the copies of a catalogue (`thumb`, `medium`…),
-- a *MediaProperty* for a property of a type of resource that holds media — the photos of a book, the cover of an album.
+- a *MediaProperty* for a property of a type of resource that holds media — the photos of a book, the cover of an album,
+- an *ImageObject*, a *VideoObject*, an *AudioObject*, a *PdfObject*, a *DocumentObject*, an *ArchiveObject* or a *MediaObject* for a media, after its type of file,
+- a *MediaFolder* for a folder, open or closed,
+- a *MediaAttachment* for the link between a media and a resource — this photo is the second one of the book,
+- a *MediaShare* for a share with someone who has an account, a *MediaShareLink* for a share link,
+- a *MediaShareEvent* for a line of the journal of the shares, a *MediaHistoryAction* for a line of the history of the room taken.
 
 The classes describe the resources ; they do not move a byte. Reading, writing and measuring the files is the work of the application that serves them.
 
@@ -54,6 +59,44 @@ $property = new MediaProperty
 ]);
 ```
 
+## One class per type of file
+
+The class of a media follows its `additionalType`. A PDF may one day take a property of its own without the images carrying it.
+
+```
+org\schema\…\ImageObject  ◄── ImageObject
+org\schema\…\VideoObject  ◄── VideoObject
+org\schema\…\AudioObject  ◄── AudioObject
+org\schema\…\MediaObject  ◄── MediaObject ◄── DocumentObject ◄── PdfObject
+                                           ◄── ArchiveObject
+```
+
+```php
+use org\schema\constants\Schema;
+use org\schema\helpers\SchemaResolver;
+
+$resolver = new SchemaResolver
+(
+    Schema::ADDITIONAL_TYPE ,
+    [
+        ArchiveObject::getSchemaType()  => ArchiveObject::class  , // https://schema.oihana.xyz/ArchiveObject
+        AudioObject::getSchemaType()    => AudioObject::class    ,
+        DocumentObject::getSchemaType() => DocumentObject::class ,
+        ImageObject::getSchemaType()    => ImageObject::class    ,
+        PdfObject::getSchemaType()      => PdfObject::class      ,
+        VideoObject::getSchemaType()    => VideoObject::class    ,
+    ] ,
+    MediaObject::class // the other files, and a media read in part, without its type
+);
+
+$class = $resolver( $document );
+$media = new $class( $document );
+```
+
+- **All these classes declare the same properties of the library**, through `HasMediaRecord` : `caption`, `exifData` and `thumbnail` included, which schema.org keeps for some types. The constructor drops, in silence, a property the class does not declare : a media read in part, without its type, receives `MediaObject`, and must lose nothing.
+- **An image, a video and a sound do not extend our `MediaObject`**, but the class of schema.org of the same name. To take any media, a property or a parameter is therefore typed with `org\schema\creativeWork\MediaObject`, their common ancestor.
+- The `DigitalDocument` of schema.org is not used : it is not a media, it has neither an address nor a size for its file.
+
 ## `writes` and `can`
 
 A storage and a catalogue carry two maps, served beside the resource, and kept as plain arrays :
@@ -76,16 +119,29 @@ A storage and a catalogue carry two maps, served beside the resource, and kept a
 
 | Class | Parent | Role |
 |---|---|---|
-| `MediaStorage`   | `Intangible`      | Where files are kept : `driver`, `root`, `cache`, `secret` (the **name** of the setting holding the credentials, never the credentials), `minFreeBytes`, `alertFreeBytes` ; as measured, `totalBytes`, `freeBytes`, `usedBytes` (the trash included), `mediaCount` (out of the trash), `trashCount`, `trashBytes` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
+| `MediaStorage`   | `Intangible`      | Where files are kept : `driver`, `root`, `cache`, `secret` (the **name** of the setting holding the credentials, never the credentials), `minFreeBytes`, `alertFreeBytes` ; `author` ; as measured, `totalBytes`, `freeBytes`, `usedBytes` (the trash included), `mediaCount` (out of the trash), `trashCount`, `trashBytes` ; `catalogues` ; `writes`, `can` ; `color`, `protected`, `system`. |
 | `MediaCatalogue` | `Collection`      | A collection of media with shared rules : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`, `storage`, `trashDays`, `public`, `security` (what the catalogue lets be shared with someone who has no account : `external`, the kinds of link allowed — `link`, opened by anyone who has its address ; `code`, made for one person who opens it with a code received by email ; `closed`, the same personal link, but to a closed folder, which neither `link` nor `code` allows — ; `maxExpires`, the longest a share lasts, in days ; `notifyManagers`, true when the other people who manage a closed folder receive an email each time one of them creates or resumes a link to it, false by default), `sizes`, `formats`, `quality`, `copies`, `order` ; as measured, `usedBytes` (the trash included), `mediaCount` (out of the trash), `trashCount`, `trashBytes`, `unadmittedCount` ; `writes`, `can` ; `color`, `protected`, `system`. |
 | `MediaSize`      | `StructuredValue` | A named size of the copies : `name`, `width`, `height`, `fit`. |
-| `MediaProperty`  | `Intangible`      | A property holding media : `resource`, `catalogues`, `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData`. |
+| `MediaProperty`  | `Intangible`      | A property holding media : `resource`, `catalogues`, `max`, `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData` ; `author` ; computed, `issues` (what is wrong with its catalogues). |
+| `MediaObject`    | `MediaObject` of schema.org | A media of any type, and the default class. From `HasMediaRecord` : `nature`, `provenance`, `source`, `storage`, `caption`, `exifData`, `thumbnail` (its copies), `trashed`, `trashedBy`, `purgeDate`, `publishedBy`. From `HasMediaPlace` : `catalogue`, `inCatalogue`, `ancestors`, `ancestorsTruncated`, `closedIn`, `service`, `can`, `linkRules`, `notifiesManagers`. |
+| `ImageObject`, `VideoObject`, `AudioObject` | The class of schema.org of the same name | An image, a video, a sound : the same properties as `MediaObject`. |
+| `DocumentObject` | `MediaObject`     | A text, a spreadsheet, a presentation. |
+| `PdfObject`      | `DocumentObject`  | A PDF. |
+| `ArchiveObject`  | `MediaObject`     | A file that holds others (`zip`, `tar`…). |
+| `MediaFolder`    | `Collection`      | A folder of a catalogue : `closed`, `closedDate`, and the properties of `HasMediaPlace`. Its parent folder is `isPartOf`. |
+| `MediaAttachment` | `Intangible`     | The link between a media and a resource, an edge from the resource to the media : `property`, `position`, `origin`, `author`, `media`. Its `additionalType` is the type of the **resource**. |
+| `MediaShare`     | `Intangible`      | The share of a folder or a media with a user or a role : `recipient`, `role`, `allFiles`, `canShare`, `can` ; from `HasMediaShareTerms`, `object`, `catalogue`, `author`, `expires`, `status`, `mailAsked`, `mailStatus`, `notified`. |
+| `MediaShareLink` | `Intangible`      | A share link, for someone without an account : `type`, `email`, `canDownload`, `canResume`, `downloads`, `maxDownloads`, `opened`, `lastOpened`, `hasPassword`, `pauseReason`, `closedDate`, `vouchedBy`, `password`, `salt` ; and the properties of `HasMediaShareTerms`. |
+| `MediaShareEvent` | `Action`         | A line of the journal of the shares : `link`, `user`, `folder`, `media`, `catalogue`, `ancestors`, `bytes`, `files`, `attempts`, `ip`, `purgeAt`. Its kind is its `additionalType`, its date its `startTime`. |
+| `MediaHistoryAction` | `CheckAction` | A line of the history of the room taken : `object`, `result`, `startTime` from schema.org, and `purgeAt`. |
 
-`MediaCatalogue::$storage` is a bare key, a projected array or a hydrated `MediaStorage` ; `$sizes` hydrates into `MediaSize` and the `catalogues` of a storage or a property into `MediaCatalogue` (`#[HydrateWith]`, reflection path only).
+> ⚠️ `MediaShareLink::$password` (the hash of the password) and `MediaShareLink::$salt` are **secrets**. They are declared because the application reads them to check a visitor ; it must never serve them. Take them out before a link is serialized.
+
+`MediaCatalogue::$storage` is a bare key, a projected array or a hydrated `MediaStorage` ; `$sizes` hydrates into `MediaSize` and the `catalogues` of a storage or a property into `MediaCatalogue` (`#[HydrateWith]`, reflection path only). So do the `catalogue`, the `storage`, the `service` and the folders (`ancestors`, `closedIn`) of a media ; a bare key stays a key.
 
 ## Related constants
 
-Property keys are exposed by the constant traits under [`constants/traits/medias/`](../../../src/xyz/oihana/schema/constants/traits/medias) — `MediaStorageTrait`, `MediaCatalogueTrait`, `MediaSizeTrait`, `MediaPropertyTrait` — gathered in `MediasTrait` and in [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php). The protection flags come from `ProtectedResourceTrait` ([auth](auth.md)).
+Property keys are exposed by the constant traits under [`constants/traits/medias/`](../../../src/xyz/oihana/schema/constants/traits/medias) — `MediaStorageTrait`, `MediaCatalogueTrait`, `MediaSizeTrait`, `MediaPropertyTrait`, `MediaRecordTrait` (the media), `MediaPlaceTrait` (the media and the folders), `MediaFolderTrait`, `MediaAttachmentTrait`, `MediaShareTrait`, `MediaShareLinkTrait`, `MediaShareTermsTrait` (both shares), `MediaShareEventTrait`, `MediaHistoryActionTrait` — gathered in `MediasTrait` and in [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php). The protection flags come from `ProtectedResourceTrait` ([auth](auth.md)).
 
 ## Related reading
 

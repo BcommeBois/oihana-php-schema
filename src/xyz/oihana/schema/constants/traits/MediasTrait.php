@@ -2,14 +2,21 @@
 
 namespace xyz\oihana\schema\constants\traits;
 
+use xyz\oihana\schema\constants\traits\medias\MediaAttachmentTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaFolderTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaHistoryActionTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaPropertyTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaRecordTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaShareEventTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaShareLinkTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaShareTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaSizeTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaStorageTrait;
 
 /**
- * The property names of the media library : its storages, its catalogues, the sizes of their copies and the
- * properties of the resources that hold media.
+ * The property names of the media library : its storages, its catalogues, the sizes of their copies, its media, its
+ * folders, their shares, its journals, and the properties of the resources that hold media.
  *
  * @package xyz\oihana\schema\constants\traits
  * @author  Marc Alcaraz (ekameleon)
@@ -17,8 +24,15 @@ use xyz\oihana\schema\constants\traits\medias\MediaStorageTrait;
  */
 trait MediasTrait
 {
-    use MediaCatalogueTrait ,
-        MediaPropertyTrait  ,
-        MediaSizeTrait      ,
-        MediaStorageTrait   ;
+    use MediaAttachmentTrait    ,
+        MediaCatalogueTrait     ,
+        MediaFolderTrait        ,
+        MediaHistoryActionTrait ,
+        MediaPropertyTrait      ,
+        MediaRecordTrait        ,
+        MediaShareEventTrait    ,
+        MediaShareLinkTrait     ,
+        MediaShareTrait         ,
+        MediaSizeTrait          ,
+        MediaStorageTrait       ;
 }

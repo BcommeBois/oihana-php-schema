@@ -22,6 +22,7 @@ class MediaStorageTest extends TestCase
         $storage = new MediaStorage();
 
         $this->assertNull( $storage->alertFreeBytes ?? null );
+        $this->assertNull( $storage->author         ?? null );
         $this->assertNull( $storage->cache          ?? null );
         $this->assertNull( $storage->can            ?? null );
         $this->assertNull( $storage->catalogues     ?? null );
@@ -58,6 +59,7 @@ class MediaStorageTest extends TestCase
     public function testConstants(): void
     {
         $this->assertSame( 'alertFreeBytes' , MediaStorage::ALERT_FREE_BYTES );
+        $this->assertSame( 'author'         , MediaStorage::AUTHOR );
         $this->assertSame( 'cache'          , MediaStorage::CACHE );
         $this->assertSame( 'can'            , MediaStorage::CAN );
         $this->assertSame( 'catalogues'     , MediaStorage::CATALOGUES );
