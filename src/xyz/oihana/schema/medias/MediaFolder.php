@@ -62,4 +62,13 @@ class MediaFolder extends Collection
      * @var string|null
      */
     public ?string $closedDate ;
+
+    /**
+     * What closing the folder would do, in numbers : how many media it would hide, how many shares it would pause…
+     *
+     * Computed : given only when a reader asks for it, never stored.
+     *
+     * @var array<string, int>|null
+     */
+    public ?array $closing ;
 }

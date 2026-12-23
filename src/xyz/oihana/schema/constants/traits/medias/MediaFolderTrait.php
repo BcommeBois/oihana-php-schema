@@ -43,4 +43,15 @@ trait MediaFolderTrait
      * ```
      */
     const string CLOSED_DATE = 'closedDate' ;
+
+    /**
+     * What closing the folder would do, in numbers. Computed, never stored.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $closing ;
+     * ```
+     */
+    const string CLOSING = 'closing' ;
 }

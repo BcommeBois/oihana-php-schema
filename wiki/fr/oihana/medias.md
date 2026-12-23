@@ -128,7 +128,7 @@ Un stockage et un catalogue portent deux cartes, servies à côté de la ressour
 | `DocumentObject` | `MediaObject`     | Un texte, un tableur, une présentation. |
 | `PdfObject`      | `DocumentObject`  | Un PDF. |
 | `ArchiveObject`  | `MediaObject`     | Un fichier qui en contient d'autres (`zip`, `tar`…). |
-| `MediaFolder`    | `Collection`      | Un dossier d'un catalogue : `closed`, `closedDate`, et les propriétés de `HasMediaPlace`. Son dossier parent est `isPartOf`. |
+| `MediaFolder`    | `Collection`      | Un dossier d'un catalogue : `closed`, `closedDate`, `closing` (ce que sa fermeture ferait, calculé à la lecture), et les propriétés de `HasMediaPlace`. Son dossier parent est `isPartOf`. |
 | `MediaAttachment` | `Intangible`     | Le rattachement d'un média à une ressource, une arête de la ressource vers le média : `property`, `position`, `origin`, `author`, `media`. Son `additionalType` est le type de la **ressource**. |
 | `MediaShare`     | `Intangible`      | Le partage d'un dossier ou d'un média avec un utilisateur ou un rôle : `recipient`, `role`, `allFiles`, `canShare`, `can` ; de `HasMediaShareTerms`, `object`, `catalogue`, `author`, `expires`, `status`, `mailAsked`, `mailStatus`, `notified`. |
 | `MediaShareLink` | `Intangible`      | Un lien de partage, pour quelqu'un sans compte : `type`, `email`, `canDownload`, `canResume`, `downloads`, `maxDownloads`, `opened`, `lastOpened`, `hasPassword`, `pauseReason`, `closedDate`, `vouchedBy`, `password`, `salt` ; et les propriétés de `HasMediaShareTerms`. |
