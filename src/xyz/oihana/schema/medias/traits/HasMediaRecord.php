@@ -13,9 +13,9 @@ use xyz\oihana\schema\medias\MediaStorage;
  * Provides what a media library knows of a media, whatever its type of file : {@see HasMediaPlace}, where its file
  * lives and where it came from, its copies, its trash, its publication.
  *
- * `caption`, `exifData` and `thumbnail` belong to some types of file only in schema.org. They are declared here for all
- * of them : a media read in part, without its type, is hydrated as a plain media, and a property its class does not
- * declare is lost.
+ * `caption`, `exifData` and `thumbnail` belong to some types of file only in schema.org ; `numberOfPages` and `peaks`
+ * tell something of a PDF and of a sound only. They are declared here for all of them : a media read in part, without
+ * its type, is hydrated as a plain media, and a property its class does not declare is lost.
  *
  * The companion property name constants live in
  * {@see \xyz\oihana\schema\constants\traits\medias\MediaRecordTrait}.
@@ -50,6 +50,23 @@ trait HasMediaRecord
      * @var string|null
      */
     public ?string $nature ;
+
+    /**
+     * The number of pages of a document, null when it is not known.
+     *
+     * @var int|null
+     *
+     * @see https://schema.org/numberOfPages
+     */
+    public ?int $numberOfPages ;
+
+    /**
+     * The waveform of a sound : how loud it is along its length, at equal steps from its start to its end, each value
+     * from 0 to 1. Null when it is not known.
+     *
+     * @var array<int|float>|null
+     */
+    public ?array $peaks ;
 
     /**
      * How the media entered the library (`uploaded`, `harvested`, `generated`…).

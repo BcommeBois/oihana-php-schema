@@ -38,10 +38,11 @@ class MediaObject extends CreativeWork
     public ?string $contentUrl ;
 
     /**
-     * The duration of the item : a number, a text in the ISO 8601 format (`PT1M30S`) or a {@see Duration}.
-     * @var null|int|string|Duration
+     * The duration of the item : a number, a text in the ISO 8601 format (`PT1M30S`) or a {@see Duration}. A whole
+     * number stays one.
+     * @var null|int|float|string|Duration
      */
-    public null|int|string|Duration $duration ;
+    public null|int|float|string|Duration $duration ;
 
     /**
      * The embedUrl of the item.

@@ -59,6 +59,29 @@ trait MediaRecordTrait
     const string NATURE = 'nature' ;
 
     /**
+     * The number of pages of a document, null when it is not known.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $numberOfPages ;
+     * ```
+     */
+    const string NUMBER_OF_PAGES = 'numberOfPages' ;
+
+    /**
+     * The waveform of a sound : how loud it is along its length, at equal steps from its start to its end, each value
+     * from 0 to 1. Null when it is not known.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $peaks ;
+     * ```
+     */
+    const string PEAKS = 'peaks' ;
+
+    /**
      * How the media entered the library (`uploaded`, `harvested`, `generated`…).
      *
      * Related model property:

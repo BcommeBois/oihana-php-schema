@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-23** — **A media tells its pages and its waveform** — feat(medias): tell the pages, the waveform and the exact length of a media.
+  An application that wrote them on a media lost them : a property the class does not declare is not in its JSON.
+
+  - **`numberOfPages`** (`NUMBER_OF_PAGES`) — the number of pages of a document, as schema.org names it on a `Book`.
+  - **`peaks`** (`PEAKS`) — the waveform of a sound : numbers from 0 to 1, at equal steps from its start to its end. No
+    property of schema.org tells it.
+  - **`duration`** of the `MediaObject` of schema.org takes a decimal number too : `192.4` became `192`, with a warning of PHP.
+
+  Both properties are declared by `HasMediaRecord`, for every type of file : a media read in part, without its type, loses
+  nothing. The wiki (`wiki/{fr,en}/oihana/medias.md`) says them.
+
 - **2026-12-23** — **A service account tells the API it belongs to** — feat(auth): tell the API a service belongs to.
   `Service::$domain`, the identifier of the API, as on a `Permission`. An application that read it on a `Service` lost it :
   a property the class does not declare is not in its JSON. The constant is `Service::DOMAIN`.

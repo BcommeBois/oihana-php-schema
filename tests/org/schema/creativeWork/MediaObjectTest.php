@@ -52,6 +52,7 @@ class MediaObjectTest extends TestCase
         $duration = new Duration() ;
 
         $this->assertSame( 90        , new MediaObject([ Schema::DURATION => 90        ])->duration );
+        $this->assertSame( 192.4     , new MediaObject([ Schema::DURATION => 192.4     ])->duration );
         $this->assertSame( 'PT1M30S' , new MediaObject([ Schema::DURATION => 'PT1M30S' ])->duration );
         $this->assertSame( $duration , new MediaObject([ Schema::DURATION => $duration ])->duration );
     }

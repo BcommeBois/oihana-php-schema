@@ -13,11 +13,12 @@ use xyz\oihana\schema\constants\Oihana;
  *
  * $media = new PdfObject
  * ([
- *     'name'               => 'programme.pdf' ,
- *     'encodingFormat'     => 'application/pdf' ,
- *     'contentSize'        => 482113 ,
- *     PdfObject::CATALOGUE => 'posters' ,
- *     PdfObject::NATURE    => 'hosted' ,
+ *     'name'                     => 'programme.pdf' ,
+ *     'encodingFormat'           => 'application/pdf' ,
+ *     'contentSize'              => 482113 ,
+ *     PdfObject::CATALOGUE       => 'posters' ,
+ *     PdfObject::NATURE          => 'hosted' ,
+ *     PdfObject::NUMBER_OF_PAGES => 12 ,
  * ]);
  * ```
  *

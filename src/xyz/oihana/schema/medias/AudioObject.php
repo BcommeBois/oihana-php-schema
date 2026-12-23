@@ -22,9 +22,10 @@ use xyz\oihana\schema\medias\traits\HasMediaRecord;
  *     'name'                 => 'interview.mp3' ,
  *     'encodingFormat'       => 'audio/mpeg' ,
  *     'contentSize'          => 5242880 ,
- *     'duration'             => 'PT12M' ,
+ *     'duration'             => 192.4 ,
  *     AudioObject::CATALOGUE => 'posters' ,
  *     AudioObject::NATURE    => 'hosted' ,
+ *     AudioObject::PEAKS     => [ 0.06 , 0.11 , 0.42 , 1 , 0.38 ] ,
  * ]);
  * ```
  *
