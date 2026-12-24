@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-24** — **A media tells what its publication gives** — feat(medias): tell what the publication of a media gives.
+  `datePublished` says when a media was published, not whether it is still read without an account : its catalogue, its
+  folder, the trash or the end of its rights may stop it. An application that wrote the answer on a media lost it : a
+  property the class does not declare is not in its JSON.
+
+  - **`publication`** (`PUBLICATION`) — `public`, `paused` or `none`. Worked out when the media is served, never stored. No
+    property of schema.org tells it.
+
+  Declared by `HasMediaRecord`, for every type of file. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-23** — **A media tells the files kept with it** — feat(medias): tell the files kept with a media.
   A PDF, a video or a sound has no picture of its own. A library may keep one beside the file, without making it a media :
   the record of the media then says where it is. An application that wrote this list on a media lost it : a property the

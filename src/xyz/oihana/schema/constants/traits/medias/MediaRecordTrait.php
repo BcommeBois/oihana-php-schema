@@ -109,6 +109,18 @@ trait MediaRecordTrait
     const string PROVENANCE = 'provenance' ;
 
     /**
+     * What the publication of the media gives now : read without an account (`public`), published but not read that way
+     * (`paused`), or not published (`none`). A library works it out when it serves the media, and stores nothing.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $publication ;
+     * ```
+     */
+    const string PUBLICATION = 'publication' ;
+
+    /**
      * Who published the media, null while it is not published, or when a service published it. The date is
      * `datePublished`.
      *

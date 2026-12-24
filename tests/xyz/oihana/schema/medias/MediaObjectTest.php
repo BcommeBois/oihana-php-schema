@@ -79,6 +79,7 @@ class MediaObjectTest extends TestCase
         MediaObject::NUMBER_OF_PAGES      => 12 ,
         MediaObject::PEAKS                => [ 0 , 0.06 , 0.42 , 1 , 0.38 ] ,
         MediaObject::PROVENANCE           => 'uploaded' ,
+        MediaObject::PUBLICATION          => 'paused' ,
         MediaObject::PUBLISHED_BY         => [ Schema::_KEY => '100900' ] ,
         MediaObject::PURGE_DATE           => '2030-02-20T00:00:00Z' ,
         MediaObject::SERVICE              => [ Schema::_KEY => '100800' , Schema::NAME => 'robot' ] ,
