@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-24** — **A catalogue tells what is made on the spot in it** — feat(medias): tell what a catalogue offers to record.
+  Taking sounds does not mean offering a microphone : a catalogue of music takes sound files and records none. An
+  application had nothing to read to tell them apart, nor to know when to stop a recording.
+
+  - **`MediaCapture`** (a `StructuredValue`) — a recording offered on the spot : its `additionalType` (a voice, a film, a
+    photo) and **`maxDuration`** (`MAX_DURATION`), the longest one, in seconds.
+  - **`MediaCatalogue::$captures`** (`CAPTURES`) — the list of them, none when it is empty. It says what to show, never what
+    is taken : the types of file and their weight stay those of `mimeTypes` and `maxBytes`.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-24** — **A media tells what its publication gives** — feat(medias): tell what the publication of a media gives.
   `datePublished` says when a media was published, not whether it is still read without an account : its catalogue, its
   folder, the trash or the end of its rights may stop it. An application that wrote the answer on a media lost it : a

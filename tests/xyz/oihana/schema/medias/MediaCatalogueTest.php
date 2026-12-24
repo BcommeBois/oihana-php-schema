@@ -13,6 +13,7 @@ use org\schema\creativeWork\Collection;
 use xyz\oihana\schema\auth\traits\HasProtectedResource;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\Write;
+use xyz\oihana\schema\medias\MediaCapture;
 use xyz\oihana\schema\medias\MediaCatalogue;
 use xyz\oihana\schema\medias\MediaSize;
 use xyz\oihana\schema\medias\MediaStorage;
@@ -24,6 +25,7 @@ class MediaCatalogueTest extends TestCase
         $catalogue = new MediaCatalogue();
 
         $this->assertNull( $catalogue->can             ?? null );
+        $this->assertNull( $catalogue->captures        ?? null );
         $this->assertNull( $catalogue->copies          ?? null );
         $this->assertNull( $catalogue->duplicates      ?? null );
         $this->assertNull( $catalogue->formats         ?? null );
@@ -65,6 +67,7 @@ class MediaCatalogueTest extends TestCase
     public function testConstants(): void
     {
         $this->assertSame( 'can'             , MediaCatalogue::CAN );
+        $this->assertSame( 'captures'        , MediaCatalogue::CAPTURES );
         $this->assertSame( 'color'           , MediaCatalogue::COLOR );
         $this->assertSame( 'copies'          , MediaCatalogue::COPIES );
         $this->assertSame( 'duplicates'      , MediaCatalogue::DUPLICATES );
@@ -93,6 +96,7 @@ class MediaCatalogueTest extends TestCase
 
     public function testConstantsAggregatedIntoOihana(): void
     {
+        $this->assertSame( 'captures'      , Oihana::CAPTURES );
         $this->assertSame( 'copies'        , Oihana::COPIES );
         $this->assertSame( 'duplicates'    , Oihana::DUPLICATES );
         $this->assertSame( 'maxTotalBytes' , Oihana::MAX_TOTAL_BYTES );
@@ -213,6 +217,29 @@ class MediaCatalogueTest extends TestCase
             $this->assertSame( $security , $data[ MediaCatalogue::SECURITY ] );
             $this->assertSame( $security , new Reflection()->hydrate( [ MediaCatalogue::SECURITY => $security ] , MediaCatalogue::class )->security );
         }
+    }
+
+    /**
+     * What is made on the spot is hydrated, and an empty list is served, not dropped.
+     *
+     * @throws ReflectionException
+     */
+    public function testCapturesAreHydratedAndAnEmptyListIsServed(): void
+    {
+        $captures = [ [ 'additionalType' => 'voice' , MediaCapture::MAX_DURATION => 300 ] , [ 'additionalType' => 'photo' ] ];
+
+        $catalogue = new Reflection()->hydrate( [ MediaCatalogue::CAPTURES => $captures ] , MediaCatalogue::class );
+
+        $this->assertCount( 2 , $catalogue->captures );
+        $this->assertInstanceOf( MediaCapture::class , $catalogue->captures[ 0 ] );
+        $this->assertSame( 'voice' , $catalogue->captures[ 0 ]->additionalType );
+        $this->assertSame( 300     , $catalogue->captures[ 0 ]->maxDuration );
+        $this->assertSame( 'photo' , $catalogue->captures[ 1 ]->additionalType );
+        $this->assertNull( $catalogue->captures[ 1 ]->maxDuration ?? null );
+
+        $data = (array) new MediaCatalogue([ MediaCatalogue::CAPTURES => [] ])->jsonSerialize();
+
+        $this->assertSame( [] , $data[ MediaCatalogue::CAPTURES ] );
     }
 
     public function testJsonSerializeExposesTypeAndRules(): void

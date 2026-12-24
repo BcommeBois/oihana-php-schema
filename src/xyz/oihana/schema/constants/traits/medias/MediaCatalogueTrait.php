@@ -34,6 +34,17 @@ trait MediaCatalogueTrait
     const string CAN = 'can' ;
 
     /**
+     * What an application offers to make on the spot in the catalogue : a voice, a film, a photo.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $captures ;
+     * ```
+     */
+    const string CAPTURES = 'captures' ;
+
+    /**
      * When the copies of the images are made : `demand` (by the first reader) or `upload` (after the sending).
      *
      * Related model property:

@@ -24,7 +24,8 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  * - **Who reads it** : `public`, whether a media may be read without a token once published ; `security`, what of it may
  *   reach someone without an account.
  * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
- * - **Its display** : `order`.
+ * - **Its display** : `order` ; `captures`, what an application offers to make on the spot (each a
+ *   {@see MediaCapture}).
  * - **Its room, as measured** : `usedBytes`, `mediaCount`, `trashCount`, `trashBytes` from {@see HasMediaUsage} ;
  *   `unadmittedCount`, the media its types no longer take.
  * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
@@ -48,6 +49,7 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  * ]);
  * ```
  *
+ * @see MediaCapture
  * @see MediaSize
  * @see MediaStorage
  *
@@ -74,6 +76,15 @@ class MediaCatalogue extends Collection
      * @var array<string,bool>|null
      */
     public ?array $can ;
+
+    /**
+     * What an application offers to make on the spot in the catalogue — a voice, a film, a photo —, none in an empty
+     * list. It says what to show, never what is taken : the types of file the catalogue takes stay those of `mimeTypes`.
+     *
+     * @var array<MediaCapture|array<mixed>>|null
+     */
+    #[ HydrateWith( MediaCapture::class ) ]
+    public ?array $captures ;
 
     /**
      * When the copies of the images are made : `demand` (by the first reader) or `upload` (after the sending).
