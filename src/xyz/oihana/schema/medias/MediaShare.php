@@ -76,11 +76,4 @@ class MediaShare extends Intangible
      * @var string|array<mixed>|Person|Role|null
      */
     public null|string|array|Person|Role $recipient ;
-
-    /**
-     * What the recipient may do with the object (`view`, `contribute`, `manage`).
-     *
-     * @var string|null
-     */
-    public ?string $role ;
 }

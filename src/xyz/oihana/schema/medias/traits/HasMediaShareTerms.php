@@ -11,8 +11,8 @@ use xyz\oihana\schema\medias\MediaCatalogue;
 use xyz\oihana\schema\medias\MediaFolder;
 
 /**
- * Provides what a share and a share link of a media library have in common : what is shared, by whom, until when, and
- * the emails that tell it.
+ * Provides what a share and a share link of a media library have in common : what is shared, by whom, what it gives,
+ * until when, and the emails that tell it.
  *
  * The companion property name constants live in
  * {@see \xyz\oihana\schema\constants\traits\medias\MediaShareTermsTrait}.
@@ -72,6 +72,14 @@ trait HasMediaShareTerms
      * @var string|array<mixed>|MediaFolder|SchemaMediaObject|null
      */
     public null|string|array|MediaFolder|SchemaMediaObject $object ;
+
+    /**
+     * What the share gives of its object : `view`, `contribute` or `manage` for a user or a role ; `view` or `deposit` for
+     * a link. `deposit` sends files to a folder, and sees nothing of it.
+     *
+     * @var string|null
+     */
+    public ?string $role ;
 
     /**
      * Whether the share still holds (`active`, `paused`, `expired`…).

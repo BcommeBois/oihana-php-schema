@@ -16,6 +16,9 @@ use xyz\oihana\schema\medias\traits\HasMediaShareTerms;
  * What it opens is its `object`, a folder or a media, as its `additionalType` says. Its `additionalType`, its `name` and
  * its `url` come from `Thing` ; what it has in common with a share between accounts from {@see HasMediaShareTerms}.
  *
+ * With the `deposit` role, it opens nothing : it takes files into a folder ({@see MediaDeposit}), `maxFiles` and
+ * `maxTotalBytes` at most.
+ *
  * **Two of its properties are secrets**, `password` and `salt`. They are declared because an application reads them to
  * check a visitor ; it never serves them. `hasPassword` says there is a password.
  *
@@ -37,6 +40,7 @@ use xyz\oihana\schema\medias\traits\HasMediaShareTerms;
  * ```
  *
  * @see MediaShare
+ * @see MediaDeposit
  * @see MediaShareEvent
  *
  * @package xyz\oihana\schema\medias
@@ -53,6 +57,13 @@ class MediaShareLink extends Intangible
      * The @context of the json-ld representation of the thing.
      */
     public const string CONTEXT = Oihana::SCHEMA ;
+
+    /**
+     * How many bytes were deposited through the link.
+     *
+     * @var int|null
+     */
+    public ?int $bytes ;
 
     /**
      * Whether what the link opens may be downloaded ; else it is only seen.
@@ -91,6 +102,13 @@ class MediaShareLink extends Intangible
     public ?string $email ;
 
     /**
+     * How many files were deposited through the link.
+     *
+     * @var int|null
+     */
+    public ?int $files ;
+
+    /**
      * Whether the link asks for a password.
      *
      * @var bool|null
@@ -110,6 +128,20 @@ class MediaShareLink extends Intangible
      * @var int|null
      */
     public ?int $maxDownloads ;
+
+    /**
+     * The most files the link takes, null without a cap.
+     *
+     * @var int|null
+     */
+    public ?int $maxFiles ;
+
+    /**
+     * The most bytes the link takes, all its files together, null without a cap.
+     *
+     * @var int|null
+     */
+    public ?int $maxTotalBytes ;
 
     /**
      * How many times the link was opened.

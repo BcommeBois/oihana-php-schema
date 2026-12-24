@@ -51,6 +51,18 @@ trait MediaRecordTrait
     const string COMPANIONS = 'companions' ;
 
     /**
+     * The email address of the person without an account who deposited the file, null for any other media. **It is
+     * personal** : an application never serves it to a visitor.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $depositedBy ;
+     * ```
+     */
+    const string DEPOSITED_BY = 'depositedBy' ;
+
+    /**
      * What a photo tells of itself — its camera, its author, its copyright — : a text, a property and its value, or a
      * list of them.
      *
@@ -98,7 +110,7 @@ trait MediaRecordTrait
     const string PEAKS = 'peaks' ;
 
     /**
-     * How the media entered the library (`uploaded`, `harvested`, `generated`…).
+     * How the media entered the library (`uploaded`, `deposited`, `harvested`, `generated`…).
      *
      * Related model property:
      *

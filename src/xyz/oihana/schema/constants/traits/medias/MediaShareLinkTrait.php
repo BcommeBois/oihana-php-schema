@@ -23,6 +23,17 @@ trait MediaShareLinkTrait
     use MediaShareTermsTrait ;
 
     /**
+     * How many bytes were deposited through the link.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $bytes ;
+     * ```
+     */
+    const string BYTES = 'bytes' ;
+
+    /**
      * Whether what the link opens may be downloaded ; else it is only seen.
      *
      * Related model property:
@@ -79,6 +90,17 @@ trait MediaShareLinkTrait
     const string EMAIL = 'email' ;
 
     /**
+     * How many files were deposited through the link.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $files ;
+     * ```
+     */
+    const string FILES = 'files' ;
+
+    /**
      * Whether the link asks for a password.
      *
      * Related model property:
@@ -110,6 +132,28 @@ trait MediaShareLinkTrait
      * ```
      */
     const string MAX_DOWNLOADS = 'maxDownloads' ;
+
+    /**
+     * The most files the link takes, null without a cap.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $maxFiles ;
+     * ```
+     */
+    const string MAX_FILES = 'maxFiles' ;
+
+    /**
+     * The most bytes the link takes, all its files together, null without a cap.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $maxTotalBytes ;
+     * ```
+     */
+    const string MAX_TOTAL_BYTES = 'maxTotalBytes' ;
 
     /**
      * How many times the link was opened.

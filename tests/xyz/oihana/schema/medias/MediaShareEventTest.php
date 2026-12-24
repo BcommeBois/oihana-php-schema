@@ -11,6 +11,7 @@ use org\schema\Action;
 use org\schema\constants\Schema;
 
 use xyz\oihana\schema\medias\MediaCatalogue;
+use xyz\oihana\schema\medias\MediaDeposit;
 use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\medias\MediaShareEvent;
 use xyz\oihana\schema\medias\MediaShareLink;
@@ -29,6 +30,7 @@ class MediaShareEventTest extends TestCase
         MediaShareEvent::ATTEMPTS  => 5 ,
         MediaShareEvent::BYTES     => 482113 ,
         MediaShareEvent::CATALOGUE => 'posters' ,
+        MediaShareEvent::DEPOSIT   => '100090' ,
         MediaShareEvent::FILES     => 12 ,
         MediaShareEvent::FOLDER    => '100043' ,
         MediaShareEvent::IP        => '203.0.113.7' ,
@@ -79,6 +81,7 @@ class MediaShareEventTest extends TestCase
             [
                 MediaShareEvent::ANCESTORS => [ '100042' , '100043' ] ,
                 MediaShareEvent::CATALOGUE => [ Schema::_KEY => 'posters' ] ,
+                MediaShareEvent::DEPOSIT   => [ Schema::_KEY => '100090' ] ,
                 MediaShareEvent::FOLDER    => [ Schema::_KEY => '100043' ] ,
                 MediaShareEvent::LINK      => [ Schema::_KEY => '100070' ] ,
             ] ,
@@ -87,6 +90,7 @@ class MediaShareEventTest extends TestCase
 
         $this->assertSame( [ '100042' , '100043' ]     , $event->ancestors );
         $this->assertInstanceOf( MediaCatalogue::class , $event->catalogue );
+        $this->assertInstanceOf( MediaDeposit::class   , $event->deposit );
         $this->assertInstanceOf( MediaFolder::class    , $event->folder );
         $this->assertInstanceOf( MediaShareLink::class , $event->link );
     }

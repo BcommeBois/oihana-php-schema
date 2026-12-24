@@ -65,15 +65,4 @@ trait MediaShareTrait
      * ```
      */
     const string RECIPIENT = 'recipient' ;
-
-    /**
-     * What the recipient may do with the object (`view`, `contribute`, `manage`).
-     *
-     * Related model property:
-     *
-     * ```php
-     * public ?string $role ;
-     * ```
-     */
-    const string ROLE = 'role' ;
 }

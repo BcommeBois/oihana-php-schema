@@ -12,8 +12,8 @@ use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\medias\MediaShareEventTrait;
 
 /**
- * A line of the journal of the shares of a media library : a link was opened, a file was downloaded, a password was
- * refused.
+ * A line of the journal of the shares of a media library : a link was opened, a file was downloaded or deposited, a
+ * password was refused.
  *
  * Its kind is its `additionalType`, its moment its `startTime`. It names a visitor by the `link` they came through,
  * someone who has an account by `user`.
@@ -34,6 +34,7 @@ use xyz\oihana\schema\constants\traits\medias\MediaShareEventTrait;
  * ]);
  * ```
  *
+ * @see MediaDeposit
  * @see MediaShareLink
  *
  * @package xyz\oihana\schema\medias
@@ -66,7 +67,7 @@ class MediaShareEvent extends Action
     public ?int $attempts ;
 
     /**
-     * The size of what was sent, in bytes, null when it is not known.
+     * The size of what was sent or received, in bytes, null when it is not known.
      *
      * @var int|null
      */
@@ -79,6 +80,15 @@ class MediaShareEvent extends Action
      */
     #[ HydrateWith( MediaCatalogue::class ) ]
     public null|string|array|MediaCatalogue $catalogue ;
+
+    /**
+     * The deposit the line is about, a file someone sent through a link : a key, a projected array or a hydrated
+     * deposit.
+     *
+     * @var string|array<mixed>|MediaDeposit|null
+     */
+    #[ HydrateWith( MediaDeposit::class ) ]
+    public null|string|array|MediaDeposit $deposit ;
 
     /**
      * The number of files an archive holds.

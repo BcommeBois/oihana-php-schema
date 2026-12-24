@@ -30,11 +30,11 @@ class MediaShareTest extends TestCase
         MediaShare::MAIL_STATUS => 'sent' ,
         MediaShare::NOTIFIED    => '2030-01-15T09:31:00Z' ,
         MediaShare::STATUS      => 'active' ,
-        MediaShare::OBJECT      => [ 'type' => 'folder' , Schema::_KEY => '100042' ] ,
+        MediaShare::OBJECT      => [ Schema::ADDITIONAL_TYPE => 'folder' , Schema::_KEY => '100042' ] ,
         MediaShare::ALL_FILES   => false ,
         MediaShare::CAN         => [ 'events' => true ] ,
         MediaShare::CAN_SHARE   => true ,
-        MediaShare::RECIPIENT   => [ 'type' => 'user' , Schema::_KEY => '100900' ] ,
+        MediaShare::RECIPIENT   => [ Schema::ADDITIONAL_TYPE => 'user' , Schema::_KEY => '100900' ] ,
         MediaShare::ROLE        => 'contribute' ,
     ] ;
 

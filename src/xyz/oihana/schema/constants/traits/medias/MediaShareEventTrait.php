@@ -41,7 +41,7 @@ trait MediaShareEventTrait
     const string ATTEMPTS = 'attempts' ;
 
     /**
-     * The size of what was sent, in bytes, null when it is not known.
+     * The size of what was sent or received, in bytes, null when it is not known.
      *
      * Related model property:
      *
@@ -61,6 +61,18 @@ trait MediaShareEventTrait
      * ```
      */
     const string CATALOGUE = 'catalogue' ;
+
+    /**
+     * The deposit the line is about, a file someone sent through a link : a key, a projected array or a hydrated
+     * deposit.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|MediaDeposit $deposit ;
+     * ```
+     */
+    const string DEPOSIT = 'deposit' ;
 
     /**
      * The number of files an archive holds.

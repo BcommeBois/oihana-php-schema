@@ -30,6 +30,7 @@ class MediaShareLinkTest extends TestCase
         MediaShareLink::MAIL_ASKED    => '2030-01-15T09:30:00Z' ,
         MediaShareLink::MAIL_STATUS   => 'sent' ,
         MediaShareLink::NOTIFIED      => '2030-01-15T09:31:00Z' ,
+        MediaShareLink::ROLE          => 'view' ,
         MediaShareLink::STATUS        => 'active' ,
         MediaShareLink::OBJECT        => '100042' ,
         MediaShareLink::CAN_DOWNLOAD  => true ,
@@ -76,6 +77,26 @@ class MediaShareLinkTest extends TestCase
 
         $this->assertSame( 'MediaShareLink' , $data[ Schema::AT_TYPE ] );
         $this->assertSame( 'https://schema.oihana.xyz' , $data[ Schema::AT_CONTEXT ] );
+    }
+
+    /**
+     * A link that takes files keeps its caps, and what it took.
+     *
+     * @throws ReflectionException
+     */
+    public function testALinkOfDepositKeepsItsCapsAndWhatItTook(): void
+    {
+        $record =
+        [
+            Schema::ADDITIONAL_TYPE         => 'folder' ,
+            MediaShareLink::BYTES           => 5785356 ,
+            MediaShareLink::FILES           => 12 ,
+            MediaShareLink::MAX_FILES       => 200 ,
+            MediaShareLink::MAX_TOTAL_BYTES => 2147483648 ,
+            MediaShareLink::ROLE            => 'deposit' ,
+        ] ;
+
+        $this->assertSame( $record , array_intersect_key( new MediaShareLink( $record )->jsonSerialize() , $record ) );
     }
 
     /**

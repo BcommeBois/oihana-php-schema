@@ -8,6 +8,23 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-24** — **A file deposited through a share link** — feat(medias): tell a file deposited through a share link.
+  Someone without an account may send files to a folder of a library. Their file is not a media yet : it waits apart until
+  it is examined, so that nothing shows it by mistake.
+
+  - **`MediaDeposit`** — the file, its link, its folder, where it stands (`status`, `reason`, `examined`, `threat`) and the
+    `media` it became. It extends the `MediaObject` of schema.org, not the one of the library : it is not taken for a media.
+  - **`MediaShareLink`** — `files`, `bytes`, `maxFiles` and `maxTotalBytes` : what a link of deposit took, and its caps.
+  - **`role`** (`ROLE`) moves from `MediaShare` to `HasMediaShareTerms` : a link has one too, `view` or `deposit`.
+    `MediaShare::ROLE` stays.
+  - **`depositedBy`** (`DEPOSITED_BY`) on every type of media — the email address of who sent it, which is personal ;
+    `provenance` is then `deposited`.
+  - **`MediaShareEvent::$deposit`** — the deposit a line of the journal is about.
+  - The `security` of a catalogue documents `deposit`, and three keys it did not name : `canDownload`, `closedFolders`,
+    `passwordRequired`.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-24** — **A catalogue tells what is made on the spot in it** — feat(medias): tell what a catalogue offers to record.
   Taking sounds does not mean offering a microphone : a catalogue of music takes sound files and records none. An
   application had nothing to read to tell them apart, nor to know when to stop a recording.

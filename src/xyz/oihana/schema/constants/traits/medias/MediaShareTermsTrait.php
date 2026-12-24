@@ -97,6 +97,18 @@ trait MediaShareTermsTrait
     const string OBJECT = 'object' ;
 
     /**
+     * What the share gives of its object : `view`, `contribute` or `manage` for a user or a role ; `view` or `deposit` for
+     * a link. `deposit` sends files to a folder, and sees nothing of it.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $role ;
+     * ```
+     */
+    const string ROLE = 'role' ;
+
+    /**
      * Whether the share still holds (`active`, `paused`, `expired`…).
      *
      * Related model property:
