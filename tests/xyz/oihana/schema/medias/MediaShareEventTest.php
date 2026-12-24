@@ -37,6 +37,7 @@ class MediaShareEventTest extends TestCase
         MediaShareEvent::LINK      => '100070' ,
         MediaShareEvent::MEDIA     => '100055' ,
         MediaShareEvent::PURGE_AT  => '2031-01-15T09:30:00Z' ,
+        MediaShareEvent::REASON    => 'infected' ,
         MediaShareEvent::USER      => '100900' ,
     ] ;
 

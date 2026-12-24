@@ -19,7 +19,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
     `MediaShare::ROLE` stays.
   - **`depositedBy`** (`DEPOSITED_BY`) on every type of media — the email address of who sent it, which is personal ;
     `provenance` is then `deposited`.
-  - **`MediaShareEvent::$deposit`** — the deposit a line of the journal is about.
+  - **`MediaShareEvent::$deposit`** — the deposit a line of the journal is about — and **`MediaShareEvent::$reason`**, why
+    it was refused : the line lasts longer than the deposit.
   - The `security` of a catalogue documents `deposit`, and three keys it did not name : `canDownload`, `closedFolders`,
     `passwordRequired`.
 

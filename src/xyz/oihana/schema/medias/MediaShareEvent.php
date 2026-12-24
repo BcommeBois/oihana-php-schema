@@ -135,6 +135,15 @@ class MediaShareEvent extends Action
     public ?string $purgeAt ;
 
     /**
+     * Why a file sent through a link stays out of its folder : the `reason` of its deposit, null for any other line.
+     *
+     * The line keeps it : the deposit is removed after some days.
+     *
+     * @var string|null
+     */
+    public ?string $reason ;
+
+    /**
      * The user the line is about, when it is not a visitor.
      *
      * @var string|array<mixed>|Person|null

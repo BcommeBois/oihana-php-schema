@@ -141,6 +141,17 @@ trait MediaShareEventTrait
     const string PURGE_AT = 'purgeAt' ;
 
     /**
+     * Why a file sent through a link stays out of its folder : the `reason` of its deposit, null for any other line.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $reason ;
+     * ```
+     */
+    const string REASON = 'reason' ;
+
+    /**
      * The user the line is about, when it is not a visitor.
      *
      * Related model property:
