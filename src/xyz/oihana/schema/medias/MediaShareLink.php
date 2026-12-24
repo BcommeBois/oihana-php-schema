@@ -13,20 +13,21 @@ use xyz\oihana\schema\medias\traits\HasMediaShareTerms;
  * The address that opens a folder or a media of a library to someone without an account : whoever holds it, or one
  * person only, who opens it with a code sent to their email address (`email`).
  *
- * Its `name` and its `url` come from `Thing` ; what it has in common with a share between accounts from
- * {@see HasMediaShareTerms}.
+ * What it opens is its `object`, a folder or a media, as its `additionalType` says. Its `additionalType`, its `name` and
+ * its `url` come from `Thing` ; what it has in common with a share between accounts from {@see HasMediaShareTerms}.
  *
  * **Two of its properties are secrets**, `password` and `salt`. They are declared because an application reads them to
  * check a visitor ; it never serves them. `hasPassword` says there is a password.
  *
  * ### Example
  * ```php
+ * use org\schema\constants\Schema;
  * use xyz\oihana\schema\medias\MediaShareLink;
  *
  * $link = new MediaShareLink
  * ([
- *     'name'                        => 'Press kit' ,
- *     MediaShareLink::TYPE          => 'folder' ,
+ *     Schema::ADDITIONAL_TYPE       => 'folder' ,
+ *     Schema::NAME                  => 'Press kit' ,
  *     MediaShareLink::OBJECT        => '100042' ,
  *     MediaShareLink::CATALOGUE     => 'posters' ,
  *     MediaShareLink::EXPIRES       => '2030-01-31T00:00:00Z' ,
@@ -139,13 +140,6 @@ class MediaShareLink extends Intangible
      * @var string|null
      */
     public ?string $salt ;
-
-    /**
-     * The type of what the link opens (`folder`, `media`).
-     *
-     * @var string|null
-     */
-    public ?string $type ;
 
     /**
      * Who answers for a link to a closed folder : who made it there, or resumed it last.

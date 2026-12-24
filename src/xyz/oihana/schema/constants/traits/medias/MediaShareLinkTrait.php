@@ -5,7 +5,7 @@ namespace xyz\oihana\schema\constants\traits\medias;
 /**
  * Defines the custom property names of the {@see \xyz\oihana\schema\medias\MediaShareLink} schema entity.
  *
- * The names it has in common with a share come from {@see MediaShareTermsTrait}.
+ * The names it has in common with a share come from {@see MediaShareTermsTrait} ; its `additionalType` from `Thing`.
  *
  * Aggregated, through {@see \xyz\oihana\schema\constants\traits\MediasTrait}, into the global
  * {@see \xyz\oihana\schema\constants\Oihana} constants class.
@@ -156,17 +156,6 @@ trait MediaShareLinkTrait
      * ```
      */
     const string SALT = 'salt' ;
-
-    /**
-     * The type of what the link opens (`folder`, `media`).
-     *
-     * Related model property:
-     *
-     * ```php
-     * public ?string $type ;
-     * ```
-     */
-    const string TYPE = 'type' ;
 
     /**
      * Who answers for a link to a closed folder : who made it there, or resumed it last.

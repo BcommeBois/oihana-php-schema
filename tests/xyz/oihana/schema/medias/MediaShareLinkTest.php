@@ -21,6 +21,7 @@ class MediaShareLinkTest extends TestCase
     private const array RECORD =
     [
         Schema::_KEY                  => '100070' ,
+        Schema::ADDITIONAL_TYPE       => 'folder' ,
         Schema::NAME                  => 'Press kit' ,
         Schema::URL                   => 'https://share.example.org/100070' ,
         MediaShareLink::AUTHOR        => [ Schema::_KEY => '100900' ] ,
@@ -43,7 +44,6 @@ class MediaShareLinkTest extends TestCase
         MediaShareLink::PASSWORD      => 'a hash' ,
         MediaShareLink::PAUSE_REASON  => 'closedAgain' ,
         MediaShareLink::SALT          => 'a salt' ,
-        MediaShareLink::TYPE          => 'folder' ,
         MediaShareLink::VOUCHED_BY    => [ Schema::_KEY => '100900' ] ,
     ] ;
 
@@ -76,6 +76,19 @@ class MediaShareLinkTest extends TestCase
 
         $this->assertSame( 'MediaShareLink' , $data[ Schema::AT_TYPE ] );
         $this->assertSame( 'https://schema.oihana.xyz' , $data[ Schema::AT_CONTEXT ] );
+    }
+
+    /**
+     * 🔑 One name says what a link opens, the one of every other resource of a library.
+     *
+     * @throws ReflectionException
+     */
+    public function testNamesWhatItOpensWithItsAdditionalTypeOnly(): void
+    {
+        $data = new MediaShareLink( [ Schema::ADDITIONAL_TYPE => 'media' , 'type' => 'media' ] )->jsonSerialize() ;
+
+        $this->assertSame( 'media' , $data[ Schema::ADDITIONAL_TYPE ] );
+        $this->assertArrayNotHasKey( 'type' , $data );
     }
 
     /**

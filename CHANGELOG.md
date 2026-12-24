@@ -131,6 +131,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Changed
 
+- **2026-12-24** — **A share link says what it opens with its `additionalType`** — refactor(medias): name what a share link opens with its additionalType.
+  Every other resource of a media library names its kind with the `additionalType` of `Thing` ; a link alone had a `type`.
+
+  - ⚠️ **`MediaShareLink::$type`** and **`MediaShareLink::TYPE`** are removed : write `additionalType`
+    (`Schema::ADDITIONAL_TYPE`). The values stay `folder` and `media`. A link stored with a `type` loses it when it is
+    read : rename the property in the database first. No released version holds this class.
+  - `Oihana::TYPE` stays, for the other classes that have a `type`.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-23** — **A media keeps its whole numbers, and takes raw projections** — feat(medias): a class for each resource of a media library.
   The types only widen : what was accepted still is.
 
