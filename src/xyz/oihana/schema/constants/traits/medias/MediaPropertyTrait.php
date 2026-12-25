@@ -107,6 +107,17 @@ trait MediaPropertyTrait
     const string MIN_WIDTH = 'minWidth' ;
 
     /**
+     * What becomes of a media the property lets go : `keep`, `trash` or `purge`.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $onRemove ;
+     * ```
+     */
+    const string ON_REMOVE = 'onRemove' ;
+
+    /**
      * What is kept of the data a photo tells of itself, a rule by data.
      *
      * Related model property:
@@ -118,6 +129,17 @@ trait MediaPropertyTrait
     const string PHOTO_DATA = 'photoData' ;
 
     /**
+     * Whether the property is never emptied, only replaced.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $required ;
+     * ```
+     */
+    const string REQUIRED = 'required' ;
+
+    /**
      * The type of resource the property belongs to.
      *
      * Related model property:
@@ -127,4 +149,15 @@ trait MediaPropertyTrait
      * ```
      */
     const string RESOURCE = 'resource' ;
+
+    /**
+     * Whether the application needs the property to work.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $system ;
+     * ```
+     */
+    const string SYSTEM = 'system' ;
 }

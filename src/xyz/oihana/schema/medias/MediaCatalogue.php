@@ -22,8 +22,8 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData` ; `embeds`, the
  *   sites whose media it takes without their file.
  * - **Where and how long** : `storage` (a key, a projected array or a {@see MediaStorage}), `trashDays`.
- * - **Who reads it** : `public`, whether a media may be read without a token once published ; `security`, what of it may
- *   reach someone without an account.
+ * - **Who reads it** : `public`, whether a media may be read without a token once published ; `autoPublish`, whether it is
+ *   published as soon as it is sent ; `security`, what of it may reach someone without an account.
  * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
  * - **Its display** : `order` ; `captures`, what an application offers to make on the spot (each a
  *   {@see MediaCapture}).
@@ -70,6 +70,14 @@ class MediaCatalogue extends Collection
      * The @context of the json-ld representation of the thing.
      */
     public const string CONTEXT = Oihana::SCHEMA ;
+
+    /**
+     * Whether a file sent to the catalogue is published at once, false by default. It has a meaning on a `public` catalogue
+     * only. The media already there are left as they are, and a file sent by someone without an account is not published.
+     *
+     * @var bool|null
+     */
+    public ?bool $autoPublish ;
 
     /**
      * What the caller may do with the catalogue, as a map of flags.

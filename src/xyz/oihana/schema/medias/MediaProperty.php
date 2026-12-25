@@ -22,6 +22,9 @@ use xyz\oihana\schema\constants\traits\medias\MediaPropertyTrait;
  *   {@see MediaCatalogue}.
  * - **What it takes** : `mimeTypes`, `maxBytes`, `minWidth`, `minHeight`, `photoData` — never more than its
  *   catalogues allow.
+ * - **What it lets go** : `onRemove`, what becomes of a media when its link is removed ; `required`, whether the property
+ *   is never emptied.
+ * - **Who may remove it** : `system`, a property the application needs.
  * - **What goes wrong** : `issues`, the catalogues it can no longer take its media from.
  *
  * ### Example
@@ -114,6 +117,20 @@ class MediaProperty extends Intangible
     public ?int $minWidth ;
 
     /**
+     * What becomes of a media when the property lets it go — its resource is removed, or the media is taken out or
+     * replaced :
+     *
+     * - `keep`, it stays in the library, by default ;
+     * - `trash`, it goes to the trash ;
+     * - `purge`, it is erased at once.
+     *
+     * Only a file sent for the resource ({@see MediaAttachment::$own}), which nothing else uses, may leave the library.
+     *
+     * @var string|null
+     */
+    public ?string $onRemove ;
+
+    /**
      * What is kept of the data a photo tells of itself, a rule by data.
      *
      * @var array<string,string>|null
@@ -121,9 +138,23 @@ class MediaProperty extends Intangible
     public ?array $photoData ;
 
     /**
+     * Whether the property always holds a media : its last one is replaced, never taken out. False by default.
+     *
+     * @var bool|null
+     */
+    public ?bool $required ;
+
+    /**
      * The type of resource the property belongs to.
      *
      * @var string|null
      */
     public ?string $resource ;
+
+    /**
+     * Whether the application needs the property to work : it is neither removed nor made inactive. False by default.
+     *
+     * @var bool|null
+     */
+    public ?bool $system ;
 }

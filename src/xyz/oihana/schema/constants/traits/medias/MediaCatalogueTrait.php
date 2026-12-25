@@ -23,6 +23,17 @@ trait MediaCatalogueTrait
     use MediaUsageTrait ;
 
     /**
+     * Whether a file sent to the catalogue is published at once.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $autoPublish ;
+     * ```
+     */
+    const string AUTO_PUBLISH = 'autoPublish' ;
+
+    /**
      * What the caller may do with the resource, as a map of flags.
      *
      * Related model property:

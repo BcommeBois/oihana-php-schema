@@ -52,6 +52,17 @@ trait MediaAttachmentTrait
     const string ORIGIN = 'origin' ;
 
     /**
+     * Whether the file was sent for this resource, rather than chosen among those of the library.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $own ;
+     * ```
+     */
+    const string OWN = 'own' ;
+
+    /**
      * The place of the media in the property, from 0.
      *
      * Related model property:

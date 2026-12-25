@@ -28,6 +28,7 @@ class MediaAttachmentTest extends TestCase
         MediaAttachment::AUTHOR   => [ Schema::_KEY => '100900' ] ,
         MediaAttachment::MEDIA    => [ Schema::_KEY => '100055' ] ,
         MediaAttachment::ORIGIN   => 'manual' ,
+        MediaAttachment::OWN      => true ,
         MediaAttachment::POSITION => 1 ,
         MediaAttachment::PROPERTY => 'photos' ,
     ] ;
@@ -61,6 +62,20 @@ class MediaAttachmentTest extends TestCase
 
         $this->assertSame( 'MediaAttachment' , $data[ Schema::AT_TYPE ] );
         $this->assertSame( 'https://schema.oihana.xyz' , $data[ Schema::AT_CONTEXT ] );
+    }
+
+    /**
+     * A file chosen among those of the library says it : a false is served, not dropped.
+     *
+     * @throws ReflectionException
+     */
+    public function testAFileChosenInTheLibraryIsNotOwn(): void
+    {
+        $chosen = [ MediaAttachment::OWN => false ] ;
+
+        $this->assertFalse( new MediaAttachment( $chosen )->jsonSerialize()[ MediaAttachment::OWN ] );
+        $this->assertFalse( new Reflection()->hydrate( $chosen , MediaAttachment::class )->own );
+        $this->assertNull( new MediaAttachment()->own ?? null );
     }
 
     /**

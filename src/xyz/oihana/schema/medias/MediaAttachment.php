@@ -68,6 +68,14 @@ class MediaAttachment extends Intangible
     public ?string $origin ;
 
     /**
+     * Whether the file was sent for this resource, true, or chosen among those of the library, false. Only a file sent for
+     * its resource may leave the library with it ({@see MediaProperty::$onRemove}).
+     *
+     * @var bool|null
+     */
+    public ?bool $own ;
+
+    /**
      * The place of the media in the property, from 0.
      *
      * @var int|null

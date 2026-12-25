@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-25** — **A media library tells what is published at once, and what leaves with its resource** —
+  feat(medias): tell what is published at once and what leaves with its resource.
+  Three things could not be said : that the files of a catalogue are public as soon as they are sent, what becomes of the
+  photos of a book once the book is removed, and which of them were sent for that book.
+
+  - **`MediaCatalogue::$autoPublish`** (`AUTO_PUBLISH`) — a file is published as soon as it is sent.
+  - **`MediaProperty::$onRemove`** (`ON_REMOVE`) — what becomes of a media the property lets go : `keep`, `trash` or `purge` ;
+    **`$required`** (`REQUIRED`) — it is never emptied, only replaced ; **`$system`** (`SYSTEM`) — the application needs it.
+  - **`MediaAttachment::$own`** (`OWN`) — the file was sent for this resource, rather than chosen among those of the library.
+
+  Each is optional : a record written before does not have it. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-25** — **A video tells its subtitles** — feat(medias): tell the subtitles of a video.
   A library may keep a text track beside a video, one for each language. `companions` says where these files are, not how a
   player gets them, and `caption` is a text of schema.org.

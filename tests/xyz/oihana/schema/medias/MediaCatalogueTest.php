@@ -24,6 +24,7 @@ class MediaCatalogueTest extends TestCase
     {
         $catalogue = new MediaCatalogue();
 
+        $this->assertNull( $catalogue->autoPublish     ?? null );
         $this->assertNull( $catalogue->can             ?? null );
         $this->assertNull( $catalogue->captures        ?? null );
         $this->assertNull( $catalogue->copies          ?? null );
@@ -67,6 +68,7 @@ class MediaCatalogueTest extends TestCase
 
     public function testConstants(): void
     {
+        $this->assertSame( 'autoPublish'     , MediaCatalogue::AUTO_PUBLISH );
         $this->assertSame( 'can'             , MediaCatalogue::CAN );
         $this->assertSame( 'captures'        , MediaCatalogue::CAPTURES );
         $this->assertSame( 'color'           , MediaCatalogue::COLOR );
@@ -98,6 +100,7 @@ class MediaCatalogueTest extends TestCase
 
     public function testConstantsAggregatedIntoOihana(): void
     {
+        $this->assertSame( 'autoPublish'   , Oihana::AUTO_PUBLISH );
         $this->assertSame( 'captures'      , Oihana::CAPTURES );
         $this->assertSame( 'copies'        , Oihana::COPIES );
         $this->assertSame( 'duplicates'    , Oihana::DUPLICATES );
@@ -107,6 +110,22 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'security'      , Oihana::SECURITY );
         $this->assertSame( 'storage'       , Oihana::STORAGE );
         $this->assertSame( 'trashDays'     , Oihana::TRASH_DAYS );
+    }
+
+    /**
+     * A catalogue that does not publish says it : a false is served, not dropped.
+     *
+     * @throws ReflectionException
+     */
+    public function testAutoPublishIsServedEvenWhenItIsFalse(): void
+    {
+        foreach ( [ true , false ] as $autoPublish )
+        {
+            $data = (array) new MediaCatalogue([ MediaCatalogue::AUTO_PUBLISH => $autoPublish ])->jsonSerialize();
+
+            $this->assertSame( $autoPublish , $data[ MediaCatalogue::AUTO_PUBLISH ] );
+            $this->assertSame( $autoPublish , new Reflection()->hydrate( [ MediaCatalogue::AUTO_PUBLISH => $autoPublish ] , MediaCatalogue::class )->autoPublish );
+        }
     }
 
     /**
