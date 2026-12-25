@@ -28,6 +28,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertNull( $catalogue->captures        ?? null );
         $this->assertNull( $catalogue->copies          ?? null );
         $this->assertNull( $catalogue->duplicates      ?? null );
+        $this->assertNull( $catalogue->embeds          ?? null );
         $this->assertNull( $catalogue->formats         ?? null );
         $this->assertNull( $catalogue->maxBytes        ?? null );
         $this->assertNull( $catalogue->maxPixels       ?? null );
@@ -71,6 +72,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'color'           , MediaCatalogue::COLOR );
         $this->assertSame( 'copies'          , MediaCatalogue::COPIES );
         $this->assertSame( 'duplicates'      , MediaCatalogue::DUPLICATES );
+        $this->assertSame( 'embeds'          , MediaCatalogue::EMBEDS );
         $this->assertSame( 'formats'         , MediaCatalogue::FORMATS );
         $this->assertSame( 'maxBytes'        , MediaCatalogue::MAX_BYTES );
         $this->assertSame( 'maxPixels'       , MediaCatalogue::MAX_PIXELS );
@@ -99,6 +101,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'captures'      , Oihana::CAPTURES );
         $this->assertSame( 'copies'        , Oihana::COPIES );
         $this->assertSame( 'duplicates'    , Oihana::DUPLICATES );
+        $this->assertSame( 'embeds'        , Oihana::EMBEDS );
         $this->assertSame( 'maxTotalBytes' , Oihana::MAX_TOTAL_BYTES );
         $this->assertSame( 'mimeTypes'     , Oihana::MIME_TYPES );
         $this->assertSame( 'security'      , Oihana::SECURITY );
@@ -240,6 +243,22 @@ class MediaCatalogueTest extends TestCase
         $data = (array) new MediaCatalogue([ MediaCatalogue::CAPTURES => [] ])->jsonSerialize();
 
         $this->assertSame( [] , $data[ MediaCatalogue::CAPTURES ] );
+    }
+
+    /**
+     * The sites are served in their order, and an empty list is served, not dropped : it says that none is taken.
+     *
+     * @throws ReflectionException
+     */
+    public function testEmbedsAreServedEvenWhenThereIsNone(): void
+    {
+        foreach ( [ [ 'vimeo' , 'youtube' ] , [] ] as $embeds )
+        {
+            $data = (array) new MediaCatalogue([ MediaCatalogue::EMBEDS => $embeds ])->jsonSerialize();
+
+            $this->assertSame( $embeds , $data[ MediaCatalogue::EMBEDS ] );
+            $this->assertSame( $embeds , new Reflection()->hydrate( [ MediaCatalogue::EMBEDS => $embeds ] , MediaCatalogue::class )->embeds );
+        }
     }
 
     public function testJsonSerializeExposesTypeAndRules(): void

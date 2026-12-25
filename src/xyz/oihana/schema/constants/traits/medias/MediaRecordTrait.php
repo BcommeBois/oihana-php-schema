@@ -158,7 +158,7 @@ trait MediaRecordTrait
 
     /**
      * The identity of the file at the source it came from : the name of the source, the identifier of the file there,
-     * its date, its checksum.
+     * its date, its checksum. For a media played on another site : the site, and the identifier of the media there.
      *
      * Related model property:
      *

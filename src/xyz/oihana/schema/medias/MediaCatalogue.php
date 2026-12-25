@@ -19,7 +19,8 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  * language ; `description`, `active`, `created`, `modified`) ; its protection flags from {@see HasProtectedResource}
  * (`color`, `protected`, `system`).
  *
- * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData`.
+ * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData` ; `embeds`, the
+ *   sites whose media it takes without their file.
  * - **Where and how long** : `storage` (a key, a projected array or a {@see MediaStorage}), `trashDays`.
  * - **Who reads it** : `public`, whether a media may be read without a token once published ; `security`, what of it may
  *   reach someone without an account.
@@ -27,7 +28,7 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  * - **Its display** : `order` ; `captures`, what an application offers to make on the spot (each a
  *   {@see MediaCapture}).
  * - **Its room, as measured** : `usedBytes`, `mediaCount`, `trashCount`, `trashBytes` from {@see HasMediaUsage} ;
- *   `unadmittedCount`, the media its types no longer take.
+ *   `unadmittedCount`, the media it no longer takes.
  * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
  *   {@see \xyz\oihana\schema\constants\Write}), the same for everyone ; `can`, what this caller may do.
  *
@@ -99,6 +100,15 @@ class MediaCatalogue extends Collection
      * @var string|null
      */
     public ?string $duplicates ;
+
+    /**
+     * The sites whose media the catalogue takes, each by the name an application gives it (`youtube`, `vimeo`…), none in
+     * an empty list. Such a media stays where it is, and is played there : its `nature` is `embedded`, its address
+     * `embedUrl`. The files the catalogue takes stay those of `mimeTypes`.
+     *
+     * @var array<string>|null
+     */
+    public ?array $embeds ;
 
     /**
      * The formats of the copies, in the order the catalogue prefers them.
@@ -205,8 +215,8 @@ class MediaCatalogue extends Collection
     public ?int $trashDays ;
 
     /**
-     * The number of media of the catalogue whose type it no longer takes, out of the trash : a type removed from its
-     * rules leaves them there, to be moved, thrown away, or taken again.
+     * The number of media of the catalogue it no longer takes, out of the trash : a type of file or a site removed from
+     * its rules leaves them there, to be moved, thrown away, or taken again.
      *
      * @var int|null
      */

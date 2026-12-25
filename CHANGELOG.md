@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-25** — **A catalogue tells the sites whose media it takes** — feat(medias): tell the sites whose media a catalogue takes.
+  A video published on another site may be a media of a library without its file : `nature` says `embedded`, `embedUrl` where
+  it is. `mimeTypes` cannot tell which sites a catalogue takes, since such a media has no type of file.
+
+  - **`MediaCatalogue::$embeds`** (`EMBEDS`) — the names of these sites, none when the list is empty.
+  - `unadmittedCount` counts the media of a site the catalogue no longer takes too, and `source` holds the site of an
+    `embedded` media with its identifier there. Neither changes its type.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-25** — **A folder tells how many files wait for it** — feat(medias): tell how many files wait for a folder.
   A file sent through a share link waits apart until it is examined, or until someone lets it in. To show which folders have
   some, an application had to ask for the files of each folder.

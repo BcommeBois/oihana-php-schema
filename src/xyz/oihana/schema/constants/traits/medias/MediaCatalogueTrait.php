@@ -67,6 +67,17 @@ trait MediaCatalogueTrait
     const string DUPLICATES = 'duplicates' ;
 
     /**
+     * The sites whose media the catalogue takes without their file (`youtube`, `vimeo`…).
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $embeds ;
+     * ```
+     */
+    const string EMBEDS = 'embeds' ;
+
+    /**
      * The formats of the copies, in the order the catalogue prefers them.
      *
      * Related model property:
@@ -210,7 +221,7 @@ trait MediaCatalogueTrait
     const string TRASH_DAYS = 'trashDays' ;
 
     /**
-     * The number of media of the catalogue whose type it no longer takes, out of the trash.
+     * The number of media of the catalogue it no longer takes, out of the trash : their type of file, or their site.
      *
      * Related model property:
      *
