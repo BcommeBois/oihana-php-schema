@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-25** — **A video tells its subtitles** — feat(medias): tell the subtitles of a video.
+  A library may keep a text track beside a video, one for each language. `companions` says where these files are, not how a
+  player gets them, and `caption` is a text of schema.org.
+
+  - **`subtitles`** (`SUBTITLES`) on every type of media — a list of `MediaObject` of schema.org, each with `inLanguage`, `name`,
+    `encodingFormat` and `contentUrl`. Worked out when the media is served, never stored.
+  - `companions` documents the `inLanguage` and the `name` of a text track.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-25** — **A catalogue tells the sites whose media it takes** — feat(medias): tell the sites whose media a catalogue takes.
   A video published on another site may be a media of a library without its file : `nature` says `embedded`, `embedUrl` where
   it is. `mimeTypes` cannot tell which sites a catalogue takes, since such a media has no type of file.

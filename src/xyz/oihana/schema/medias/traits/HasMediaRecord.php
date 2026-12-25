@@ -4,6 +4,7 @@ namespace xyz\oihana\schema\medias\traits;
 
 use oihana\reflect\attributes\HydrateWith;
 
+use org\schema\creativeWork\MediaObject;
 use org\schema\Person;
 use org\schema\PropertyValue;
 
@@ -13,9 +14,9 @@ use xyz\oihana\schema\medias\MediaStorage;
  * Provides what a media library knows of a media, whatever its type of file : {@see HasMediaPlace}, where its file
  * lives and where it came from, its copies, its trash, its publication.
  *
- * `caption`, `exifData` and `thumbnail` belong to some types of file only in schema.org ; `numberOfPages` and `peaks`
- * tell something of a PDF and of a sound only. They are declared here for all of them : a media read in part, without
- * its type, is hydrated as a plain media, and a property its class does not declare is lost.
+ * `caption`, `exifData` and `thumbnail` belong to some types of file only in schema.org ; `numberOfPages`, `peaks` and
+ * `subtitles` tell something of a PDF, of a sound and of a video only. They are declared here for all of them : a media
+ * read in part, without its type, is hydrated as a plain media, and a property its class does not declare is lost.
  *
  * The companion property name constants live in
  * {@see \xyz\oihana\schema\constants\traits\medias\MediaRecordTrait}.
@@ -38,10 +39,10 @@ trait HasMediaRecord
     /**
      * The files kept with the media, which are not media of their own : a picture that shows a PDF or a video, a text
      * track… A list of maps, each with its `role`, its checksum (`sha256`), its type (`encodingFormat`), its size in
-     * bytes (`contentSize`) and, for an image, its `width` and its `height`.
+     * bytes (`contentSize`), for an image, its `width` and its `height`, for a text track, its `inLanguage` and its `name`.
      *
      * It says where these files are, not how a reader gets them : a library serves the copies of a picture in
-     * `thumbnail`.
+     * `thumbnail`, and the text tracks of a video in `subtitles`.
      *
      * @var array<array<string,mixed>>|null
      */
@@ -134,6 +135,18 @@ trait HasMediaRecord
      */
     #[ HydrateWith( MediaStorage::class ) ]
     public null|string|array|MediaStorage $storage ;
+
+    /**
+     * The subtitles of a video : a list of files, projected or hydrated, each with its language (`inLanguage`), the name
+     * a reader is shown (`name`), its type (`encodingFormat`) and its address (`contentUrl`). A library works it out when
+     * it serves the media : it keeps these files in `companions`.
+     *
+     * Each is the MediaObject of schema.org, not the one of the library : it has no place of its own there.
+     *
+     * @var array<array<mixed>|MediaObject>|null
+     */
+    #[ HydrateWith( MediaObject::class ) ]
+    public ?array $subtitles ;
 
     /**
      * The copies of the image : its address, an image, or the list of its copies, each with its name, its size and its

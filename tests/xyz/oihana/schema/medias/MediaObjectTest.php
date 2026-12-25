@@ -86,6 +86,7 @@ class MediaObjectTest extends TestCase
         MediaObject::SERVICE              => [ Schema::_KEY => '100800' , Schema::NAME => 'robot' ] ,
         MediaObject::SOURCE               => [ 'name' => 'archive' , 'identifier' => 'A-12' ] ,
         MediaObject::STORAGE              => 'archive' ,
+        MediaObject::SUBTITLES            => [ [ Schema::IN_LANGUAGE => 'fr' , Schema::NAME => 'Français' , Schema::ENCODING_FORMAT => 'text/vtt' , Schema::CONTENT_URL => 'https://api.example.org/medias/100055/content?subtitle=fr' ] ] ,
         MediaObject::THUMBNAIL            => [ [ Schema::NAME => 'thumb' , Schema::WIDTH => 160 ] ] ,
         MediaObject::TRASHED              => '2030-01-20T00:00:00Z' ,
         MediaObject::TRASHED_BY           => [ Schema::_KEY => '100901' ] ,
@@ -209,6 +210,25 @@ class MediaObjectTest extends TestCase
         $this->assertInstanceOf( Service::class        , $media->service );
         $this->assertInstanceOf( MediaStorage::class   , $media->storage );
         $this->assertSame( 482113                      , $media->contentSize );
+    }
+
+    /**
+     * A subtitle is a file kept with its video, not a media of the library : it is the MediaObject of schema.org.
+     *
+     * @param class-string<SchemaMediaObject> $class
+     *
+     * @throws ReflectionException
+     */
+    #[DataProvider( 'classes' )]
+    public function testViaReflectionASubtitleIsAMediaObjectOfSchema( string $class ): void
+    {
+        $subtitle = new Reflection()->hydrate( self::RECORD , $class )->subtitles[ 0 ] ;
+
+        $this->assertSame( SchemaMediaObject::class   , $subtitle::class );
+        $this->assertSame( 'fr'                       , $subtitle->inLanguage );
+        $this->assertSame( 'Français'                 , $subtitle->name );
+        $this->assertSame( 'MediaObject'              , $subtitle->jsonSerialize()[ Schema::AT_TYPE ] );
+        $this->assertSame( SchemaMediaObject::CONTEXT , $subtitle->jsonSerialize()[ Schema::AT_CONTEXT ] );
     }
 
     /**

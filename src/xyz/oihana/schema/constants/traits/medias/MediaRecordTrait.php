@@ -37,10 +37,10 @@ trait MediaRecordTrait
     /**
      * The files kept with the media, which are not media of their own : a picture that shows a PDF or a video, a text
      * track… A list of maps, each with its `role`, its checksum (`sha256`), its type (`encodingFormat`), its size in
-     * bytes (`contentSize`) and, for an image, its `width` and its `height`.
+     * bytes (`contentSize`), for an image, its `width` and its `height`, for a text track, its `inLanguage` and its `name`.
      *
      * It says where these files are, not how a reader gets them : a library serves the copies of a picture in
-     * `thumbnail`.
+     * `thumbnail`, and the text tracks of a video in `subtitles`.
      *
      * Related model property:
      *
@@ -178,6 +178,21 @@ trait MediaRecordTrait
      * ```
      */
     const string STORAGE = 'storage' ;
+
+    /**
+     * The subtitles of a video : a list of files, projected or hydrated, each with its language (`inLanguage`), the name
+     * a reader is shown (`name`), its type (`encodingFormat`) and its address (`contentUrl`). A library works it out when
+     * it serves the media : it keeps these files in `companions`.
+     *
+     * Each is the MediaObject of schema.org, not the one of the library : it has no place of its own there.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $subtitles ;
+     * ```
+     */
+    const string SUBTITLES = 'subtitles' ;
 
     /**
      * The copies of the image : its address, an image, or the list of its copies, each with its name, its size and its
