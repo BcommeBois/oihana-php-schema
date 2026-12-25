@@ -71,4 +71,14 @@ class MediaFolder extends Collection
      * @var array<string, int>|null
      */
     public ?array $closing ;
+
+    /**
+     * How many files sent through share links wait for the folder : those not examined yet, and those held until someone
+     * decides. A file refused is not counted, nor one sent to a folder it holds.
+     *
+     * Computed : given only to a reader who may see these files, never stored.
+     *
+     * @var int|null
+     */
+    public ?int $pendingDeposits ;
 }

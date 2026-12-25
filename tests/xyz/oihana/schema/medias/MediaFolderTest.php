@@ -37,6 +37,7 @@ class MediaFolderTest extends TestCase
         MediaFolder::IN_CATALOGUE        => [ Schema::_KEY => 'posters' ] ,
         MediaFolder::LINK_RULES          => [ 'canDownload' => false ] ,
         MediaFolder::NOTIFIES_MANAGERS   => true ,
+        MediaFolder::PENDING_DEPOSITS    => 2 ,
         MediaFolder::SERVICE             => [ Schema::_KEY => '100800' ] ,
     ] ;
 
@@ -69,6 +70,17 @@ class MediaFolderTest extends TestCase
 
         $this->assertSame( 'MediaFolder' , $data[ Schema::AT_TYPE ] );
         $this->assertSame( 'https://schema.oihana.xyz' , $data[ Schema::AT_CONTEXT ] );
+    }
+
+    /**
+     * None and not told are two answers : a reader who may not see the files is told nothing.
+     *
+     * @throws ReflectionException
+     */
+    public function testNoPendingDepositIsToldAsZero(): void
+    {
+        $this->assertSame( 0 , new MediaFolder( [ MediaFolder::PENDING_DEPOSITS => 0 ] )->jsonSerialize()[ MediaFolder::PENDING_DEPOSITS ] );
+        $this->assertArrayNotHasKey( MediaFolder::PENDING_DEPOSITS , new MediaFolder( [ Schema::NAME => 'Exhibitions' ] )->jsonSerialize() );
     }
 
     /**

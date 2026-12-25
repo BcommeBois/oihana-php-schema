@@ -54,4 +54,15 @@ trait MediaFolderTrait
      * ```
      */
     const string CLOSING = 'closing' ;
+
+    /**
+     * How many files sent through share links wait for the folder. Computed, never stored.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $pendingDeposits ;
+     * ```
+     */
+    const string PENDING_DEPOSITS = 'pendingDeposits' ;
 }

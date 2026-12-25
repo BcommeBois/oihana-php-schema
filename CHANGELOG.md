@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-25** — **A folder tells how many files wait for it** — feat(medias): tell how many files wait for a folder.
+  A file sent through a share link waits apart until it is examined, or until someone lets it in. To show which folders have
+  some, an application had to ask for the files of each folder.
+
+  - **`MediaFolder::$pendingDeposits`** (`PENDING_DEPOSITS`) — how many wait or are held ; one refused is not counted. Worked
+    out when the folder is served, never stored.
+
+  The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-24** — **A file deposited through a share link** — feat(medias): tell a file deposited through a share link.
   Someone without an account may send files to a folder of a library. Their file is not a media yet : it waits apart until
   it is examined, so that nothing shows it by mistake.
