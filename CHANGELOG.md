@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-26** — **A field that takes a media names the rule it follows** — feat(medias): name the property of a field that takes a media.
+  A write surface told that a field holds a text or a boolean. For an icon it could say `media`, not which media may be chosen :
+  the catalogues, the types of file and the weight are the rule of a property.
+
+  - **`constants\Write::PROPERTY`** (`property`) — the key of that property, `categories.icon`. Absent when the field takes no media.
+  - `ThesaurusScheme::$writes` documents it, and the value `media` of `type`.
+
+  The wiki (`wiki/{fr,en}/oihana/{medias,thesaurus}.md`) says it.
+
 - **2026-12-26** — **A property tells what it holds, and which of its media it no longer takes** —
   feat(medias): tell what a property holds and which types have one.
   The rules of a property may be narrowed while resources use it : the media already linked stay. Nothing could say how many,

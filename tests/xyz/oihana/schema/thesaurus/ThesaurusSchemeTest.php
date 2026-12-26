@@ -11,6 +11,7 @@ use org\schema\constants\Schema;
 use org\schema\creativeWork\DefinedTermSet;
 
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\Write;
 use xyz\oihana\schema\thesaurus\ConceptScheme;
 use xyz\oihana\schema\thesaurus\ThesaurusDomain;
 use xyz\oihana\schema\thesaurus\ThesaurusScheme;
@@ -149,6 +150,7 @@ class ThesaurusSchemeTest extends TestCase
                 'patch' =>
                 [
                     'color' => [ 'type' => 'string' , 'erasable' => true ] ,
+                    'icon'  => [ 'type' => 'media'  , 'property' => 'categories.icon' , 'erasable' => true ] ,
                 ],
             ],
         ]);
@@ -161,6 +163,10 @@ class ThesaurusSchemeTest extends TestCase
         $this->assertTrue           ( $writes[ 'post'  ][ 'name'   ][ 'required' ] );
         $this->assertTrue           ( $writes[ 'post'  ][ 'active' ][ 'default'  ] );
         $this->assertTrue           ( $writes[ 'patch' ][ 'color'  ][ 'erasable' ] );
+
+        // A media is chosen under the rule of a property : the field names it, and no other field does.
+        $this->assertSame( 'categories.icon' , $writes[ 'patch' ][ 'icon' ][ Write::PROPERTY ] );
+        $this->assertArrayNotHasKey( Write::PROPERTY , $writes[ 'patch' ][ 'color' ] );
 
         // Clearing supposes something is already there : a creation never carries it.
         $this->assertArrayNotHasKey( 'erasable' , $writes[ 'post' ][ 'name' ] );

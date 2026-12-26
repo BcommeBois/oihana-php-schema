@@ -21,6 +21,13 @@ use oihana\reflect\traits\ConstantsTrait;
  * ] ;
  * ```
  *
+ * A field that takes a media names the property whose rule the media must meet, by its key
+ * ({@see \xyz\oihana\schema\medias\MediaProperty}) : what may be chosen is read there, not in the descriptor.
+ *
+ * ```php
+ * $writes[ 'patch' ][ 'icon' ] = [ Write::TYPE => 'media' , Write::PROPERTY => 'categories.icon' , Write::ERASABLE => true ] ;
+ * ```
+ *
  * The map draws its meaning from the **presence** of its keys : a verb key on an empty value is a verb with no body,
  * an absent verb key is a verb not exposed, an empty map is a read-only resource. A key of a descriptor states a
  * capability and is absent when the capability is : no `required` means the field may be omitted, no `erasable` means
@@ -47,12 +54,17 @@ class Write
     public const string ERASABLE = 'erasable' ;
 
     /**
+     * The key of the property whose rule a media must meet — `categories.icon`. Absent when the field takes no media.
+     */
+    public const string PROPERTY = 'property' ;
+
+    /**
      * Whether the field may not be omitted. Absent when it may be.
      */
     public const string REQUIRED = 'required' ;
 
     /**
-     * What the field holds — `string`, `i18n`, `bool`, `int`, … — which picks the widget of the form.
+     * What the field holds — `string`, `i18n`, `bool`, `int`, `media`, … — which picks the widget of the form.
      */
     public const string TYPE = 'type' ;
 }

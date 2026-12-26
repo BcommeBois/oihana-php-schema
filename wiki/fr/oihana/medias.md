@@ -104,7 +104,7 @@ $media = new $class( $document );
 
 Un stockage et un catalogue portent deux cartes, servies à côté de la ressource, et gardées en simples tableaux :
 
-- **`writes`** — *ce qu*'une écriture honore, le même pour tous : par verbe HTTP, puis par champ, un descripteur dont les clés sont les constantes de [`Write`](../../../src/xyz/oihana/schema/constants/Write.php) (`type`, `required`, `erasable`, `default`). La carte parle par la présence de ses clés : un verbe sur une valeur vide n'a pas de corps, un verbe absent n'est pas exposé, une carte vide désigne une ressource en lecture seule. C'est le contrat de `ThesaurusScheme::$writes` ([thésaurus](thesaurus.md)).
+- **`writes`** — *ce qu*'une écriture honore, le même pour tous : par verbe HTTP, puis par champ, un descripteur dont les clés sont les constantes de [`Write`](../../../src/xyz/oihana/schema/constants/Write.php) (`type`, `required`, `erasable`, `default`, et `property` pour un champ qui reçoit un média). La carte parle par la présence de ses clés : un verbe sur une valeur vide n'a pas de corps, un verbe absent n'est pas exposé, une carte vide désigne une ressource en lecture seule. C'est le contrat de `ThesaurusScheme::$writes` ([thésaurus](thesaurus.md)).
 - **`can`** — ce que *cet appelant* peut faire, une carte de booléens calculée d'après ses droits.
 
 ```php

@@ -15,6 +15,7 @@ class WriteTest extends TestCase
     [
         'DEFAULT'  => 'default'  ,
         'ERASABLE' => 'erasable' ,
+        'PROPERTY' => 'property' ,
         'REQUIRED' => 'required' ,
         'TYPE'     => 'type'     ,
     ];

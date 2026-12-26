@@ -139,14 +139,16 @@ class ThesaurusScheme extends ConceptScheme
      * **Every field describes itself**, so a consumer draws its form without
      * knowing the family beforehand :
      *
-     * - `type` — what the field holds (`string`, `i18n`, `bool`, `int`…). It
+     * - `type` — what the field holds (`string`, `i18n`, `bool`, `int`, `media`…). It
      *   picks the widget, and on an `i18n` field it also says one language may
      *   be cleared on its own ;
      * - `required` — present only when the field may not be omitted ;
      * - `erasable` — present only when an explicit `null` takes the value back.
      *   It never appears on a creation : clearing supposes something is already
      *   there, and only a body read as partial strips the nulls it receives ;
-     * - `default` — what the server poses when the caller stays silent.
+     * - `default` — what the server poses when the caller stays silent ;
+     * - `property` — on a `media` field only, the key of the property whose rule
+     *   the media must meet (`categories.icon`).
      *
      * An absent key is an answer of its own. An empty array reads as read-only,
      * and a missing verb key means the verb is not exposed at all.
@@ -165,6 +167,7 @@ class ThesaurusScheme extends ConceptScheme
      *     [
      *         'active' => [ 'type' => 'bool'   ] ,
      *         'color'  => [ 'type' => 'string' , 'erasable' => true ] ,
+     *         'icon'   => [ 'type' => 'media'  , 'property' => 'categories.icon' , 'erasable' => true ] ,
      *     ],
      * ] ;
      *

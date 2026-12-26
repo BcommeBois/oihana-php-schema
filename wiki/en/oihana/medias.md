@@ -104,7 +104,7 @@ $media = new $class( $document );
 
 A storage and a catalogue carry two maps, served beside the resource, and kept as plain arrays :
 
-- **`writes`** — *what* a write honors, the same for every caller : per HTTP verb, then per field, a descriptor whose keys are the constants of [`Write`](../../../src/xyz/oihana/schema/constants/Write.php) (`type`, `required`, `erasable`, `default`). The map speaks through the presence of its keys : a verb on an empty value has no body, an absent verb is not exposed, an empty map is a read-only resource. This is the same contract as `ThesaurusScheme::$writes` ([thesaurus](thesaurus.md)).
+- **`writes`** — *what* a write honors, the same for every caller : per HTTP verb, then per field, a descriptor whose keys are the constants of [`Write`](../../../src/xyz/oihana/schema/constants/Write.php) (`type`, `required`, `erasable`, `default`, and `property` for a field that takes a media). The map speaks through the presence of its keys : a verb on an empty value has no body, an absent verb is not exposed, an empty map is a read-only resource. This is the same contract as `ThesaurusScheme::$writes` ([thesaurus](thesaurus.md)).
 - **`can`** — *what this caller* may do, a map of booleans computed from its rights.
 
 ```php
