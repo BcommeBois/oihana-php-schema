@@ -171,8 +171,8 @@ Each class pairs a **property-bearing trait** with its **constant trait**, so a 
 
 | Property trait                                                                                      | Carries                                                            |
 |-----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| [`HasColor`](../../../src/xyz/oihana/schema/traits/HasColor.php)                                        | `color` (shared by `ThesaurusTerm`, `ProductCategoryTerm`, `ProductPriceCategoryTerm`, `ThesaurusDomain` and `ThesaurusScheme` — and, outside the thesaurus, by [`ProductType`](products.md)) |
-| [`HasIcon`](../../../src/xyz/oihana/schema/traits/HasIcon.php)                                          | `icon` — an image of a media library ([`ImageObject`](medias.md)), shared by these same classes, [`ProductType`](products.md) included. `null` : no icon |
+| [`HasColor`](../../../src/xyz/oihana/schema/traits/HasColor.php)                                        | `color` (shared by `ThesaurusTerm`, `ProductCategoryTerm`, `ProductPriceCategoryTerm`, `ThesaurusDomain` and `ThesaurusScheme` — and, outside the thesaurus, by [`ProductType`, `Certification`, `PriceSegmentation` and `TaxRate`](products.md)) |
+| [`HasIcon`](../../../src/xyz/oihana/schema/traits/HasIcon.php)                                          | `icon` — an image of a media library ([`ImageObject`](medias.md)), shared by these same classes, [those of the products](products.md) included. `null` : no icon |
 | [`HasSkosRelations`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosRelations.php)              | `broader`, `narrower`, the transitive forms, `related`            |
 | [`HasSkosNotes`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosNotes.php)                      | the six SKOS documentation notes                                  |
 | [`HasSkosMappings`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosMappings.php)                | the five cross-scheme `*Match` relations                          |

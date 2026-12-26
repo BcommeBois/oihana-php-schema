@@ -12,15 +12,18 @@ use xyz\oihana\schema\medias\ImageObject;
  * Like {@see HasColor}, it is a presentation hint a user interface draws beside the name of the entity. It is composed by
  * the thesaurus families ({@see \xyz\oihana\schema\thesaurus\ThesaurusTerm},
  * {@see \xyz\oihana\schema\thesaurus\ProductCategoryTerm}, {@see \xyz\oihana\schema\thesaurus\ProductPriceCategoryTerm},
- * {@see \xyz\oihana\schema\thesaurus\ThesaurusDomain} and {@see \xyz\oihana\schema\thesaurus\ThesaurusScheme}) and by the
- * product type ({@see \xyz\oihana\schema\products\ProductType}).
+ * {@see \xyz\oihana\schema\thesaurus\ThesaurusDomain} and {@see \xyz\oihana\schema\thesaurus\ThesaurusScheme}), by the
+ * product type ({@see \xyz\oihana\schema\products\ProductType}), the certification
+ * ({@see \xyz\oihana\schema\products\Certification}), the price segmentation
+ * ({@see \xyz\oihana\schema\products\PriceSegmentation}) and the tax rate ({@see \xyz\oihana\schema\products\TaxRate}).
  *
  * The icon is the image itself, not its address : it tells its type of file, its size and the addresses of its copies. The
  * same image may be the icon of several entities.
  *
  * The constant of its name, `ICON`, lives next to the one of the color : in
  * {@see \xyz\oihana\schema\constants\traits\thesaurus\ThesaurusTermTrait} for the thesaurus families, in
- * {@see \xyz\oihana\schema\constants\traits\products\ProductType} for the product type.
+ * {@see \xyz\oihana\schema\constants\traits\products\ProductType} for the product type. The others are named with
+ * {@see \xyz\oihana\schema\constants\Oihana::ICON}.
  *
  * @package xyz\oihana\schema\traits
  * @author  Marc Alcaraz (ekameleon)

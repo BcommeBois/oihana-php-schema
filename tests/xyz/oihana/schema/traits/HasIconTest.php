@@ -15,7 +15,10 @@ use org\schema\Thing;
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\medias\ImageObject;
+use xyz\oihana\schema\products\Certification;
+use xyz\oihana\schema\products\PriceSegmentation;
 use xyz\oihana\schema\products\ProductType;
+use xyz\oihana\schema\products\TaxRate;
 use xyz\oihana\schema\thesaurus\DeliveryMethodTerm;
 use xyz\oihana\schema\thesaurus\DeliveryRouteTerm;
 use xyz\oihana\schema\thesaurus\ProductCategoryTerm;
@@ -52,14 +55,17 @@ final class HasIconTest extends TestCase
     {
         return
         [
-            'a delivery method'  => [ DeliveryMethodTerm::class       ] ,
-            'a delivery route'   => [ DeliveryRouteTerm::class        ] ,
-            'a product category' => [ ProductCategoryTerm::class      ] ,
-            'a price category'   => [ ProductPriceCategoryTerm::class ] ,
-            'a product type'     => [ ProductType::class              ] ,
-            'a domain'           => [ ThesaurusDomain::class          ] ,
-            'a scheme'           => [ ThesaurusScheme::class          ] ,
-            'a term'             => [ ThesaurusTerm::class            ] ,
+            'a certification'      => [ Certification::class            ] ,
+            'a delivery method'    => [ DeliveryMethodTerm::class       ] ,
+            'a delivery route'     => [ DeliveryRouteTerm::class        ] ,
+            'a product category'   => [ ProductCategoryTerm::class      ] ,
+            'a price category'     => [ ProductPriceCategoryTerm::class ] ,
+            'a price segmentation' => [ PriceSegmentation::class        ] ,
+            'a product type'       => [ ProductType::class              ] ,
+            'a tax rate'           => [ TaxRate::class                  ] ,
+            'a domain'             => [ ThesaurusDomain::class          ] ,
+            'a scheme'             => [ ThesaurusScheme::class          ] ,
+            'a term'               => [ ThesaurusTerm::class            ] ,
         ];
     }
 

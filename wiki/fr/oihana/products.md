@@ -294,8 +294,8 @@ Le `priceSpecification` est typiquement un `CompoundPriceSpecification` dont les
 | Classe | Rôle |
 |---|---|
 | `StockLevel` | Le niveau de stock, avec son point de vente (`assignedPOS` hydraté en `Warehouse`). |
-| `TaxRate` | Le taux de TVA. |
-| `PriceSegmentation` | La segmentation tarifaire d'un client ou d'un produit. |
+| `TaxRate` | Le taux de TVA, avec sa couleur `color` et son icône `icon`. |
+| `PriceSegmentation` | La segmentation tarifaire d'un client ou d'un produit, avec sa couleur `color` et son icône `icon`. |
 | `ExtraPriceSpecification` | Une majoration/minoration, convertible en `UnitPriceSpecification` (`toUnitPriceSpecification()`). |
 | `FeeSpecification` | Un frais dû en plus du prix, avec le barème publié dont il dérive (`rate`) et, s'il n'est pas chiffrable, la raison (`unresolvedReason`). |
 | `PhysicalQuantity` | Un niveau de l'arbre des quantités éligibles : une `QuantitativeValue` qui dit en plus ce qu'elle pèse (`weight`) et ce qu'elle occupe (`volume`). |
@@ -307,6 +307,7 @@ Le `priceSpecification` est typiquement un `CompoundPriceSpecification` dont les
 | `ProductWarehouseInfo` / `ProviderProductWarehouseInfo` | Les informations produit par dépôt, côté maison et côté fournisseur. |
 | `ProductWarehouseAvailability` | La disponibilité d'un produit dans un dépôt. |
 | `ProductType` | Le type fonctionnel du produit — `stockable`, `trackable`, ainsi que la couleur d'affichage maison `color` (`#RRGGBB`, via [`HasColor`](thesaurus.md), le même indice que portent les familles du thésaurus) et l'icône `icon` (via `HasIcon`). |
+| `Certification` | Une certification de schema.org, avec en plus une couleur `color` et une icône `icon`. Elle reste une `Certification` : `Product::$hasCertification` l'accepte telle quelle. |
 
 ## Les énumérations
 

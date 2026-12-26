@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-26** — **A certification, a tax rate and a price segmentation have a color and an icon** —
+  feat(products): give three more classes a color and an icon.
+  A user interface that lists them had nothing to draw beside their names, as it does for a product type or a term.
+
+  - **`products\Certification`** — the certification of Schema.org, with `$color` and `$icon`. It is accepted wherever the one of
+    Schema.org is, `Product::$hasCertification` among others.
+  - **`products\TaxRate`** and **`products\PriceSegmentation`** — `$color` and `$icon`.
+
+  Both are optional, and absent of the JSON when they were not read. The wiki (`wiki/{fr,en}/oihana/{products,thesaurus}.md`) says it.
+
 - **2026-12-26** — **An application tells its logos** — feat(interface): tell the logos of an application.
   A logo written in the code of an application changes only with a release. Nothing could hold the one chosen in its data.
 

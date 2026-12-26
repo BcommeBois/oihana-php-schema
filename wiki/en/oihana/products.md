@@ -294,8 +294,8 @@ The `priceSpecification` is typically a `CompoundPriceSpecification` whose compo
 | Class | Role |
 |---|---|
 | `StockLevel` | The stock level, with its point of sale (`assignedPOS` hydrated as a `Warehouse`). |
-| `TaxRate` | The VAT rate. |
-| `PriceSegmentation` | The price segmentation of a customer or a product. |
+| `TaxRate` | The VAT rate, with its `color` and its `icon`. |
+| `PriceSegmentation` | The price segmentation of a customer or a product, with its `color` and its `icon`. |
 | `ExtraPriceSpecification` | A surcharge/discount, convertible into a `UnitPriceSpecification` (`toUnitPriceSpecification()`). |
 | `FeeSpecification` | A fee owed on top of the price, with the published rate it derives from (`rate`) and, when it cannot be priced, the reason (`unresolvedReason`). |
 | `PhysicalQuantity` | A level of the eligible-quantity tree: a `QuantitativeValue` that also says what it weighs (`weight`) and what space it takes (`volume`). |
@@ -307,6 +307,7 @@ The `priceSpecification` is typically a `CompoundPriceSpecification` whose compo
 | `ProductWarehouseInfo` / `ProviderProductWarehouseInfo` | The per-warehouse product information, house side and supplier side. |
 | `ProductWarehouseAvailability` | The availability of a product in a warehouse. |
 | `ProductType` | The functional type of the product — `stockable`, `trackable`, plus the house display `color` (`#RRGGBB`, from [`HasColor`](thesaurus.md), the same hint the thesaurus families carry) and the `icon` (from `HasIcon`). |
+| `Certification` | A certification of schema.org, with a `color` and an `icon` on top. It stays a `Certification`: `Product::$hasCertification` accepts it unchanged. |
 
 ## The enumerations
 
