@@ -25,7 +25,10 @@ use xyz\oihana\schema\constants\traits\medias\MediaPropertyTrait;
  * - **What it lets go** : `onRemove`, what becomes of a media when its link is removed ; `required`, whether the property
  *   is never emptied.
  * - **Who may remove it** : `system`, a property the application needs.
- * - **What goes wrong** : `issues`, the catalogues it can no longer take its media from.
+ * - **Whether it is shown** : `declared`, a property no resource shows holds media nobody sees.
+ * - **What it holds, as measured** : `mediaCount`, `trashCount` ; `unadmittedCount` and `unadmittedReasons`, the media it
+ *   no longer takes since its rules changed. They stay where they are.
+ * - **What goes wrong** : `issues`.
  *
  * ### Example
  * ```php
@@ -74,8 +77,17 @@ class MediaProperty extends Intangible
     public ?array $catalogues ;
 
     /**
-     * What is wrong with the catalogues of the property, a list of reasons (`archivedCatalogues`, `unknownCatalogue`…),
-     * empty when all is well. It is computed when the property is read, never stored.
+     * Whether the resources of the type show the property : false, its media are kept and no resource shows them. It is
+     * computed when the property is read, never stored.
+     *
+     * @var bool|null
+     */
+    public ?bool $declared ;
+
+    /**
+     * What is wrong with the property itself, a list of reasons (`archivedCatalogues`, `unknownCatalogue`…), empty when
+     * all is well. The media it no longer takes are not one of them ({@see self::$unadmittedCount}). It is computed when
+     * the property is read, never stored.
      *
      * @var array<string>|null
      */
@@ -94,6 +106,14 @@ class MediaProperty extends Intangible
      * @var int|null
      */
     public ?int $maxBytes ;
+
+    /**
+     * The number of media the property holds, on all the resources of its type, out of the trash. As measured, never
+     * stored : a media two resources hold counts twice.
+     *
+     * @var int|null
+     */
+    public ?int $mediaCount ;
 
     /**
      * The types of file the property takes.
@@ -157,4 +177,28 @@ class MediaProperty extends Intangible
      * @var bool|null
      */
     public ?bool $system ;
+
+    /**
+     * The number of media in the trash the property still holds : no resource shows them, and they come back with it when
+     * they are restored. As measured, never stored.
+     *
+     * @var int|null
+     */
+    public ?int $trashCount ;
+
+    /**
+     * The number of media the property holds and no longer takes, since its rules or those of a catalogue changed. They
+     * stay linked ; those of the trash are not counted. As measured, never stored.
+     *
+     * @var int|null
+     */
+    public ?int $unadmittedCount ;
+
+    /**
+     * How many media the property no longer takes, by reason : `[ 'maxBytes' => 2 , 'mimeType' => 1 ]`. A media refused for
+     * two reasons counts in both, once in {@see self::$unadmittedCount}. As measured, never stored.
+     *
+     * @var array<string,int>|null
+     */
+    public ?array $unadmittedReasons ;
 }

@@ -8,6 +8,21 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-26** — **A property tells what it holds, and which of its media it no longer takes** —
+  feat(medias): tell what a property holds and which types have one.
+  The rules of a property may be narrowed while resources use it : the media already linked stay. Nothing could say how many,
+  nor why, nor that a property is shown by no resource at all.
+
+  - **`MediaProperty`** — `$mediaCount` (`MEDIA_COUNT`), `$trashCount` (`TRASH_COUNT`), `$unadmittedCount` (`UNADMITTED_COUNT`),
+    `$unadmittedReasons` (`UNADMITTED_REASONS`), how many by reason, and `$declared` (`DECLARED`), whether a resource shows it.
+  - **`MediaResourceType`** — a type of resource that holds media : its key, its labels, its `path` (`PATH`), and its `fields`
+    (`FIELDS`), the properties its resources show. An application declares it in its code.
+  - **`MediaAttachment`** — `$reasons` (`REASONS`), why the property no longer takes the media ; `$resource` (`RESOURCE`) and
+    `$resourceType` (`RESOURCE_TYPE`), where the media is used.
+  - `issues` tells what is wrong with the property itself, no longer with its catalogues alone.
+
+  All are worked out when they are read, never stored. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-26** — **A thesaurus term has an icon** — feat(thesaurus): give the terms an icon.
   A term had a color to be drawn with, and nothing else. `image` of schema.org is a picture of the thing itself, not the sign
   a list draws beside its name.

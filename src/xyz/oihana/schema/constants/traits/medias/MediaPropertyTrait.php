@@ -41,7 +41,18 @@ trait MediaPropertyTrait
     const string CATALOGUES = 'catalogues' ;
 
     /**
-     * What is wrong with the catalogues of the property, a list of reasons.
+     * Whether the resources of the type show the property.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $declared ;
+     * ```
+     */
+    const string DECLARED = 'declared' ;
+
+    /**
+     * What is wrong with the property itself, a list of reasons.
      *
      * Related model property:
      *
@@ -72,6 +83,17 @@ trait MediaPropertyTrait
      * ```
      */
     const string MAX_BYTES = 'maxBytes' ;
+
+    /**
+     * The number of media the property holds, on all the resources of its type, out of the trash.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $mediaCount ;
+     * ```
+     */
+    const string MEDIA_COUNT = 'mediaCount' ;
 
     /**
      * The types of file the resource takes (`image/webp`, `image/*`, `application/pdf`…).
@@ -160,4 +182,37 @@ trait MediaPropertyTrait
      * ```
      */
     const string SYSTEM = 'system' ;
+
+    /**
+     * The number of media in the trash the property still holds.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $trashCount ;
+     * ```
+     */
+    const string TRASH_COUNT = 'trashCount' ;
+
+    /**
+     * The number of media the property holds and no longer takes, out of the trash.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?int $unadmittedCount ;
+     * ```
+     */
+    const string UNADMITTED_COUNT = 'unadmittedCount' ;
+
+    /**
+     * How many media the property no longer takes, by reason.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $unadmittedReasons ;
+     * ```
+     */
+    const string UNADMITTED_REASONS = 'unadmittedReasons' ;
 }

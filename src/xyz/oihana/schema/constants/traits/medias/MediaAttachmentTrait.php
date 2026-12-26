@@ -83,4 +83,37 @@ trait MediaAttachmentTrait
      * ```
      */
     const string PROPERTY = 'property' ;
+
+    /**
+     * Why the property no longer takes the media, a list of reasons.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $reasons ;
+     * ```
+     */
+    const string REASONS = 'reasons' ;
+
+    /**
+     * The resource the media is linked to, as a reader reads it.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Thing $resource ;
+     * ```
+     */
+    const string RESOURCE = 'resource' ;
+
+    /**
+     * The type of the resource, with its label and its path.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|MediaResourceType $resourceType ;
+     * ```
+     */
+    const string RESOURCE_TYPE = 'resourceType' ;
 }

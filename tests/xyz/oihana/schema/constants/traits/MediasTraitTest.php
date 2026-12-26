@@ -16,6 +16,7 @@ use xyz\oihana\schema\constants\traits\medias\MediaHistoryActionTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaPlaceTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaPropertyTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaRecordTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaResourceTypeTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaShareEventTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaShareLinkTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaShareTermsTrait;
@@ -32,6 +33,7 @@ use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\medias\MediaHistoryAction;
 use xyz\oihana\schema\medias\MediaObject;
 use xyz\oihana\schema\medias\MediaProperty;
+use xyz\oihana\schema\medias\MediaResourceType;
 use xyz\oihana\schema\medias\MediaShare;
 use xyz\oihana\schema\medias\MediaShareEvent;
 use xyz\oihana\schema\medias\MediaShareLink;
@@ -59,6 +61,7 @@ class MediasTraitTest extends TestCase
             'media'             => [ MediaRecordTrait::class        , MediaObject::class        ] ,
             'place'             => [ MediaPlaceTrait::class         , MediaObject::class        ] ,
             'property'          => [ MediaPropertyTrait::class      , MediaProperty::class      ] ,
+            'resource type'     => [ MediaResourceTypeTrait::class  , MediaResourceType::class  ] ,
             'share'             => [ MediaShareTrait::class         , MediaShare::class         ] ,
             'share event'       => [ MediaShareEventTrait::class    , MediaShareEvent::class    ] ,
             'share link'        => [ MediaShareLinkTrait::class     , MediaShareLink::class     ] ,

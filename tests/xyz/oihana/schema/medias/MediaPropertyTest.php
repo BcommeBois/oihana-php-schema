@@ -20,19 +20,24 @@ class MediaPropertyTest extends TestCase
     {
         $property = new MediaProperty();
 
-        $this->assertNull( $property->author     ?? null );
-        $this->assertNull( $property->catalogues ?? null );
-        $this->assertNull( $property->issues     ?? null );
-        $this->assertNull( $property->max        ?? null );
-        $this->assertNull( $property->maxBytes   ?? null );
-        $this->assertNull( $property->mimeTypes  ?? null );
-        $this->assertNull( $property->minHeight  ?? null );
-        $this->assertNull( $property->minWidth   ?? null );
-        $this->assertNull( $property->onRemove   ?? null );
-        $this->assertNull( $property->photoData  ?? null );
-        $this->assertNull( $property->required   ?? null );
-        $this->assertNull( $property->resource   ?? null );
-        $this->assertNull( $property->system     ?? null );
+        $this->assertNull( $property->author            ?? null );
+        $this->assertNull( $property->catalogues        ?? null );
+        $this->assertNull( $property->declared          ?? null );
+        $this->assertNull( $property->issues            ?? null );
+        $this->assertNull( $property->max               ?? null );
+        $this->assertNull( $property->maxBytes          ?? null );
+        $this->assertNull( $property->mediaCount        ?? null );
+        $this->assertNull( $property->mimeTypes         ?? null );
+        $this->assertNull( $property->minHeight         ?? null );
+        $this->assertNull( $property->minWidth          ?? null );
+        $this->assertNull( $property->onRemove          ?? null );
+        $this->assertNull( $property->photoData         ?? null );
+        $this->assertNull( $property->required          ?? null );
+        $this->assertNull( $property->resource          ?? null );
+        $this->assertNull( $property->system            ?? null );
+        $this->assertNull( $property->trashCount        ?? null );
+        $this->assertNull( $property->unadmittedCount   ?? null );
+        $this->assertNull( $property->unadmittedReasons ?? null );
     }
 
     public function testIsIntangible(): void
@@ -47,32 +52,40 @@ class MediaPropertyTest extends TestCase
 
     public function testConstants(): void
     {
-        $this->assertSame( 'author'     , MediaProperty::AUTHOR );
-        $this->assertSame( 'catalogues' , MediaProperty::CATALOGUES );
-        $this->assertSame( 'issues'     , MediaProperty::ISSUES );
-        $this->assertSame( 'max'        , MediaProperty::MAX );
-        $this->assertSame( 'maxBytes'   , MediaProperty::MAX_BYTES );
-        $this->assertSame( 'mimeTypes'  , MediaProperty::MIME_TYPES );
-        $this->assertSame( 'minHeight'  , MediaProperty::MIN_HEIGHT );
-        $this->assertSame( 'minWidth'   , MediaProperty::MIN_WIDTH );
-        $this->assertSame( 'onRemove'   , MediaProperty::ON_REMOVE );
-        $this->assertSame( 'photoData'  , MediaProperty::PHOTO_DATA );
-        $this->assertSame( 'required'   , MediaProperty::REQUIRED );
-        $this->assertSame( 'resource'   , MediaProperty::RESOURCE );
-        $this->assertSame( 'system'     , MediaProperty::SYSTEM );
+        $this->assertSame( 'author'            , MediaProperty::AUTHOR );
+        $this->assertSame( 'catalogues'        , MediaProperty::CATALOGUES );
+        $this->assertSame( 'declared'          , MediaProperty::DECLARED );
+        $this->assertSame( 'issues'            , MediaProperty::ISSUES );
+        $this->assertSame( 'max'               , MediaProperty::MAX );
+        $this->assertSame( 'maxBytes'          , MediaProperty::MAX_BYTES );
+        $this->assertSame( 'mediaCount'        , MediaProperty::MEDIA_COUNT );
+        $this->assertSame( 'mimeTypes'         , MediaProperty::MIME_TYPES );
+        $this->assertSame( 'minHeight'         , MediaProperty::MIN_HEIGHT );
+        $this->assertSame( 'minWidth'          , MediaProperty::MIN_WIDTH );
+        $this->assertSame( 'onRemove'          , MediaProperty::ON_REMOVE );
+        $this->assertSame( 'photoData'         , MediaProperty::PHOTO_DATA );
+        $this->assertSame( 'required'          , MediaProperty::REQUIRED );
+        $this->assertSame( 'resource'          , MediaProperty::RESOURCE );
+        $this->assertSame( 'system'            , MediaProperty::SYSTEM );
+        $this->assertSame( 'trashCount'        , MediaProperty::TRASH_COUNT );
+        $this->assertSame( 'unadmittedCount'   , MediaProperty::UNADMITTED_COUNT );
+        $this->assertSame( 'unadmittedReasons' , MediaProperty::UNADMITTED_REASONS );
     }
 
     public function testConstantsAggregatedIntoOihana(): void
     {
-        $this->assertSame( 'catalogues' , Oihana::CATALOGUES );
-        $this->assertSame( 'max'        , Oihana::MAX );
-        $this->assertSame( 'minHeight'  , Oihana::MIN_HEIGHT );
-        $this->assertSame( 'minWidth'   , Oihana::MIN_WIDTH );
-        $this->assertSame( 'onRemove'   , Oihana::ON_REMOVE );
-        $this->assertSame( 'photoData'  , Oihana::PHOTO_DATA );
-        $this->assertSame( 'required'   , Oihana::REQUIRED );
-        $this->assertSame( 'resource'   , Oihana::RESOURCE );
-        $this->assertSame( 'system'     , Oihana::SYSTEM );
+        $this->assertSame( 'catalogues'        , Oihana::CATALOGUES );
+        $this->assertSame( 'declared'          , Oihana::DECLARED );
+        $this->assertSame( 'max'               , Oihana::MAX );
+        $this->assertSame( 'minHeight'         , Oihana::MIN_HEIGHT );
+        $this->assertSame( 'minWidth'          , Oihana::MIN_WIDTH );
+        $this->assertSame( 'onRemove'          , Oihana::ON_REMOVE );
+        $this->assertSame( 'photoData'         , Oihana::PHOTO_DATA );
+        $this->assertSame( 'required'          , Oihana::REQUIRED );
+        $this->assertSame( 'resource'          , Oihana::RESOURCE );
+        $this->assertSame( 'system'            , Oihana::SYSTEM );
+        $this->assertSame( 'unadmittedCount'   , Oihana::UNADMITTED_COUNT );
+        $this->assertSame( 'unadmittedReasons' , Oihana::UNADMITTED_REASONS );
     }
 
     /**
@@ -106,6 +119,44 @@ class MediaPropertyTest extends TestCase
             $hydrated = new Reflection()->hydrate( $rules , MediaProperty::class ) ;
 
             foreach ( $rules as $name => $value )
+            {
+                $this->assertSame( $value , $data[ $name ]       , $name );
+                $this->assertSame( $value , $hydrated->{ $name } , $name );
+            }
+        }
+    }
+
+    /**
+     * What is measured goes through whole : a zero, a false and an empty map say that all is well, and are served.
+     *
+     * @throws ReflectionException
+     */
+    public function testWhatItHoldsIsServedWhole(): void
+    {
+        $sound =
+        [
+            MediaProperty::DECLARED           => true ,
+            MediaProperty::MEDIA_COUNT        => 12 ,
+            MediaProperty::TRASH_COUNT        => 0 ,
+            MediaProperty::UNADMITTED_COUNT   => 0 ,
+            MediaProperty::UNADMITTED_REASONS => [] ,
+        ] ;
+
+        $narrowed =
+        [
+            MediaProperty::DECLARED           => false ,
+            MediaProperty::MEDIA_COUNT        => 12 ,
+            MediaProperty::TRASH_COUNT        => 1 ,
+            MediaProperty::UNADMITTED_COUNT   => 2 ,
+            MediaProperty::UNADMITTED_REASONS => [ 'maxBytes' => 2 , 'mimeType' => 1 ] ,
+        ] ;
+
+        foreach ( [ $sound , $narrowed ] as $measures )
+        {
+            $data     = new MediaProperty( $measures )->jsonSerialize() ;
+            $hydrated = new Reflection()->hydrate( $measures , MediaProperty::class ) ;
+
+            foreach ( $measures as $name => $value )
             {
                 $this->assertSame( $value , $data[ $name ]       , $name );
                 $this->assertSame( $value , $hydrated->{ $name } , $name );

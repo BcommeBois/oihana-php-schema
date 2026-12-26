@@ -9,9 +9,11 @@ use oihana\reflect\Reflection;
 
 use org\schema\constants\Schema;
 use org\schema\Intangible;
+use org\schema\Thing;
 
 use xyz\oihana\schema\medias\ImageObject;
 use xyz\oihana\schema\medias\MediaAttachment;
+use xyz\oihana\schema\medias\MediaResourceType;
 use xyz\oihana\schema\medias\PdfObject;
 
 class MediaAttachmentTest extends TestCase
@@ -92,5 +94,46 @@ class MediaAttachmentTest extends TestCase
         }
 
         $this->assertSame( '100055' , new Reflection()->hydrate( [ MediaAttachment::MEDIA => '100055' ] , MediaAttachment::class )->media );
+    }
+
+    /**
+     * Where a media is used, and why its property no longer takes it : what is read with the link goes through whole.
+     */
+    public function testItTellsItsResourceAndTheReasons(): void
+    {
+        $read =
+        [
+            Schema::ADDITIONAL_TYPE        => 'books' ,
+            MediaAttachment::REASONS       => [ 'maxBytes' , 'mimeType' ] ,
+            MediaAttachment::RESOURCE      => [ Schema::ADDITIONAL_TYPE => 'books' , Schema::ID => '100042' , Schema::NAME => null ] ,
+            MediaAttachment::RESOURCE_TYPE => [ Schema::_KEY => 'books' , MediaResourceType::PATH => '/books' ] ,
+        ] ;
+
+        $resource = new MediaAttachment( $read ) ;
+
+        foreach ( $read as $property => $value )
+        {
+            $this->assertSame( $value , $resource->{ $property } , $property );
+        }
+
+        $thing = new Thing([ Schema::NAME => 'The harbour' ]) ;
+
+        $this->assertSame( $thing , new MediaAttachment([ MediaAttachment::RESOURCE => $thing ])->resource );
+    }
+
+    /**
+     * The type of the resource is hydrated ; its key alone stays a key.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheTypeOfTheResourceIsHydrated(): void
+    {
+        $hydrate = static fn( mixed $type ) :MediaAttachment => new Reflection()->hydrate( [ MediaAttachment::RESOURCE_TYPE => $type ] , MediaAttachment::class ) ;
+
+        $type = $hydrate( [ Schema::_KEY => 'books' , MediaResourceType::PATH => '/books' ] )->resourceType ;
+
+        $this->assertInstanceOf( MediaResourceType::class , $type );
+        $this->assertSame( '/books' , $type->path );
+        $this->assertSame( 'books'  , $hydrate( 'books' )->resourceType );
     }
 }
