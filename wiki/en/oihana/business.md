@@ -58,7 +58,7 @@ The `subject` of a `BusinessIdentity` and the `role` of a `UserProfile` are **re
 | Class             | Extends      | Purpose                                                                                                                       |
 |-------------------|--------------|-------------------------------------------------------------------------------------------------------------------------------|
 | `BusinessIdentity` | `Intangible` | Typed link between an account and a business entity (`Person` / `Organization`), exposed through a single `subject`. The identity type is **derived** from the subject's `additionalType`, never stored on the link. |
-| `UserProfile`      | `Intangible` | Creation-time template pairing a `role` with the `expectedType` of the person the account will be linked to, plus a `color` UI hint. Carries no per-account state. |
+| `UserProfile`      | `Intangible` | Creation-time template pairing a `role` with the `expectedType` of the person the account will be linked to, plus a `color` and an `icon` for the user interface. Carries no per-account state. |
 
 ### `BusinessIdentity` read accessors
 
@@ -77,7 +77,7 @@ For exhaustive property lists, browse the source under [`src/xyz/oihana/schema/b
 
 ## Related constants
 
-Property keys are exposed by two traits — [`BusinessIdentityTrait`](../../../src/xyz/oihana/schema/constants/traits/business/BusinessIdentityTrait.php) (`SUBJECT`) and [`UserProfileTrait`](../../../src/xyz/oihana/schema/constants/traits/business/UserProfileTrait.php) (`COLOR`, `EXPECTED_TYPE`, `ROLE`).
+Property keys are exposed by two traits — [`BusinessIdentityTrait`](../../../src/xyz/oihana/schema/constants/traits/business/BusinessIdentityTrait.php) (`SUBJECT`) and [`UserProfileTrait`](../../../src/xyz/oihana/schema/constants/traits/business/UserProfileTrait.php) (`COLOR`, `EXPECTED_TYPE`, `ICON`, `ROLE`).
 
 Unlike the `places` and `http` traits, these are **intentionally not** aggregated into the master [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php) class : `BusinessIdentityTrait::SUBJECT` would collide with the already-aggregated `auth\PermissionTrait::SUBJECT`. Both are composed into the [`BusinessTrait`](../../../src/xyz/oihana/schema/constants/traits/BusinessTrait.php) aggregator instead, and reached through the class constants directly (e.g. `UserProfile::ROLE`, `BusinessIdentity::SUBJECT`).
 

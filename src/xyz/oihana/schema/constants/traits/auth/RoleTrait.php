@@ -23,5 +23,6 @@ trait RoleTrait
         UsersTrait             ;
 
     const string DEFAULT = 'default' ;
+    const string ICON    = 'icon'    ;
     const string LEVEL   = 'level'   ;
 }

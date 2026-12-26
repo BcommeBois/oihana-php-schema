@@ -21,4 +21,6 @@ trait PolicyTrait
         ProtectedResourceTrait ,
         RolesTrait             ,
         ServicesTrait          ;
+
+    const string ICON = 'icon' ;
 }

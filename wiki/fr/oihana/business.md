@@ -58,7 +58,7 @@ Le `subject` d'une `BusinessIdentity` et le `role` d'un `UserProfile` sont des *
 | Classe             | Étend        | Rôle                                                                                                                          |
 |--------------------|--------------|-------------------------------------------------------------------------------------------------------------------------------|
 | `BusinessIdentity` | `Intangible` | Lien typé entre un compte et une entité métier (`Person` / `Organization`), exposé via un unique `subject`. Le type d'identité est **dérivé** de l'`additionalType` du sujet, jamais stocké sur le lien. |
-| `UserProfile`      | `Intangible` | Modèle de création associant un `role` à l'`expectedType` de la personne à laquelle le compte sera rattaché, plus un indice d'UI `color`. Ne porte aucun état propre au compte. |
+| `UserProfile`      | `Intangible` | Modèle de création associant un `role` à l'`expectedType` de la personne à laquelle le compte sera rattaché, plus une couleur `color` et une icône `icon` pour l'affichage. Ne porte aucun état propre au compte. |
 
 ### Accesseurs de lecture de `BusinessIdentity`
 
@@ -77,7 +77,7 @@ Pour la liste exhaustive des propriétés, parcourez le code source sous [`src/x
 
 ## Constantes associées
 
-Les clés de propriétés sont exposées par deux traits — [`BusinessIdentityTrait`](../../../src/xyz/oihana/schema/constants/traits/business/BusinessIdentityTrait.php) (`SUBJECT`) et [`UserProfileTrait`](../../../src/xyz/oihana/schema/constants/traits/business/UserProfileTrait.php) (`COLOR`, `EXPECTED_TYPE`, `ROLE`).
+Les clés de propriétés sont exposées par deux traits — [`BusinessIdentityTrait`](../../../src/xyz/oihana/schema/constants/traits/business/BusinessIdentityTrait.php) (`SUBJECT`) et [`UserProfileTrait`](../../../src/xyz/oihana/schema/constants/traits/business/UserProfileTrait.php) (`COLOR`, `EXPECTED_TYPE`, `ICON`, `ROLE`).
 
 Contrairement aux traits `places` et `http`, ils ne sont **volontairement pas** agrégés dans la classe maîtresse [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php) : `BusinessIdentityTrait::SUBJECT` entrerait en collision avec `auth\PermissionTrait::SUBJECT` déjà agrégé. Les deux sont composés dans l'agrégateur [`BusinessTrait`](../../../src/xyz/oihana/schema/constants/traits/BusinessTrait.php), et atteints directement via les constantes de classe (par ex. `UserProfile::ROLE`, `BusinessIdentity::SUBJECT`).
 

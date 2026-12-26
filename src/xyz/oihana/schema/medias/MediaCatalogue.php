@@ -11,6 +11,7 @@ use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\auth\ProtectedResourceTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
 use xyz\oihana\schema\medias\traits\HasMediaUsage;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * A catalogue of a media library : a collection of media that share their rules, their storage and their rights.
@@ -25,8 +26,8 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  * - **Who reads it** : `public`, whether a media may be read without a token once published ; `autoPublish`, whether it is
  *   published as soon as it is sent ; `security`, what of it may reach someone without an account.
  * - **Its copies** : `sizes` (each a {@see MediaSize}), `formats`, `quality`, `copies` (when they are made).
- * - **Its display** : `order` ; `captures`, what an application offers to make on the spot (each a
- *   {@see MediaCapture}).
+ * - **Its display** : `order` ; `icon`, an image of the library, from {@see HasIcon} ; `captures`, what an application
+ *   offers to make on the spot (each a {@see MediaCapture}).
  * - **Its room, as measured** : `usedBytes`, `mediaCount`, `trashCount`, `trashBytes` from {@see HasMediaUsage} ;
  *   `unadmittedCount`, the media it no longer takes.
  * - **What a caller does with it** : `writes`, the write surface (per verb, then per field — see
@@ -61,7 +62,8 @@ use xyz\oihana\schema\medias\traits\HasMediaUsage;
  */
 class MediaCatalogue extends Collection
 {
-    use HasMediaUsage          ,
+    use HasIcon                ,
+        HasMediaUsage          ,
         HasProtectedResource   ,
         MediaCatalogueTrait    ,
         ProtectedResourceTrait ;

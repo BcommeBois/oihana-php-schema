@@ -34,6 +34,7 @@ class MediaFolderTest extends TestCase
         MediaFolder::CLOSED_DATE         => '2030-01-15T09:30:00Z' ,
         MediaFolder::CLOSING             => [ 'medias' => 12 , 'shares' => 3 ] ,
         MediaFolder::CLOSED_IN           => [ Schema::_KEY => '100043' ] ,
+        MediaFolder::COLOR               => '#1565C0' ,
         MediaFolder::IN_CATALOGUE        => [ Schema::_KEY => 'posters' ] ,
         MediaFolder::LINK_RULES          => [ 'canDownload' => false ] ,
         MediaFolder::NOTIFIES_MANAGERS   => true ,

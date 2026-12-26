@@ -15,6 +15,7 @@ class RoleTraitTest extends TestCase
         $expected =
         [
             'DEFAULT'           => 'default' ,
+            'ICON'              => 'icon' ,
             'LEVEL'             => 'level' ,
 
             // ---- traits

@@ -7,6 +7,7 @@ use org\schema\Intangible;
 use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\business\UserProfileTrait;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * A reusable template for provisioning a user account.
@@ -27,6 +28,7 @@ use xyz\oihana\schema\constants\traits\business\UserProfileTrait;
  * - {@see UserProfile::$expectedType} is the `additionalType` the linked person
  *   must match (e.g. `"Seller"`, `"CustomerEmployee"`), so a server can validate
  *   the owner supplied at creation.
+ * - `$color` and `$icon` ({@see HasIcon}) are hints for a user interface.
  *
  * Extends {@see Intangible} : a profile is a definition, not an independently
  * addressable resource. It inherits `name`, `description`, `url`,
@@ -57,7 +59,8 @@ use xyz\oihana\schema\constants\traits\business\UserProfileTrait;
  */
 class UserProfile extends Intangible
 {
-    use UserProfileTrait ;
+    use HasIcon          ,
+        UserProfileTrait ;
 
     /**
      * The @context of the json-ld representation of the thing.

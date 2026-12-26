@@ -76,6 +76,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'duplicates'      , MediaCatalogue::DUPLICATES );
         $this->assertSame( 'embeds'          , MediaCatalogue::EMBEDS );
         $this->assertSame( 'formats'         , MediaCatalogue::FORMATS );
+        $this->assertSame( 'icon'            , MediaCatalogue::ICON );
         $this->assertSame( 'maxBytes'        , MediaCatalogue::MAX_BYTES );
         $this->assertSame( 'maxPixels'       , MediaCatalogue::MAX_PIXELS );
         $this->assertSame( 'maxTotalBytes'   , MediaCatalogue::MAX_TOTAL_BYTES );

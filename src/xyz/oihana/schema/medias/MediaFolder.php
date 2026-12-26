@@ -7,12 +7,13 @@ use org\schema\creativeWork\Collection;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\medias\MediaFolderTrait;
 use xyz\oihana\schema\medias\traits\HasMediaPlace;
+use xyz\oihana\schema\traits\HasColor;
 
 /**
  * A folder of a media library : a collection of media and of other folders, in a catalogue.
  *
  * Its texts come from `Thing` (`name`, `description`), its parent too (`isPartOf`, null at the root of the catalogue) ;
- * its `author` from `CreativeWork` ; its place in the library from {@see HasMediaPlace}.
+ * its `author` from `CreativeWork` ; its place in the library from {@see HasMediaPlace} ; its `color` from {@see HasColor}.
  *
  * A closed folder (`closed`) is read only by the people it is shared with : neither the rights of its catalogue, nor a
  * share made above it, open it.
@@ -41,7 +42,8 @@ use xyz\oihana\schema\medias\traits\HasMediaPlace;
  */
 class MediaFolder extends Collection
 {
-    use HasMediaPlace    ,
+    use HasColor         ,
+        HasMediaPlace    ,
         MediaFolderTrait ;
 
     /**

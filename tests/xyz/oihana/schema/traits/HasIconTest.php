@@ -12,9 +12,15 @@ use oihana\reflect\Reflection;
 
 use org\schema\Thing;
 
+use xyz\oihana\schema\auth\Permission;
+use xyz\oihana\schema\auth\Policy;
+use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
+use xyz\oihana\schema\business\UserProfile;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\medias\ImageObject;
+use xyz\oihana\schema\medias\MediaCatalogue;
+use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\products\Certification;
 use xyz\oihana\schema\products\PriceSegmentation;
 use xyz\oihana\schema\products\ProductType;
@@ -55,14 +61,18 @@ final class HasIconTest extends TestCase
     {
         return
         [
+            'a catalogue'          => [ MediaCatalogue::class           ] ,
             'a certification'      => [ Certification::class            ] ,
             'a delivery method'    => [ DeliveryMethodTerm::class       ] ,
             'a delivery route'     => [ DeliveryRouteTerm::class        ] ,
+            'a policy'             => [ Policy::class                   ] ,
             'a product category'   => [ ProductCategoryTerm::class      ] ,
             'a price category'     => [ ProductPriceCategoryTerm::class ] ,
             'a price segmentation' => [ PriceSegmentation::class        ] ,
             'a product type'       => [ ProductType::class              ] ,
+            'a role'               => [ Role::class                     ] ,
             'a tax rate'           => [ TaxRate::class                  ] ,
+            'a user profile'       => [ UserProfile::class              ] ,
             'a domain'             => [ ThesaurusDomain::class          ] ,
             'a scheme'             => [ ThesaurusScheme::class          ] ,
             'a term'               => [ ThesaurusTerm::class            ] ,
@@ -72,11 +82,15 @@ final class HasIconTest extends TestCase
     public function testTheConstantOfTheName(): void
     {
         $this->assertSame( 'icon' , Oihana::ICON );
+        $this->assertSame( 'icon' , MediaCatalogue::ICON );
+        $this->assertSame( 'icon' , Policy::ICON );
         $this->assertSame( 'icon' , ProductCategoryTerm::ICON );
         $this->assertSame( 'icon' , ProductPriceCategoryTerm::ICON );
+        $this->assertSame( 'icon' , Role::ICON );
         $this->assertSame( 'icon' , ThesaurusDomain::ICON );
         $this->assertSame( 'icon' , ThesaurusScheme::ICON );
         $this->assertSame( 'icon' , ThesaurusTerm::ICON );
+        $this->assertSame( 'icon' , UserProfile::ICON );
     }
 
     /**
@@ -123,10 +137,12 @@ final class HasIconTest extends TestCase
     }
 
     /**
-     * A line has a color, not an icon.
+     * The line of a document and a folder have a color, not an icon ; a permission, which shares the flags of a role, neither.
      */
-    public function testTheLineOfADocumentHasNoIcon(): void
+    public function testWhatHasNoIcon(): void
     {
         $this->assertFalse( property_exists( BusinessDocumentLine::class , Oihana::ICON ) );
+        $this->assertFalse( property_exists( MediaFolder::class          , Oihana::ICON ) );
+        $this->assertFalse( property_exists( Permission::class           , Oihana::ICON ) );
     }
 }

@@ -36,6 +36,7 @@ class UserProfileTest extends TestCase
     {
         $this->assertSame( 'color'        , UserProfile::COLOR );
         $this->assertSame( 'expectedType' , UserProfile::EXPECTED_TYPE );
+        $this->assertSame( 'icon'         , UserProfile::ICON );
         $this->assertSame( 'role'         , UserProfile::ROLE );
     }
 

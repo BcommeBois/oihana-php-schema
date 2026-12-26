@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-26** — **A role, a policy, a user profile and a catalogue have an icon, a folder has a color** —
+  feat(schema): give roles and catalogues an icon, folders a color.
+  A user interface drew the same icon for every role, and could not tell two folders of a media library apart.
+
+  - **`auth\Role`**, **`auth\Policy`**, **`business\UserProfile`** and **`medias\MediaCatalogue`** — `$icon` (`ICON`), beside the
+    color they had. A permission, which shares the flags of a role, has none.
+  - **`medias\MediaFolder`** — `$color` (`COLOR`).
+
+  Each is optional, and absent of the JSON when it was not read. The wiki
+  (`wiki/{fr,en}/oihana/{auth,business,medias,thesaurus}.md`) says it.
+
 - **2026-12-26** — **A certification, a tax rate and a price segmentation have a color and an icon** —
   feat(products): give three more classes a color and an icon.
   A user interface that lists them had nothing to draw beside their names, as it does for a product type or a term.

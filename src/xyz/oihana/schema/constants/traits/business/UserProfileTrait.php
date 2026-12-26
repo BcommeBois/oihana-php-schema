@@ -50,6 +50,17 @@ trait UserProfileTrait
     const string EXPECTED_TYPE = 'expectedType' ;
 
     /**
+     * An icon, an image of a media library.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|array|ImageObject $icon ;
+     * ```
+     */
+    const string ICON = 'icon' ;
+
+    /**
      * The authorization role granted to accounts created from this profile.
      *
      * Related model property:

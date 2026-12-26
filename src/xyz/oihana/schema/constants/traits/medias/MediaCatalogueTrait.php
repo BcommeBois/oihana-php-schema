@@ -100,6 +100,17 @@ trait MediaCatalogueTrait
     const string FORMATS = 'formats' ;
 
     /**
+     * An icon, an image of the library.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|array|ImageObject $icon ;
+     * ```
+     */
+    const string ICON = 'icon' ;
+
+    /**
      * The largest file, in bytes.
      *
      * Related model property:

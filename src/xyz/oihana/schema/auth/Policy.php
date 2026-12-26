@@ -6,6 +6,7 @@ use oihana\reflect\attributes\HydrateWith;
 
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\auth\PolicyTrait;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * Represents a Policy resource within an RBAC context for M2M applications.
@@ -15,6 +16,8 @@ use xyz\oihana\schema\constants\traits\auth\PolicyTrait;
  *
  * Equivalent to AWS IAM Managed Policies, Google IAM Predefined/Custom Roles
  * (when assigned to Service Accounts), or Auth0 Permission Sets.
+ *
+ * It has a `color` and an `icon` ({@see HasIcon}), for a user interface.
  *
  * @see Permission
  * @see Application
@@ -26,7 +29,8 @@ use xyz\oihana\schema\constants\traits\auth\PolicyTrait;
  */
 class Policy extends WebAPI
 {
-    use PolicyTrait ;
+    use HasIcon     ,
+        PolicyTrait ;
 
     /**
      * The @context of the json-ld representation of the thing.

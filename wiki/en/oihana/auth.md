@@ -100,8 +100,8 @@ $user = new User
 | Class            | Role                                                                                                  |
 |------------------|-------------------------------------------------------------------------------------------------------|
 | `Permission`     | Casbin-compatible rule — `subject`, `domain`, `object`, `action`, `effect`. |
-| `Role`           | Grouping of permissions and policies — extends `WebAPI`; ships `toPolicy()` / `toCasbinPolicy()`. |
-| `Policy`         | RBAC authorization bundle for M2M applications — collects applications, permissions, roles. |
+| `Role`           | Grouping of permissions and policies — extends `WebAPI`; ships `toPolicy()` / `toCasbinPolicy()`. For a user interface, a `color` and an `icon` ([`HasIcon`](thesaurus.md)). |
+| `Policy`         | RBAC authorization bundle for M2M applications — collects applications, permissions, roles. For a user interface, a `color` and an `icon`. |
 | `PendingRevocation` | Provider-agnostic deferred revocation queue (Zitadel, Magento, Auth0) with retry tracking. |
 
 ---

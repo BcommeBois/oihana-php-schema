@@ -56,6 +56,17 @@ trait MediaFolderTrait
     const string CLOSING = 'closing' ;
 
     /**
+     * A display color for the folder, expressed as a `#RRGGBB` hex string.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $color ;
+     * ```
+     */
+    const string COLOR = 'color' ;
+
+    /**
      * How many files sent through share links wait for the folder. Computed, never stored.
      *
      * Related model property:

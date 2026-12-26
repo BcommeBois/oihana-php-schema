@@ -6,6 +6,7 @@ use oihana\reflect\attributes\HydrateWith;
 
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\auth\RoleTrait;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * Represents a Role resource within an OAuth2 and RBAC (Role-Based Access Control) context.
@@ -17,6 +18,7 @@ use xyz\oihana\schema\constants\traits\auth\RoleTrait;
  * ### Features
  * - **Permissions management** — Each role can include one or more {@see Permission} objects.
  * - **User assignment** — A role can be linked to multiple users.
+ * - **Display** — A `color` and an `icon` ({@see HasIcon}), for a user interface.
  * - **Counting properties** — Provides quick access to the number of permissions or users attached.
  * - **Hydration via attributes** — Uses the `#[HydrateWith]` attribute for reflective object construction.
  *
@@ -53,7 +55,8 @@ use xyz\oihana\schema\constants\traits\auth\RoleTrait;
  */
 class Role extends WebAPI
 {
-    use RoleTrait ;
+    use HasIcon   ,
+        RoleTrait ;
 
     /**
      * The @context of the json-ld representation of the thing.

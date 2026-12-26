@@ -17,6 +17,7 @@ class PolicyTraitTest extends TestCase
             'APPLICATIONS'       => 'applications' ,
             'APPLICATIONS_COUNT' => 'applicationsCount' ,
             'COLOR'              => 'color' ,
+            'ICON'               => 'icon' ,
             'PERMISSIONS'        => 'permissions' ,
             'PERMISSIONS_COUNT'  => 'permissionsCount' ,
             'PROTECTED'          => 'protected' ,

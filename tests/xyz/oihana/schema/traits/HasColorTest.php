@@ -14,6 +14,7 @@ use org\schema\Thing;
 
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\products\Certification;
 use xyz\oihana\schema\products\PriceSegmentation;
 use xyz\oihana\schema\products\ProductType;
@@ -43,6 +44,7 @@ final class HasColorTest extends TestCase
             'a certification'      => [ Certification::class            ] ,
             'a delivery method'    => [ DeliveryMethodTerm::class       ] ,
             'a delivery route'     => [ DeliveryRouteTerm::class        ] ,
+            'a folder'             => [ MediaFolder::class              ] ,
             'a line of a document' => [ BusinessDocumentLine::class     ] ,
             'a price category'     => [ ProductPriceCategoryTerm::class ] ,
             'a price segmentation' => [ PriceSegmentation::class        ] ,

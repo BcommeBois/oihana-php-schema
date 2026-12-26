@@ -12,14 +12,16 @@ namespace xyz\oihana\schema\traits;
  * ({@see ThesaurusTerm}, {@see ProductCategoryTerm}, {@see ProductPriceCategoryTerm},
  * {@see ThesaurusDomain} and {@see ThesaurusScheme}), the product type
  * ({@see ProductType}), the certification ({@see Certification}), the price
- * segmentation ({@see PriceSegmentation}), the tax rate ({@see TaxRate}) and the
- * document line ({@see BusinessDocumentLine}).
+ * segmentation ({@see PriceSegmentation}), the tax rate ({@see TaxRate}), the
+ * document line ({@see BusinessDocumentLine}) and the folder of a media library
+ * ({@see MediaFolder}).
  *
  * The companion property name constant lives next to the composing entity : in
  * {@see ThesaurusTermTrait} for the thesaurus families, in the products
  * `ProductType` constants trait for the product type and in
- * {@see BusinessDocumentLineTrait} for the document line. The others are named
- * with {@see Oihana::COLOR}. All of them carry the same `'color'` value.
+ * {@see BusinessDocumentLineTrait} for the document line and in
+ * {@see MediaFolderTrait} for the folder. The others are named with
+ * {@see Oihana::COLOR}. All of them carry the same `'color'` value.
  *
  * @package xyz\oihana\schema\traits
  * @author  Marc Alcaraz (ekameleon)
