@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-26** — **An application tells its logos** — feat(interface): tell the logos of an application.
+  A logo written in the code of an application changes only with a release. Nothing could hold the one chosen in its data.
+
+  - **`InterfaceSettings`** — `$logo` (`LOGO`), `$logoDark` (`LOGO_DARK`), the one shown on a dark background, and `$emailLogo`
+    (`EMAIL_LOGO`), the one at the head of the e-mails. Each is an `ImageObject` of the media library.
+
+  Each is optional. The wiki (`wiki/{fr,en}/oihana/core.md`) says it.
+
 - **2026-12-26** — **A field that takes a media names the rule it follows** — feat(medias): name the property of a field that takes a media.
   A write surface told that a field holds a text or a boolean. For an icon it could say `media`, not which media may be chosen :
   the catalogues, the types of file and the weight are the rule of a property.

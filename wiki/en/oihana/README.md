@@ -24,7 +24,7 @@ The `xyz\oihana\schema` namespace is the library's **house layer**: the domain t
 | [Statistics](statistics.md) | `…\statistics` | Bodies of already-measured figures: `Statistics` (subject, direction, year, step), `ObservationSeries` (one measure and its run), the ten trading measures, and the `CustomerStatistics` / `ProviderStatistics` families. |
 | [Thesaurus (SKOS)](thesaurus.md) | `…\thesaurus` | SKOS concept trees and the registry layer (`ThesaurusScheme`, `ThesaurusDomain`). |
 | [HTTP](http.md) | `…\http` | Structured request metadata: `UserAgentInfo`. |
-| [Cross-cutting types](core.md) | root | `Pagination`, `Log`, `AuditAction`, audit enumerations. |
+| [Cross-cutting types](core.md) | root | `Pagination`, `Log`, `AuditAction`, `InterfaceSettings`, audit enumerations. |
 
 ## The mechanisms
 

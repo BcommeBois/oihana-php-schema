@@ -9,6 +9,7 @@ use xyz\oihana\schema\constants\traits\AuthTrait;
 use xyz\oihana\schema\constants\traits\BusinessTrait;
 use xyz\oihana\schema\constants\traits\ExtrasTrait;
 use xyz\oihana\schema\constants\traits\HttpTrait;
+use xyz\oihana\schema\constants\traits\InterfaceSettingsTrait;
 use xyz\oihana\schema\constants\traits\LogTrait;
 use xyz\oihana\schema\constants\traits\MediasTrait;
 use xyz\oihana\schema\constants\traits\OrganizationTrait;
@@ -24,7 +25,7 @@ use xyz\oihana\schema\constants\traits\WebsiteTrait;
 /**
  * The enumeration of all the Oihana schema properties constants.
  *
- * Aggregates the domain specific constants traits (audit, auth, extras, http, log, medias,
+ * Aggregates the domain specific constants traits (audit, auth, extras, http, interface, log, medias,
  * organizations, pagination, people, places, products, statistics, thesaurus,
  * website) in a single access point.
  *
@@ -39,22 +40,23 @@ class Oihana
      */
     public const string SCHEMA = 'https://schema.oihana.xyz';
 
-    use Properties        , // All schema.org properties
-        AppointmentsTrait ,
-        AuditTrait        ,
-        AuthTrait         ,
-        BusinessTrait     ,
-        ExtrasTrait       ,
-        HttpTrait         ,
-        LogTrait          ,
-        MediasTrait       ,
-        OrganizationTrait ,
-        PaginationTrait   ,
-        ProductsTrait     ,
-        PeopleTrait       ,
-        ShippingTrait     ,
-        Site              ,
-        StatisticsTrait   ,
-        ThesaurusTrait    ,
-        WebsiteTrait      ;
+    use Properties             , // All schema.org properties
+        AppointmentsTrait      ,
+        AuditTrait             ,
+        AuthTrait              ,
+        BusinessTrait          ,
+        ExtrasTrait            ,
+        HttpTrait              ,
+        InterfaceSettingsTrait ,
+        LogTrait               ,
+        MediasTrait            ,
+        OrganizationTrait      ,
+        PaginationTrait        ,
+        ProductsTrait          ,
+        PeopleTrait            ,
+        ShippingTrait          ,
+        Site                   ,
+        StatisticsTrait        ,
+        ThesaurusTrait         ,
+        WebsiteTrait           ;
 }

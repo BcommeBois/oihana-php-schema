@@ -1,6 +1,6 @@
 # `xyz\oihana\schema` — Types transverses Oihana
 
-Le sommet du namespace `xyz\oihana\schema` regroupe les **extensions Oihana transverses** qui n'appartiennent à aucun sous-namespace spécialisé : métadonnées de pagination pour les collections, entrées de log et enregistrements d'actions auditables.
+Le sommet du namespace `xyz\oihana\schema` regroupe les **extensions Oihana transverses** qui n'appartiennent à aucun sous-namespace spécialisé : métadonnées de pagination pour les collections, entrées de log, enregistrements d'actions auditables et réglages de l'interface d'une application.
 
 > 🇬🇧 This page is also available in [English](../../en/oihana/core.md).
 
@@ -13,6 +13,7 @@ Le sommet du namespace `xyz\oihana\schema` regroupe les **extensions Oihana tran
 | Décrire la pagination d'un endpoint ou d'une requête.                       | [`Pagination`](#pagination)              |
 | Persister ou transporter une entrée de log structurée.                      | [`Log`](#log)                            |
 | Enregistrer une action auditable (create / update / delete / login / logout). | [`AuditAction`](#auditaction)         |
+| Décrire les logos d'une application, choisis dans ses données.              | [`InterfaceSettings`](#interfacesettings) |
 | Énumérer les types d'actions d'audit.                                       | [`AuditActionType`](../../../src/xyz/oihana/schema/enumerations/AuditActionType.php) |
 | Énumérer les types de canaux de contact.                                    | [`ContactType`](../../../src/xyz/oihana/schema/enumerations/ContactType.php) |
 | Énumérer le statut de cycle de vie d'un document métier.                    | [`BusinessDocumentStatus`](#businessdocumentstatus) |
@@ -79,6 +80,32 @@ Elle porte :
 - le `type` d'action (`CREATE`, `UPDATE`, `DELETE`, `ADD`, `LOGIN`, `LOGOUT`, `REJECT`) — voir l'énumération [`AuditActionType`](../../../src/xyz/oihana/schema/enumerations/AuditActionType.php).
 
 Les constantes des clés de propriétés `AuditAction` sont exposées par le trait [`AuditTrait`](../../../src/xyz/oihana/schema/constants/traits/AuditTrait.php) et accessibles via l'agrégateur global `Oihana`.
+
+---
+
+## <a id="interfacesettings"></a> `InterfaceSettings`
+
+`InterfaceSettings` étend `org\schema\Intangible` et porte les **images auxquelles on reconnaît une application** : `logo`, `logoDark` (sur un fond sombre ; `null` si `logo` sert aux deux) et `emailLogo` (en tête des courriels ; peu de messageries affichent un SVG). Elles sont choisies dans les données de l'application, et non écrites dans son code.
+
+Une application n'en a qu'une. La page de connexion la montre avant toute connexion : elle ne contient que ce que tout le monde peut lire.
+
+Chaque image est un [`ImageObject`](medias.md) de la médiathèque, avec son type de fichier et ses dimensions, et non une simple adresse.
+
+```php
+use org\schema\constants\Schema;
+use xyz\oihana\schema\InterfaceSettings;
+use xyz\oihana\schema\medias\ImageObject;
+
+$settings = new InterfaceSettings
+([
+    Schema::_KEY                  => 'interface' ,
+    InterfaceSettings::LOGO       => new ImageObject([ 'name' => 'logo.svg' , 'encodingFormat' => 'image/svg+xml' ]) ,
+    InterfaceSettings::LOGO_DARK  => null ,
+    InterfaceSettings::EMAIL_LOGO => new ImageObject([ 'name' => 'logo.png' , 'encodingFormat' => 'image/png' ]) ,
+]);
+```
+
+Les constantes de propriétés sont exposées via `Oihana::LOGO`, `Oihana::LOGO_DARK` et `Oihana::EMAIL_LOGO`.
 
 ---
 

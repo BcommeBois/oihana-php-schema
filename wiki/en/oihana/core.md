@@ -1,6 +1,6 @@
 # `xyz\oihana\schema` — Cross-cutting Oihana types
 
-The top of the `xyz\oihana\schema` namespace gathers the **cross-cutting Oihana extensions** that don't belong to a specialised sub-namespace: pagination metadata for collections, log entries, and auditable action records.
+The top of the `xyz\oihana\schema` namespace gathers the **cross-cutting Oihana extensions** that don't belong to a specialised sub-namespace: pagination metadata for collections, log entries, auditable action records, and the settings of the interface of an application.
 
 > 🇫🇷 Cette page existe aussi en [français](../../fr/oihana/core.md).
 
@@ -13,6 +13,7 @@ The top of the `xyz\oihana\schema` namespace gathers the **cross-cutting Oihana 
 | Describe pagination of a list endpoint or query.  | [`Pagination`](#pagination)              |
 | Persist or transport a structured log entry.      | [`Log`](#log)                            |
 | Record an auditable action (create / update / delete / login / logout). | [`AuditAction`](#auditaction) |
+| Describe the logos of an application, chosen in its data. | [`InterfaceSettings`](#interfacesettings) |
 | Enumerate audit action types.                     | [`AuditActionType`](../../../src/xyz/oihana/schema/enumerations/AuditActionType.php) |
 | Enumerate contact channel types.                  | [`ContactType`](../../../src/xyz/oihana/schema/enumerations/ContactType.php) |
 | Enumerate the lifecycle status of a business document. | [`BusinessDocumentStatus`](#businessdocumentstatus) |
@@ -79,6 +80,32 @@ It carries:
 - the action `type` (`CREATE`, `UPDATE`, `DELETE`, `ADD`, `LOGIN`, `LOGOUT`, `REJECT`) — see the [`AuditActionType`](../../../src/xyz/oihana/schema/enumerations/AuditActionType.php) enumeration.
 
 Constants for the `AuditAction` property keys are exposed via the [`AuditTrait`](../../../src/xyz/oihana/schema/constants/traits/AuditTrait.php) and reachable through the global `Oihana` aggregator.
+
+---
+
+## <a id="interfacesettings"></a> `InterfaceSettings`
+
+`InterfaceSettings` extends `org\schema\Intangible` and holds the **images an application is known by**: `logo`, `logoDark` (on a dark background; `null` when `logo` serves for both) and `emailLogo` (at the head of the e-mails; few mail readers show an SVG). They are chosen in the data of the application, not written in its code.
+
+An application has one. The sign-in page shows it before anyone is signed in: it holds only what everybody may read.
+
+Each image is an [`ImageObject`](medias.md) of the media library, with its type of file and its size, not a mere address.
+
+```php
+use org\schema\constants\Schema;
+use xyz\oihana\schema\InterfaceSettings;
+use xyz\oihana\schema\medias\ImageObject;
+
+$settings = new InterfaceSettings
+([
+    Schema::_KEY                  => 'interface' ,
+    InterfaceSettings::LOGO       => new ImageObject([ 'name' => 'logo.svg' , 'encodingFormat' => 'image/svg+xml' ]) ,
+    InterfaceSettings::LOGO_DARK  => null ,
+    InterfaceSettings::EMAIL_LOGO => new ImageObject([ 'name' => 'logo.png' , 'encodingFormat' => 'image/png' ]) ,
+]);
+```
+
+Property constants are exposed via `Oihana::LOGO`, `Oihana::LOGO_DARK` and `Oihana::EMAIL_LOGO`.
 
 ---
 
