@@ -10,7 +10,7 @@ The `xyz\oihana\schema\thesaurus` namespace models **classification schemes and 
 
 Reach for these classes when a plain `DefinedTerm` is not enough — when your terms form a **parent/child hierarchy** (e.g. a product-category tree) or need cross-vocabulary alignment:
 
-- a *ThesaurusTerm* for a **flat** term enriched with a house `color` hint,
+- a *ThesaurusTerm* for a **flat** term enriched with a house `color` hint and an `icon`,
 - a *DeliveryMethodTerm* for a flat term that also **prices carriage** — the shipping arrangement an order is fulfilled under, and what it costs,
 - a *DeliveryRouteTerm* for the recurring **circuit** an own-fleet vehicle runs — the days it is on the road, the warehouse it leaves from (the addresses it serves are carried the other way round, see [`shipping`](shipping.md)),
 - a *Concept* when terms relate to one another — `broader` (parent), `narrower` (children) and their transitive closures, plus associative (`related`) and cross-scheme mapping links,
@@ -129,16 +129,16 @@ On top of the SKOS core, the namespace models the **registry** view of a vocabul
 
 | Class                 | Extends          | Purpose                                                                                                                  |
 |-----------------------|------------------|--------------------------------------------------------------------------------------------------------------------------|
-| `ThesaurusTerm`       | `DefinedTerm`    | A **flat** thesaurus term enriched with a house `color` (`#RRGGBB`) — for vocabularies with no hierarchy.                 |
+| `ThesaurusTerm`       | `DefinedTerm`    | A **flat** thesaurus term enriched with a house `color` (`#RRGGBB`) and an `icon` — for vocabularies with no hierarchy. |
 | `DeliveryMethodTerm`  | `ThesaurusTerm`  | A flat term that also prices carriage — `shippingRate`, `freeShippingThreshold` (`null` reads as *never free*), `chargeTiming` and `vat`. Amounts stay plain scalars so a term hydrates straight from a flat row. |
 | `DeliveryRouteTerm`   | `ThesaurusTerm`  | The recurring **circuit** an own-fleet vehicle runs — `byDay` (the days it is on the road, `DayOfWeek` values ; an empty list means *not yet scheduled*) and `assignedPOS` (the warehouse it departs from). Orthogonal to the method : a dozen routes may share the single "own fleet" mode, and a route carries no charge. |
 | `Concept`             | `DefinedTerm`    | A **SKOS concept** carrying the hierarchical (`broader`/`narrower` + transitive), associative (`related`) and cross-scheme mapping (`*Match`) relations, the `hiddenLabel` and the documentation notes. |
-| `ProductCategoryTerm` | `Concept`        | A concept that is **both** hierarchical and colored (`use HasColor`) — the product-category family. Flat families stay on `ThesaurusTerm`. |
+| `ProductCategoryTerm` | `Concept`        | A concept that is **both** hierarchical and colored (`use HasColor`, `use HasIcon`) — the product-category family. Flat families stay on `ThesaurusTerm`. |
 | `ProductPriceCategoryTerm` | `Concept`   | Same shape as `ProductCategoryTerm`, but for **price categories** (tariff families scoping pricing rules/conditions). A distinct class so `@type` stays meaningful: a price category never advertises itself as a catalog category. |
 | `ConceptScheme`       | `DefinedTermSet` | A **SKOS concept scheme** (a vocabulary), exposing its root concepts via `hasTopConcept`. Concept membership stays on the inherited `inDefinedTermSet` (`skos:inScheme`). |
 | `Collection`          | `Intangible`     | A **SKOS collection** — a labelled, **non-hierarchical** grouping of concepts (`member`). Members are polymorphic: concepts and/or nested collections. |
 | `OrderedCollection`   | `Collection`     | A `Collection` whose members carry a meaningful order (`memberList`).                                                     |
-| `ThesaurusScheme`     | `ConceptScheme`  | A thesaurus **as registered in a registry** — the manageable metadata (`active`, `color`, `order`, `domain`, `path`), the provenance flags (`harvested`, `system`), the type of its terms (`termType`) and the write surface (`writes`, per verb then per field). |
+| `ThesaurusScheme`     | `ConceptScheme`  | A thesaurus **as registered in a registry** — the manageable metadata (`active`, `color`, `icon`, `order`, `domain`, `path`), the provenance flags (`harvested`, `system`), the type of its terms (`termType`) and the write surface (`writes`, per verb then per field). |
 | `ThesaurusDomain`     | `Intangible`     | A **registry domain** — the top-level, flat grouping of schemes. The link is carried by `ThesaurusScheme::$domain`, not by the domain. |
 
 ### SKOS coverage at a glance
@@ -168,6 +168,7 @@ Each class pairs a **property-bearing trait** with its **constant trait**, so a 
 | Property trait                                                                                      | Carries                                                            |
 |-----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
 | [`HasColor`](../../../src/xyz/oihana/schema/traits/HasColor.php)                                        | `color` (shared by `ThesaurusTerm`, `ProductCategoryTerm`, `ProductPriceCategoryTerm`, `ThesaurusDomain` and `ThesaurusScheme` — and, outside the thesaurus, by [`ProductType`](products.md)) |
+| [`HasIcon`](../../../src/xyz/oihana/schema/traits/HasIcon.php)                                          | `icon` — an image of a media library ([`ImageObject`](medias.md)), shared by these same classes, [`ProductType`](products.md) included. `null` : no icon |
 | [`HasSkosRelations`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosRelations.php)              | `broader`, `narrower`, the transitive forms, `related`            |
 | [`HasSkosNotes`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosNotes.php)                      | the six SKOS documentation notes                                  |
 | [`HasSkosMappings`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosMappings.php)                | the five cross-scheme `*Match` relations                          |
@@ -177,7 +178,7 @@ Each class pairs a **property-bearing trait** with its **constant trait**, so a 
 
 ## Related constants
 
-Property keys are exposed by the constant traits under [`constants/traits/thesaurus/`](../../../src/xyz/oihana/schema/constants/traits/thesaurus) — `ThesaurusTermTrait` (`COLOR`), `DeliveryMethodTermTrait` (`CHARGE_TIMING`, `FREE_SHIPPING_THRESHOLD`, `SHIPPING_RATE`, `VAT`), `DeliveryRouteTermTrait` (`ASSIGNED_POS`, `BY_DAY`), `ConceptTrait` (`BROADER`, `NARROWER`, …, `HIDDEN_LABEL`, `RELATED`, `TOP_CONCEPT_OF`), `SkosNotesTrait`, `ConceptSchemeTrait` (`HAS_TOP_CONCEPT`), `SkosMappingsTrait`, `CollectionTrait` (`MEMBER`, `MEMBER_LIST`) and `ThesaurusSchemeTrait` (`ACTIVE`, `DOMAIN`, `HARVESTED`, `ORDER`, `PATH`, `SYSTEM` — the `ACTIVE`/`ORDER` keys are shared with `ThesaurusDomain`).
+Property keys are exposed by the constant traits under [`constants/traits/thesaurus/`](../../../src/xyz/oihana/schema/constants/traits/thesaurus) — `ThesaurusTermTrait` (`COLOR`, `ICON`), `DeliveryMethodTermTrait` (`CHARGE_TIMING`, `FREE_SHIPPING_THRESHOLD`, `SHIPPING_RATE`, `VAT`), `DeliveryRouteTermTrait` (`ASSIGNED_POS`, `BY_DAY`), `ConceptTrait` (`BROADER`, `NARROWER`, …, `HIDDEN_LABEL`, `RELATED`, `TOP_CONCEPT_OF`), `SkosNotesTrait`, `ConceptSchemeTrait` (`HAS_TOP_CONCEPT`), `SkosMappingsTrait`, `CollectionTrait` (`MEMBER`, `MEMBER_LIST`) and `ThesaurusSchemeTrait` (`ACTIVE`, `DOMAIN`, `HARVESTED`, `ORDER`, `PATH`, `SYSTEM` — the `ACTIVE`/`ORDER` keys are shared with `ThesaurusDomain`).
 
 Unlike the `business` traits, these **are** aggregated — through the [`ThesaurusTrait`](../../../src/xyz/oihana/schema/constants/traits/ThesaurusTrait.php) domain aggregator — into the master [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php) class, so every key is reachable as `Oihana::BROADER`, `Oihana::HAS_TOP_CONCEPT`, etc. (the shared `COLOR` value matches the one already exposed by the auth traits).
 

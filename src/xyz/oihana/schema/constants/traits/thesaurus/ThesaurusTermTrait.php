@@ -36,4 +36,15 @@ trait ThesaurusTermTrait
      * ```
      */
     const string COLOR = 'color' ;
+
+    /**
+     * An icon, an image of a media library.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|array|ImageObject $icon ;
+     * ```
+     */
+    const string ICON = 'icon' ;
 }

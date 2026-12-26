@@ -8,6 +8,7 @@ use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\thesaurus\ThesaurusSchemeTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\ThesaurusTermTrait;
 use xyz\oihana\schema\traits\HasColor;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * A thesaurus domain : the top-level grouping of the schemes of a registry
@@ -23,7 +24,7 @@ use xyz\oihana\schema\traits\HasColor;
  * i18n-ready `alternateName` and `description` (`string|object|array|null`).
  *
  * The `ACTIVE`/`ORDER` name constants come from {@see ThesaurusSchemeTrait}
- * (shared with {@see ThesaurusScheme}) and `COLOR` from
+ * (shared with {@see ThesaurusScheme}), `COLOR` and `ICON` from
  * {@see ThesaurusTermTrait}, mirroring how `ProductCategoryTerm` reuses the
  * shared keys.
  *
@@ -43,6 +44,7 @@ use xyz\oihana\schema\traits\HasColor;
  * @see Intangible
  * @see ThesaurusScheme
  * @see HasColor
+ * @see HasIcon
  * @see ThesaurusSchemeTrait
  *
  * @package xyz\oihana\schema\thesaurus
@@ -53,6 +55,7 @@ use xyz\oihana\schema\traits\HasColor;
 class ThesaurusDomain extends Intangible
 {
     use HasColor             ,
+        HasIcon              ,
         ThesaurusSchemeTrait ,
         ThesaurusTermTrait   ;
 

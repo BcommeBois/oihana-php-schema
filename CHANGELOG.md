@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-26** — **A thesaurus term has an icon** — feat(thesaurus): give the terms an icon.
+  A term had a color to be drawn with, and nothing else. `image` of schema.org is a picture of the thing itself, not the sign
+  a list draws beside its name.
+
+  - **`HasIcon`** (`icon`, `ICON`) — an `ImageObject` of the media library, with its type of file, its size and its copies.
+    The same image may be the icon of several terms.
+  - On `ThesaurusTerm`, so on `DeliveryMethodTerm` and `DeliveryRouteTerm` too, on `ProductCategoryTerm`,
+    `ProductPriceCategoryTerm`, `ThesaurusScheme`, `ThesaurusDomain` and `ProductType`. The line of a document keeps its
+    color alone.
+
+  It is optional : a term read without it does not show it. The wiki (`wiki/{fr,en}/oihana/{thesaurus,products}.md`) says it.
+
 - **2026-12-25** — **A media library tells what is published at once, and what leaves with its resource** —
   feat(medias): tell what is published at once and what leaves with its resource.
   Three things could not be said : that the files of a catalogue are public as soon as they are sent, what becomes of the

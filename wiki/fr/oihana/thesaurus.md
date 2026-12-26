@@ -10,7 +10,7 @@ Le namespace `xyz\oihana\schema\thesaurus` modélise les **schémas de classific
 
 Choisissez ces classes lorsqu'un simple `DefinedTerm` ne suffit pas — lorsque vos termes forment une **hiérarchie parent/enfant** (par ex. un arbre de catégories produits) ou nécessitent un alignement entre vocabulaires :
 
-- un *ThesaurusTerm* pour un terme **plat** enrichi d'un indice de couleur maison `color`,
+- un *ThesaurusTerm* pour un terme **plat** enrichi d'un indice de couleur maison `color` et d'une icône `icon`,
 - un *DeliveryMethodTerm* pour un terme plat qui **tarife aussi le port** — la façon dont une commande est acheminée, et ce qu'elle coûte,
 - un *DeliveryRouteTerm* pour le **circuit** récurrent que parcourt un camion en propre — les jours où il roule, le dépôt d'où il part (les adresses qu'il dessert sont portées à l'autre bout, voir [`shipping`](shipping.md)),
 - un *Concept* lorsque les termes se relient entre eux — `broader` (parent), `narrower` (enfants) et leurs fermetures transitives, plus les liens associatifs (`related`) et d'alignement inter-schémas,
@@ -129,16 +129,16 @@ Au-dessus du cœur SKOS, le namespace modélise la vue **registre** d'un catalog
 
 | Classe                | Étend            | Rôle                                                                                                                     |
 |-----------------------|------------------|--------------------------------------------------------------------------------------------------------------------------|
-| `ThesaurusTerm`       | `DefinedTerm`    | Un terme de thésaurus **plat** enrichi d'une couleur maison `color` (`#RRGGBB`) — pour les vocabulaires sans hiérarchie.  |
+| `ThesaurusTerm`       | `DefinedTerm`    | Un terme de thésaurus **plat** enrichi d'une couleur maison `color` (`#RRGGBB`) et d'une icône `icon` — pour les vocabulaires sans hiérarchie. |
 | `DeliveryMethodTerm`  | `ThesaurusTerm`  | Un terme plat qui tarife aussi le port — `shippingRate`, `freeShippingThreshold` (`null` se lit *jamais gratuit*), `chargeTiming` et `vat`. Les montants restent des scalaires nus : un terme s'hydrate directement depuis une ligne plate. |
 | `DeliveryRouteTerm`   | `ThesaurusTerm`  | Le **circuit** récurrent que parcourt un camion en propre — `byDay` (les jours où il roule, valeurs `DayOfWeek` ; une liste vide signifie *pas encore planifié*) et `assignedPOS` (le dépôt d'où il part). Orthogonal à la méthode : une douzaine de tournées peuvent partager l'unique mode « camion en propre », et une tournée ne porte aucun frais. |
 | `Concept`             | `DefinedTerm`    | Un **concept SKOS** portant les relations hiérarchiques (`broader`/`narrower` + transitives), associatives (`related`) et d'alignement inter-schémas (`*Match`), le `hiddenLabel` et les notes documentaires. |
-| `ProductCategoryTerm` | `Concept`        | Un concept **à la fois** hiérarchique et coloré (`use HasColor`) — la famille des catégories produits. Les familles plates restent sur `ThesaurusTerm`. |
+| `ProductCategoryTerm` | `Concept`        | Un concept **à la fois** hiérarchique et coloré (`use HasColor`, `use HasIcon`) — la famille des catégories produits. Les familles plates restent sur `ThesaurusTerm`. |
 | `ProductPriceCategoryTerm` | `Concept`   | Même forme que `ProductCategoryTerm`, mais pour les **catégories de prix** (familles tarifaires cadrant les règles/conditions de prix). Classe distincte pour que le `@type` reste parlant : une catégorie de prix ne se présente jamais comme une catégorie catalogue. |
 | `ConceptScheme`       | `DefinedTermSet` | Un **schéma de concepts SKOS** (un vocabulaire), exposant ses concepts racines via `hasTopConcept`. L'appartenance d'un concept reste portée par `inDefinedTermSet` hérité (`skos:inScheme`). |
 | `Collection`          | `Intangible`     | Une **collection SKOS** — un regroupement étiqueté et **non hiérarchique** de concepts (`member`). Les membres sont polymorphes : concepts et/ou sous-collections imbriquées. |
 | `OrderedCollection`   | `Collection`     | Une `Collection` dont les membres ont un ordre signifiant (`memberList`).                                                 |
-| `ThesaurusScheme`     | `ConceptScheme`  | Un thésaurus **tel qu'enregistré dans un registre** — les métadonnées administrables (`active`, `color`, `order`, `domain`, `path`), les drapeaux de provenance (`harvested`, `system`), le type de ses termes (`termType`) et la surface d'écriture (`writes`, par verbe puis par champ). |
+| `ThesaurusScheme`     | `ConceptScheme`  | Un thésaurus **tel qu'enregistré dans un registre** — les métadonnées administrables (`active`, `color`, `icon`, `order`, `domain`, `path`), les drapeaux de provenance (`harvested`, `system`), le type de ses termes (`termType`) et la surface d'écriture (`writes`, par verbe puis par champ). |
 | `ThesaurusDomain`     | `Intangible`     | Un **domaine de registre** — le regroupement plat, de haut niveau, des schémas. Le lien est porté par `ThesaurusScheme::$domain`, pas par le domaine. |
 
 ### Couverture SKOS en un coup d'œil
@@ -168,6 +168,7 @@ Chaque classe associe un **trait porteur de propriétés** à son **trait de con
 | Trait de propriétés                                                                                  | Porte                                                             |
 |-----------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
 | [`HasColor`](../../../src/xyz/oihana/schema/traits/HasColor.php)                                        | `color` (partagé par `ThesaurusTerm`, `ProductCategoryTerm`, `ProductPriceCategoryTerm`, `ThesaurusDomain` et `ThesaurusScheme` — et, hors thésaurus, par [`ProductType`](products.md)) |
+| [`HasIcon`](../../../src/xyz/oihana/schema/traits/HasIcon.php)                                          | `icon` — une image d'une médiathèque ([`ImageObject`](medias.md)), partagée par ces mêmes classes, [`ProductType`](products.md) compris. `null` : aucune icône |
 | [`HasSkosRelations`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosRelations.php)              | `broader`, `narrower`, les formes transitives, `related`         |
 | [`HasSkosNotes`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosNotes.php)                      | les six notes documentaires SKOS                                 |
 | [`HasSkosMappings`](../../../src/xyz/oihana/schema/thesaurus/traits/HasSkosMappings.php)                | les cinq relations d'alignement `*Match` inter-schémas           |
@@ -177,7 +178,7 @@ Chaque classe associe un **trait porteur de propriétés** à son **trait de con
 
 ## Constantes associées
 
-Les clés de propriétés sont exposées par les traits de constantes sous [`constants/traits/thesaurus/`](../../../src/xyz/oihana/schema/constants/traits/thesaurus) — `ThesaurusTermTrait` (`COLOR`), `DeliveryMethodTermTrait` (`CHARGE_TIMING`, `FREE_SHIPPING_THRESHOLD`, `SHIPPING_RATE`, `VAT`), `DeliveryRouteTermTrait` (`ASSIGNED_POS`, `BY_DAY`), `ConceptTrait` (`BROADER`, `NARROWER`, …, `HIDDEN_LABEL`, `RELATED`, `TOP_CONCEPT_OF`), `SkosNotesTrait`, `ConceptSchemeTrait` (`HAS_TOP_CONCEPT`), `SkosMappingsTrait`, `CollectionTrait` (`MEMBER`, `MEMBER_LIST`) et `ThesaurusSchemeTrait` (`ACTIVE`, `DOMAIN`, `HARVESTED`, `ORDER`, `PATH`, `SYSTEM` — les clés `ACTIVE`/`ORDER` sont partagées avec `ThesaurusDomain`).
+Les clés de propriétés sont exposées par les traits de constantes sous [`constants/traits/thesaurus/`](../../../src/xyz/oihana/schema/constants/traits/thesaurus) — `ThesaurusTermTrait` (`COLOR`, `ICON`), `DeliveryMethodTermTrait` (`CHARGE_TIMING`, `FREE_SHIPPING_THRESHOLD`, `SHIPPING_RATE`, `VAT`), `DeliveryRouteTermTrait` (`ASSIGNED_POS`, `BY_DAY`), `ConceptTrait` (`BROADER`, `NARROWER`, …, `HIDDEN_LABEL`, `RELATED`, `TOP_CONCEPT_OF`), `SkosNotesTrait`, `ConceptSchemeTrait` (`HAS_TOP_CONCEPT`), `SkosMappingsTrait`, `CollectionTrait` (`MEMBER`, `MEMBER_LIST`) et `ThesaurusSchemeTrait` (`ACTIVE`, `DOMAIN`, `HARVESTED`, `ORDER`, `PATH`, `SYSTEM` — les clés `ACTIVE`/`ORDER` sont partagées avec `ThesaurusDomain`).
 
 Contrairement aux traits `business`, ils **sont** agrégés — via l'agrégateur de domaine [`ThesaurusTrait`](../../../src/xyz/oihana/schema/constants/traits/ThesaurusTrait.php) — dans la classe maîtresse [`Oihana`](../../../src/xyz/oihana/schema/constants/Oihana.php), si bien que chaque clé est atteignable via `Oihana::BROADER`, `Oihana::HAS_TOP_CONCEPT`, etc. (la valeur partagée `COLOR` coïncide avec celle déjà exposée par les traits d'auth).
 

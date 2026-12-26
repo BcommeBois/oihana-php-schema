@@ -6,6 +6,7 @@ use xyz\oihana\schema\constants\traits\thesaurus\ThesaurusTermTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\TreeMetricsTrait;
 use xyz\oihana\schema\thesaurus\traits\HasTreeMetrics;
 use xyz\oihana\schema\traits\HasColor;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * A product price category (a tariff family used to scope pricing rules and
@@ -26,11 +27,11 @@ use xyz\oihana\schema\traits\HasColor;
  * families stay on {@see ThesaurusTerm}.
  *
  * It inherits the `@context` and the SKOS relation constants from
- * {@see Concept}, and adds the `color` property through {@see HasColor} (whose
- * name constant comes from {@see ThesaurusTermTrait}, shared with
- * {@see ThesaurusTerm}). It also carries the non-SKOS structural `childrenCount`
- * through {@see HasTreeMetrics} — a projection-only (`full`-skin) metric, with
- * `isLeaf` ⟺ `childrenCount === 0`.
+ * {@see Concept}, and adds the `color` property through {@see HasColor} and the
+ * `icon` property through {@see HasIcon} (whose name constants come from
+ * {@see ThesaurusTermTrait}, shared with {@see ThesaurusTerm}). It also carries
+ * the non-SKOS structural `childrenCount` through {@see HasTreeMetrics} — a
+ * projection-only (`full`-skin) metric, with `isLeaf` ⟺ `childrenCount === 0`.
  *
  * ### Example
  * ```php
@@ -47,6 +48,7 @@ use xyz\oihana\schema\traits\HasColor;
  *
  * @see Concept
  * @see HasColor
+ * @see HasIcon
  * @see HasTreeMetrics
  * @see ProductCategoryTerm
  * @see ThesaurusTerm
@@ -59,6 +61,7 @@ use xyz\oihana\schema\traits\HasColor;
 class ProductPriceCategoryTerm extends Concept
 {
     use HasColor           ,
+        HasIcon            ,
         HasTreeMetrics     ,
         ThesaurusTermTrait ,
         TreeMetricsTrait   ;

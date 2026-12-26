@@ -7,6 +7,7 @@ use oihana\reflect\attributes\HydrateWith;
 use xyz\oihana\schema\constants\traits\thesaurus\ThesaurusSchemeTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\ThesaurusTermTrait;
 use xyz\oihana\schema\traits\HasColor;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * A thesaurus taken as a whole, as it appears in a registry : the manageable metadata plus the provenance flags.
@@ -15,8 +16,8 @@ use xyz\oihana\schema\traits\HasColor;
  * a `ThesaurusScheme` is the administrative view of a vocabulary : it extends
  * the SKOS {@see ConceptScheme} (so it keeps `hasTopConcept` and the inherited
  * `hasDefinedTerm` member list) and adds what a registry needs to manage it —
- * visibility (`active`), display (`color`, `order`), filing (`domain`), routing
- * (`path`), provenance (`harvested`, `system`), the type of the terms it holds
+ * visibility (`active`), display (`color`, `icon`, `order`), filing (`domain`),
+ * routing (`path`), provenance (`harvested`, `system`), the type of the terms it holds
  * (`termType`) and the write surface (`writes`).
  *
  * The provenance flags split the editing rights : on a `harvested` scheme the
@@ -54,6 +55,7 @@ use xyz\oihana\schema\traits\HasColor;
  * @see ConceptScheme
  * @see ThesaurusDomain
  * @see HasColor
+ * @see HasIcon
  * @see ThesaurusSchemeTrait
  *
  * @package xyz\oihana\schema\thesaurus
@@ -64,6 +66,7 @@ use xyz\oihana\schema\traits\HasColor;
 class ThesaurusScheme extends ConceptScheme
 {
     use HasColor             ,
+        HasIcon              ,
         ThesaurusSchemeTrait ,
         ThesaurusTermTrait   ;
 
