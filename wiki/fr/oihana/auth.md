@@ -55,7 +55,7 @@ echo json_encode( $application , JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 
 | Classe           | Rôle                                                                                                  |
 |------------------|-------------------------------------------------------------------------------------------------------|
-| `User`           | Utilisateur authentifié — étend `org\schema\Person`, ajoute l'activation, les compteurs de login, le workflow pending-email, le scope blocked-for, le cutoff tokens-invalid-before, les métadonnées, les devices, les permissions qu'il hérite de ses rôles (`inheritedPermissions`) et ses **disponibilités** (voir ci-dessous). |
+| `User`           | Utilisateur authentifié — étend `org\schema\Person`, ajoute l'activation, les compteurs de login, le workflow pending-email, le scope blocked-for, le cutoff tokens-invalid-before, les métadonnées, les devices, les permissions qu'il hérite de ses rôles (`inheritedPermissions`), la photo tenue par le fournisseur d'identité (`accountImage`) et ses **disponibilités** (voir ci-dessous). |
 | `Invitation`     | Étend `InviteAction` de Schema.org — cycle de vie d'invitation par email (pending / accepted / cancelled / expired / revoked). |
 | `PasswordReset`  | Étend `UpdateAction` de Schema.org — workflow de réinitialisation (hash de token, URL de redirection, horodatage d'envoi, statut). |
 | `Session`        | Enregistrement de connexion active — IP, user-agent, hash de token, expiration, raison de révocation. |
@@ -83,6 +83,26 @@ $user = new User
 🔑 **Sur le compte, jamais sur un rôle métier.** Une personne peut porter plusieurs rôles au fil du temps et garde **un seul agenda** et **un seul jeu d'horaires** ; les accrocher au rôle obligerait à les fusionner le jour où le second est accordé. Voir [Rendez-vous](appointments.md).
 
 ℹ️ **Le terme est emprunté, pas inventé.** Schema.org publie `hoursAvailable` sur un `ContactPoint` et sur un `Service`, jamais sur une personne — mais une personne qui prend des rendez-vous énonce exactement la même chose.
+
+#### `User::$accountImage` — la photo du fournisseur d'identité
+
+Deux photos peuvent exister pour une même personne : celle que l'application garde, et celle de son compte chez le fournisseur d'identité.
+
+| Propriété | Ce qu'elle dit |
+|---|---|
+| `image` | la photo à afficher |
+| `accountImage` | l'adresse de la photo chez le fournisseur d'identité, quand il y en a une. L'application en garde l'adresse, jamais une copie |
+| `accountImageHidden` | `true` quand la personne ne veut pas de cette photo |
+
+```php
+$user = new User
+([
+    'accountImage'       => 'https://id.example.com/avatars/12' ,
+    'accountImageHidden' => true ,
+]) ;
+```
+
+Sans `accountImageHidden`, une personne qui retire la photo de l'application verrait revenir celle du fournisseur d'identité : elle ne pourrait jamais être montrée sans photo. `null` et `false` disent la même chose : la photo peut être affichée.
 
 ### Clients OAuth2 / OIDC
 

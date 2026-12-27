@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-27** — **A user tells the photo of the identity provider** — feat(auth): tell the photo of the identity provider.
+  An application that holds no photo of a person could not say that the identity provider has one, nor that the person does not want it.
+
+  - **`auth\User`** — `$accountImage` (`ACCOUNT_IMAGE`), the address of that photo, never a copy of it, and `$accountImageHidden`
+    (`ACCOUNT_IMAGE_HIDDEN`), the choice to leave it aside. The photo to show stays in `$image`.
+
+  Both are optional, and absent of the JSON when they were not read. The wiki (`wiki/{fr,en}/oihana/auth.md`) says it.
+
 - **2026-12-26** — **A role, a policy, a user profile and a catalogue have an icon, a folder has a color** —
   feat(schema): give roles and catalogues an icon, folders a color.
   A user interface drew the same icon for every role, and could not tell two folders of a media library apart.

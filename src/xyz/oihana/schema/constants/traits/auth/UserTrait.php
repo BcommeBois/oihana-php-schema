@@ -47,6 +47,28 @@ trait UserTrait
         ServicesTrait          ;
 
     /**
+     * The address of the photo the identity provider holds for the account.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public string|null $accountImage ;
+     * ```
+     */
+    const string ACCOUNT_IMAGE = 'accountImage' ;
+
+    /**
+     * Whether the person wants the photo of the identity provider left aside.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public bool|null $accountImageHidden ;
+     * ```
+     */
+    const string ACCOUNT_IMAGE_HIDDEN = 'accountImageHidden' ;
+
+    /**
      * Indicates whether the user account has completed its activation flow.
      *
      * This flag is generally set after the first successful authentication

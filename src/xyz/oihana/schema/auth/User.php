@@ -30,6 +30,28 @@ class User extends Person
     public const string CONTEXT = Oihana::SCHEMA ;
 
     /**
+     * The address of the photo the identity provider holds for this account.
+     *
+     * A copy of the address, never of the photo : it is what {@see \org\schema\Thing::$image} may show when the
+     * application holds no photo of its own for the person. Null when the provider holds none.
+     *
+     * @var string|null
+     * @since 1.6.0
+     */
+    public string|null $accountImage ;
+
+    /**
+     * Whether the person wants the photo of {@see self::$accountImage} left aside.
+     *
+     * Without it, taking out the photo held by the application would bring back that of the identity provider : a
+     * person could never be shown without a photo. Null and false say the same thing, the photo may be shown.
+     *
+     * @var bool|null
+     * @since 1.6.0
+     */
+    public bool|null $accountImageHidden ;
+
+    /**
      * Data that the user has read-only access to (e.g. roles, permissions, vip, etc)
      * @var array|object|null
      */

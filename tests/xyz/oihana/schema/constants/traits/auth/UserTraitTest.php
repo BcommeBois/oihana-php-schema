@@ -14,6 +14,8 @@ class UserTraitTest extends TestCase
 
         $expected =
         [
+            'ACCOUNT_IMAGE'                 => 'accountImage' ,
+            'ACCOUNT_IMAGE_HIDDEN'          => 'accountImageHidden' ,
             'ACTIVATED'                     => 'activated' ,
             'APP_META_DATA'                 => 'appMetadata' ,
             'APPLICATIONS'                  => 'applications' ,

@@ -23,6 +23,8 @@ class UserTest extends TestCase
     {
         $user = new User();
 
+        $this->assertNull( $user->accountImage       ?? null );
+        $this->assertNull( $user->accountImageHidden ?? null );
         $this->assertNull( $user->activated         ?? null );
         $this->assertNull( $user->appMetadata       ?? null );
         $this->assertNull( $user->applications      ?? null );
@@ -58,6 +60,30 @@ class UserTest extends TestCase
     public function testContextConstant(): void
     {
         $this->assertSame( 'https://schema.oihana.xyz' , User::CONTEXT );
+    }
+
+    /**
+     * The address and the choice go through the base and back, and an account that tells neither writes neither.
+     *
+     * @throws ReflectionException
+     */
+    public function testThePhotoOfTheIdentityProvider(): void
+    {
+        $user = new User([ User::ACCOUNT_IMAGE => 'https://id.example.com/avatars/12?v=3' , User::ACCOUNT_IMAGE_HIDDEN => true ]) ;
+
+        $this->assertSame( 'https://id.example.com/avatars/12?v=3' , $user->accountImage );
+        $this->assertTrue( $user->accountImageHidden );
+        $this->assertNull( $user->image ?? null , 'the photo to show is another property' );
+
+        $json = json_decode( (string) json_encode( $user ) , true ) ;
+
+        $this->assertSame( 'https://id.example.com/avatars/12?v=3' , $json[ User::ACCOUNT_IMAGE ] ?? null );
+        $this->assertTrue( $json[ User::ACCOUNT_IMAGE_HIDDEN ] ?? null );
+
+        $silent = json_decode( (string) json_encode( new User() ) , true ) ;
+
+        $this->assertArrayNotHasKey( User::ACCOUNT_IMAGE        , $silent );
+        $this->assertArrayNotHasKey( User::ACCOUNT_IMAGE_HIDDEN , $silent );
     }
 
     /**

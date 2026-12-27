@@ -55,7 +55,7 @@ echo json_encode( $application , JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 
 | Class            | Role                                                                                                  |
 |------------------|-------------------------------------------------------------------------------------------------------|
-| `User`           | Authenticated user — extends `org\schema\Person`, adds activation, login counters, pending-email workflow, blocked-for scope, tokens-invalid-before cutoff, metadata, devices, the permissions it inherits through its roles (`inheritedPermissions`) and its **availability** (see below). |
+| `User`           | Authenticated user — extends `org\schema\Person`, adds activation, login counters, pending-email workflow, blocked-for scope, tokens-invalid-before cutoff, metadata, devices, the permissions it inherits through its roles (`inheritedPermissions`), the photo held by the identity provider (`accountImage`) and its **availability** (see below). |
 | `Invitation`     | Extends Schema.org `InviteAction` — email invitation lifecycle (pending / accepted / cancelled / expired / revoked). |
 | `PasswordReset`  | Extends Schema.org `UpdateAction` — password-reset workflow (token hash, redirect URL, sent timestamp, status). |
 | `Session`        | Active connection record — IP, user-agent, token hash, expiration, revocation reason. |
@@ -83,6 +83,26 @@ $user = new User
 🔑 **On the account, never on a business role.** A person may hold several roles over time and still keeps **one diary** and **one set of hours**; hanging them on the role would mean merging two sets the day the second is granted. See [Appointments](appointments.md).
 
 ℹ️ **The term is borrowed, not invented.** Schema.org publishes `hoursAvailable` on a `ContactPoint` and on a `Service`, never on a person — but a person taking appointments states exactly the same thing.
+
+#### `User::$accountImage` — the photo of the identity provider
+
+Two photos may exist for the same person: the one the application keeps, and the one of their account at the identity provider.
+
+| Property | What it tells |
+|---|---|
+| `image` | the photo to show |
+| `accountImage` | the address of the photo at the identity provider, when there is one. The application keeps its address, never a copy |
+| `accountImageHidden` | `true` when the person does not want this photo |
+
+```php
+$user = new User
+([
+    'accountImage'       => 'https://id.example.com/avatars/12' ,
+    'accountImageHidden' => true ,
+]) ;
+```
+
+Without `accountImageHidden`, a person who takes out the photo of the application would see the one of the identity provider come back: they could never be shown without a photo. `null` and `false` say the same thing: the photo may be shown.
 
 ### OAuth2 / OIDC clients
 
