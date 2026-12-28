@@ -56,6 +56,17 @@ trait MediaCatalogueTrait
     const string CAPTURES = 'captures' ;
 
     /**
+     * The images the catalogue keeps in another type than the one received.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $conversions ;
+     * ```
+     */
+    const string CONVERSIONS = 'conversions' ;
+
+    /**
      * When the copies of the images are made : `demand` (by the first reader) or `upload` (after the sending).
      *
      * Related model property:

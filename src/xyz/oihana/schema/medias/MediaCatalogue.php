@@ -20,8 +20,9 @@ use xyz\oihana\schema\traits\HasIcon;
  * language ; `description`, `active`, `created`, `modified`) ; its protection flags from {@see HasProtectedResource}
  * (`color`, `protected`, `system`).
  *
- * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData` ; `embeds`, the
- *   sites whose media it takes without their file.
+ * - **What it takes** : `mimeTypes`, `maxBytes`, `maxPixels`, `maxTotalBytes`, `duplicates`, `photoData` ; `conversions`,
+ *   the images it keeps in another type (each a {@see MediaConversion}) ; `embeds`, the sites whose media it takes without
+ *   their file.
  * - **Where and how long** : `storage` (a key, a projected array or a {@see MediaStorage}), `trashDays`.
  * - **Who reads it** : `public`, whether a media may be read without a token once published ; `autoPublish`, whether it is
  *   published as soon as it is sent ; `security`, what of it may reach someone without an account.
@@ -52,6 +53,7 @@ use xyz\oihana\schema\traits\HasIcon;
  * ```
  *
  * @see MediaCapture
+ * @see MediaConversion
  * @see MediaSize
  * @see MediaStorage
  *
@@ -96,6 +98,15 @@ class MediaCatalogue extends Collection
      */
     #[ HydrateWith( MediaCapture::class ) ]
     public ?array $captures ;
+
+    /**
+     * The images the catalogue keeps in another type than the one received — a PNG as a WebP —, one entry by type
+     * received, none in an empty list. It receives their type `from` with those of `mimeTypes` ; the file received is not kept.
+     *
+     * @var array<MediaConversion|array<mixed>>|null
+     */
+    #[ HydrateWith( MediaConversion::class ) ]
+    public ?array $conversions ;
 
     /**
      * When the copies of the images are made : `demand` (by the first reader) or `upload` (after the sending).

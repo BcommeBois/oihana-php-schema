@@ -10,6 +10,7 @@ use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\medias\MediaAttachmentTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaCaptureTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaCatalogueTrait;
+use xyz\oihana\schema\constants\traits\medias\MediaConversionTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaDepositTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaFolderTrait;
 use xyz\oihana\schema\constants\traits\medias\MediaHistoryActionTrait;
@@ -28,6 +29,7 @@ use xyz\oihana\schema\medias\ImageObject;
 use xyz\oihana\schema\medias\MediaAttachment;
 use xyz\oihana\schema\medias\MediaCapture;
 use xyz\oihana\schema\medias\MediaCatalogue;
+use xyz\oihana\schema\medias\MediaConversion;
 use xyz\oihana\schema\medias\MediaDeposit;
 use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\medias\MediaHistoryAction;
@@ -54,6 +56,7 @@ class MediasTraitTest extends TestCase
             'audio'             => [ MediaRecordTrait::class        , AudioObject::class        ] ,
             'capture'           => [ MediaCaptureTrait::class       , MediaCapture::class       ] ,
             'catalogue'         => [ MediaCatalogueTrait::class     , MediaCatalogue::class     ] ,
+            'conversion'        => [ MediaConversionTrait::class    , MediaConversion::class    ] ,
             'deposit'           => [ MediaDepositTrait::class       , MediaDeposit::class       ] ,
             'folder'            => [ MediaFolderTrait::class        , MediaFolder::class        ] ,
             'history'           => [ MediaHistoryActionTrait::class , MediaHistoryAction::class ] ,

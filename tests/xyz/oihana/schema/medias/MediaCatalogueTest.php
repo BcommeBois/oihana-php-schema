@@ -14,6 +14,7 @@ use xyz\oihana\schema\auth\traits\HasProtectedResource;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\Write;
 use xyz\oihana\schema\medias\MediaCapture;
+use xyz\oihana\schema\medias\MediaConversion;
 use xyz\oihana\schema\medias\MediaCatalogue;
 use xyz\oihana\schema\medias\MediaSize;
 use xyz\oihana\schema\medias\MediaStorage;
@@ -27,6 +28,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertNull( $catalogue->autoPublish     ?? null );
         $this->assertNull( $catalogue->can             ?? null );
         $this->assertNull( $catalogue->captures        ?? null );
+        $this->assertNull( $catalogue->conversions     ?? null );
         $this->assertNull( $catalogue->copies          ?? null );
         $this->assertNull( $catalogue->duplicates      ?? null );
         $this->assertNull( $catalogue->embeds          ?? null );
@@ -71,6 +73,7 @@ class MediaCatalogueTest extends TestCase
         $this->assertSame( 'autoPublish'     , MediaCatalogue::AUTO_PUBLISH );
         $this->assertSame( 'can'             , MediaCatalogue::CAN );
         $this->assertSame( 'captures'        , MediaCatalogue::CAPTURES );
+        $this->assertSame( 'conversions'     , MediaCatalogue::CONVERSIONS );
         $this->assertSame( 'color'           , MediaCatalogue::COLOR );
         $this->assertSame( 'copies'          , MediaCatalogue::COPIES );
         $this->assertSame( 'duplicates'      , MediaCatalogue::DUPLICATES );
@@ -103,6 +106,7 @@ class MediaCatalogueTest extends TestCase
     {
         $this->assertSame( 'autoPublish'   , Oihana::AUTO_PUBLISH );
         $this->assertSame( 'captures'      , Oihana::CAPTURES );
+        $this->assertSame( 'conversions'   , Oihana::CONVERSIONS );
         $this->assertSame( 'copies'        , Oihana::COPIES );
         $this->assertSame( 'duplicates'    , Oihana::DUPLICATES );
         $this->assertSame( 'embeds'        , Oihana::EMBEDS );
@@ -263,6 +267,33 @@ class MediaCatalogueTest extends TestCase
         $data = (array) new MediaCatalogue([ MediaCatalogue::CAPTURES => [] ])->jsonSerialize();
 
         $this->assertSame( [] , $data[ MediaCatalogue::CAPTURES ] );
+    }
+
+    /**
+     * The conversions are hydrated, and an empty list is served, not dropped.
+     *
+     * @throws ReflectionException
+     */
+    public function testConversionsAreHydratedAndAnEmptyListIsServed(): void
+    {
+        $conversions =
+        [
+            [ MediaConversion::FROM => 'image/png'  , MediaConversion::TO => 'image/webp' , MediaConversion::LOSSLESS => true ] ,
+            [ MediaConversion::FROM => 'image/jpeg' , MediaConversion::TO => 'image/webp' , MediaConversion::QUALITY  => 90   ] ,
+        ];
+
+        $catalogue = new Reflection()->hydrate( [ MediaCatalogue::CONVERSIONS => $conversions ] , MediaCatalogue::class );
+
+        $this->assertCount( 2 , $catalogue->conversions );
+        $this->assertInstanceOf( MediaConversion::class , $catalogue->conversions[ 0 ] );
+        $this->assertSame( 'image/png'  , $catalogue->conversions[ 0 ]->from );
+        $this->assertTrue( $catalogue->conversions[ 0 ]->lossless );
+        $this->assertSame( 'image/webp' , $catalogue->conversions[ 1 ]->to );
+        $this->assertSame( 90           , $catalogue->conversions[ 1 ]->quality );
+
+        $data = (array) new MediaCatalogue([ MediaCatalogue::CONVERSIONS => [] ])->jsonSerialize();
+
+        $this->assertSame( [] , $data[ MediaCatalogue::CONVERSIONS ] );
     }
 
     /**

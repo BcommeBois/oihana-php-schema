@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-28** — **A catalogue may keep an image in another type** — feat(medias): tell the images a catalogue converts.
+  An application that shows logos wants one light format, whatever the one people have : it could not say that a PNG is kept as a WebP.
+
+  - **`medias\MediaConversion`** (a `StructuredValue`) — the type received (`FROM`), the type kept (`TO`), and how : `LOSSLESS`, with
+    every point of the image, or a `QUALITY`.
+  - **`medias\MediaCatalogue`** — `$conversions` (`CONVERSIONS`), the list of them, none when it is empty.
+
+  It is optional, and absent of the JSON when it was not read. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
+
 - **2026-12-27** — **A user tells the photo of the identity provider** — feat(auth): tell the photo of the identity provider.
   An application that holds no photo of a person could not say that the identity provider has one, nor that the person does not want it.
 
