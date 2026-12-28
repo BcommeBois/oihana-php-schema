@@ -74,9 +74,11 @@ echo (string) $entry;
 
 It carries:
 
-- the actor and the request that triggered the action,
+- the person and the request that triggered the action,
+- an `actor` when no user of the application signed the action: the account of the server that launched a command, for example,
 - a business `event` tag (created by the caller),
 - a machine-readable `outcome` (success / denied / error / …),
+- an `errorMessage`, the message of the error that stopped the action,
 - the action `type` (`CREATE`, `UPDATE`, `DELETE`, `ADD`, `LOGIN`, `LOGOUT`, `REJECT`) — see the [`AuditActionType`](../../../src/xyz/oihana/schema/enumerations/AuditActionType.php) enumeration.
 
 Constants for the `AuditAction` property keys are exposed via the [`AuditTrait`](../../../src/xyz/oihana/schema/constants/traits/AuditTrait.php) and reachable through the global `Oihana` aggregator.

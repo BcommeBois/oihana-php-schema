@@ -3,6 +3,8 @@
 namespace xyz\oihana\schema;
 
 use org\schema\Action;
+use org\schema\Organization;
+use org\schema\Person;
 
 use xyz\oihana\schema\constants\Oihana;
 
@@ -17,6 +19,9 @@ use xyz\oihana\schema\constants\Oihana;
  *
  * The `agent` property stores the ArangoDB _key of the user (not PII).
  * A join with the users collection resolves the user identity at display time.
+ *
+ * The `actor` property tells who ran an action that no user of the application
+ * signed, a command of the server for one : `agent` is then empty.
  *
  * ### Example
  *
@@ -51,6 +56,21 @@ class AuditAction extends Action
      * The @context of the json-ld representation of the thing.
      */
     public const string CONTEXT = Oihana::SCHEMA ;
+
+    /**
+     * Who ran the action when no user of the application did : the account
+     * of the server that launched a command, for one. The user is in `agent`.
+     *
+     * @var Person|Organization|array|string|null
+     */
+    public null|Person|Organization|array|string $actor ;
+
+    /**
+     * The message of the error that stopped the action, null when none did.
+     *
+     * @var string|null
+     */
+    public string|null $errorMessage ;
 
     /**
      * The audit event tag, identifying the business action performed

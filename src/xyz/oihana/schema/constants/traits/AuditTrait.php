@@ -12,6 +12,16 @@ namespace xyz\oihana\schema\constants\traits;
 trait AuditTrait
 {
     /**
+     * Who ran the action when no user of the application did.
+     */
+    public const string ACTOR = 'actor' ;
+
+    /**
+     * The message of the error that stopped the action.
+     */
+    public const string ERROR_MESSAGE = 'errorMessage' ;
+
+    /**
      * The audit event tag (e.g. `role.created`, `user.deleted`).
      */
     public const string EVENT = 'event' ;

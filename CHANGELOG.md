@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-28** — **An audited action tells who ran a command, and the error that stopped it** — feat(audit): tell who ran a command.
+  A command of the server writes a trace that no user signs : `AuditAction` could not hold the account that ran it, nor its error.
+
+  - **`AuditAction`** — `$actor` (`ACTOR`), who ran the action when no user of the application did, and `$errorMessage`
+    (`ERROR_MESSAGE`), the message of the error that stopped it. The user stays in `$agent`.
+
+  Both are optional, and absent of the JSON when they were not read. The wiki (`wiki/{fr,en}/oihana/core.md`) says it.
+
 - **2026-12-28** — **A catalogue tells whether its files are examined** — docs(medias): tell whether the files of a catalogue are examined.
   An antivirus may examine the files sent by someone who has an account, and a catalogue may do without it.
 
