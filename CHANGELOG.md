@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-28** — **A catalogue tells whether its files are examined** — docs(medias): tell whether the files of a catalogue are examined.
+  An antivirus may examine the files sent by someone who has an account, and a catalogue may do without it.
+
+  - **`medias\MediaCatalogue`** — `$security` holds one more key, `scan`, true by default. Only its description changes, and the wiki
+    (`wiki/{fr,en}/oihana/medias.md`).
+
 - **2026-12-28** — **A catalogue may keep an image in another type** — feat(medias): tell the images a catalogue converts.
   An application that shows logos wants one light format, whatever the one people have : it could not say that a PNG is kept as a WebP.
 

@@ -195,7 +195,7 @@ class MediaCatalogue extends Collection
     public ?int $quality ;
 
     /**
-     * What someone without an account may receive from the catalogue, or send to it :
+     * What someone without an account may receive from the catalogue, or send to it, and whether its files are examined :
      *
      * - `canDownload`, whether a share link may let download what it opens ; true by default ;
      * - `closedFolders`, whether a folder may be closed ; true by default ;
@@ -206,9 +206,10 @@ class MediaCatalogue extends Collection
      * - `maxExpires`, the most days such a share lasts, null when the catalogue does not shorten it ;
      * - `notifyManagers`, whether the other people who manage a closed folder receive an email when one of them makes a
      *   share link to it, or resumes one ; false by default ;
-     * - `passwordRequired`, whether a share link that is not personal must have a password ; false by default.
+     * - `passwordRequired`, whether a share link that is not personal must have a password ; false by default ;
+     * - `scan`, whether an antivirus examines the files sent by someone who has an account ; true by default.
      *
-     * @var array{canDownload?: bool, closedFolders?: bool, deposit?: bool, external?: list<string>, maxExpires?: int|null, notifyManagers?: bool, passwordRequired?: bool}|null
+     * @var array{canDownload?: bool, closedFolders?: bool, deposit?: bool, external?: list<string>, maxExpires?: int|null, notifyManagers?: bool, passwordRequired?: bool, scan?: bool}|null
      */
     public ?array $security ;
 
