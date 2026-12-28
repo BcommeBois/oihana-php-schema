@@ -53,9 +53,13 @@ $customer->defaultTelephone = '05 56 00 00 00' ;    // → $customer->contactPoi
 | `category` / `industry` / `invoiceType` | term reference | Classifications (resolved against a thesaurus by the consumer). |
 | `deliveryMethod` | term reference | The default delivery method. |
 | `freeShippingThreshold` | `float` | The carriage-paid threshold. |
+| `logo` (inherited) | `ImageObject`, array or address | The main logo. |
+| `logoDark` | `ImageObject` or array | The logo for a dark background, optional. Without it, `logo` serves everywhere. |
 | `status` | `int` | The applicative status. |
 | `vat` | `TaxRate` or reference | The VAT regime. |
 | `website` | `WebSite` or reference | The public website. |
+
+`logoDark` comes from the [`HasLogoDark`](../../../src/xyz/oihana/schema/traits/HasLogoDark.php) trait, composed by the [settings of an interface](core.md#interfacesettings) too: an application chooses the logo the same way everywhere.
 
 `Company` composes the `SetPostalAddressTrait` and `SetContactPointTrait` ingestion traits (see [Ingestion](ingestion.md)): the flat keys `addressLocality`, `defaultTelephone`, `mobile`, … become typed `PostalAddress` and `ContactPoint` objects during hydration.
 

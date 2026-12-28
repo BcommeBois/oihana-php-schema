@@ -9,6 +9,7 @@ use org\schema\Intangible;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\InterfaceSettingsTrait;
 use xyz\oihana\schema\medias\ImageObject;
+use xyz\oihana\schema\traits\HasLogoDark;
 
 /**
  * The settings of the interface of an application : the images it is known by, chosen in its data rather than written in its code.
@@ -39,7 +40,8 @@ use xyz\oihana\schema\medias\ImageObject;
  */
 class InterfaceSettings extends Intangible
 {
-    use InterfaceSettingsTrait ;
+    use HasLogoDark            ,
+        InterfaceSettingsTrait ;
 
     /**
      * The @context of the json-ld representation of the thing.
@@ -61,13 +63,4 @@ class InterfaceSettings extends Intangible
      */
     #[ HydrateWith( ImageObject::class ) ]
     public null|array|ImageObject $logo ;
-
-    /**
-     * The logo shown on a dark background : an associative array or a hydrated {@see ImageObject} ; null when
-     * {@see self::$logo} serves for both.
-     *
-     * @var array<string, mixed>|ImageObject|null
-     */
-    #[ HydrateWith( ImageObject::class ) ]
-    public null|array|ImageObject $logoDark ;
 }

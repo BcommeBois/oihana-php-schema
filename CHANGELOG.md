@@ -17,6 +17,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
   It is optional, and absent of the JSON when it was not read. The wiki (`wiki/{fr,en}/oihana/medias.md`) says it.
 
+- **2026-12-28** — **A company has a logo for a dark background** — feat(schema): give companies a logo for a dark background.
+  An application could show the logo of a customer or of a provider, but not another one where the first cannot be read.
+
+  - **`traits\HasLogoDark`** — `$logoDark` (`LOGO_DARK`), an image of a media library, null when the logo serves for both. Composed by
+    `organizations\Company` — hence by `Customer`, `Provider`, `Subsidiary` and `Affiliate` — and by `InterfaceSettings`, that had
+    this property of its own.
+  - **`org\schema\Organization`** and **`org\schema\Place`** — `$logo` takes an associative array too, as `org\schema\Product` does : the
+    image a query projects. Some types, a school for one, are both : the two declare the same property.
+
+  It is optional, and absent of the JSON when it was not read. The wiki (`wiki/{fr,en}/oihana/organizations.md`) says it.
+
 - **2026-12-27** — **A user tells the photo of the identity provider** — feat(auth): tell the photo of the identity provider.
   An application that holds no photo of a person could not say that the identity provider has one, nor that the person does not want it.
 

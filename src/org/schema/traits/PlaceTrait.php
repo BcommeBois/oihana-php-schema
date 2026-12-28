@@ -180,7 +180,7 @@ trait PlaceTrait
     /**
      * An associated logo.
      */
-    public null|string|ImageObject $logo ;
+    public null|array|string|ImageObject $logo ;
 
     /**
      * The longitude of a location. For example -122.08585 (WGS 84).

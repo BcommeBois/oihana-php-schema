@@ -42,6 +42,11 @@ trait Company
     public const string INVOICE_TYPE = 'invoiceType' ;
 
     /**
+     * The logo shown on a dark background.
+     */
+    public const string LOGO_DARK = 'logoDark' ;
+
+    /**
      * The status of the customer.
      */
     public const string STATUS = 'status' ;

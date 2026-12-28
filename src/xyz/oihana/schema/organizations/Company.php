@@ -11,6 +11,7 @@ use org\schema\organizations\Corporation ;
 use org\schema\PropertyValue;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\products\TaxRate;
+use xyz\oihana\schema\traits\HasLogoDark;
 use xyz\oihana\schema\traits\SetContactPointTrait;
 use xyz\oihana\schema\traits\SetPostalAddressTrait;
 
@@ -26,6 +27,7 @@ use xyz\oihana\schema\traits\SetPostalAddressTrait;
  * - Compliance with Schema.org/Corporation for SEO and interoperability.
  * - Native support for French administrative identifiers (SIRET via taxID, APE via naics/ape).
  * - Integrated hydration logic for postal addresses and contact points via traits.
+ * - A logo, and another for a dark background ({@see HasLogoDark}).
  * - Custom status and industry tracking for ERP synchronization.
  *
  * @see https://schema.org/Corporation
@@ -37,7 +39,8 @@ use xyz\oihana\schema\traits\SetPostalAddressTrait;
  */
 class Company extends Corporation
 {
-    use SetContactPointTrait  ,
+    use HasLogoDark           ,
+        SetContactPointTrait  ,
         SetPostalAddressTrait ;
 
     /**

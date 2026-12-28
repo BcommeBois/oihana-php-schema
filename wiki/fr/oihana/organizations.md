@@ -53,9 +53,13 @@ $customer->defaultTelephone = '05 56 00 00 00' ;    // → $customer->contactPoi
 | `category` / `industry` / `invoiceType` | référence de terme | Classifications (résolues vers un thésaurus par le consommateur). |
 | `deliveryMethod` | référence de terme | Mode de livraison par défaut. |
 | `freeShippingThreshold` | `float` | Le seuil de franco. |
+| `logo` (héritée) | `ImageObject`, tableau ou adresse | Le logo principal. |
+| `logoDark` | `ImageObject` ou tableau | Le logo pour un fond sombre, facultatif. Sans lui, `logo` sert partout. |
 | `status` | `int` | Statut applicatif. |
 | `vat` | `TaxRate` ou référence | Le régime de TVA. |
 | `website` | `WebSite` ou référence | Le site public. |
+
+`logoDark` vient du trait [`HasLogoDark`](../../../src/xyz/oihana/schema/traits/HasLogoDark.php), que les [réglages d'une interface](core.md#interfacesettings) composent aussi : une application choisit le logo de la même façon partout.
 
 `Company` compose les traits d'ingestion `SetPostalAddressTrait` et `SetContactPointTrait` (voir [Ingestion](ingestion.md)) : les clés plates `addressLocality`, `defaultTelephone`, `mobile`, … deviennent des objets `PostalAddress` et `ContactPoint` typés au fil de l'hydratation.
 

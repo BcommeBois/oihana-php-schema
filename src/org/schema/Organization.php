@@ -382,8 +382,9 @@ class Organization extends Thing
 
     /**
      * An associated logo.
+     * @var string|ImageObject|null|array
      */
-    public null|string|ImageObject $logo ;
+    public null|array|string|ImageObject $logo ;
 
     /**
      * A pointer to products or services offered by the organization or person.
