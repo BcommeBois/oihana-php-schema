@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **Who has not answered to a text yet, and the reminder they are sent** — feat(legal): describe who a text waits for, and the reminders.
+  The answers were kept, but nothing told who had given none : who follows a text could neither see it, nor remind them.
+
+  - **`legal\LegalRecipient`** (new, a `User`) — `$pending`, `$agreement`, `$reminder`, `$remindable` : where a person is with one text. They
+    are computed when the list is read, never stored ;
+  - **`legal\LegalReminder`** (new, an `InformAction`) — `$object`, the versions that waited. Who asked for it, when, and what became of the
+    mail are the `agent`, `startTime` and `actionStatus` of an action ;
+  - **`constants\LegalReminderStatus`** (new) — failed, pending, sent.
+
+  The wiki (`wiki/{fr,en}/oihana/legal.md`) says it. Its table of the classes, cut in two by an empty line, is whole again.
+
 - **2026-12-29** — **What a person answered to a text** — feat(legal): keep who read or accepted a text.
   The texts and their versions were described, but not who read them : an application could neither ask, nor stop asking.
 

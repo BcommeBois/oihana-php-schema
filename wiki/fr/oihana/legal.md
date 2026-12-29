@@ -1,6 +1,6 @@
 # `xyz\oihana\schema\legal` — Textes à lire ou à accepter
 
-L'espace de noms `xyz\oihana\schema\legal` décrit **les textes qu'une application ou un site présente à ses utilisateurs** : l'information sur les données personnelles, les conditions d'utilisation, une règle de sécurité. Il garde aussi **chacune de leurs versions**, et **les réponses des personnes**.
+L'espace de noms `xyz\oihana\schema\legal` décrit **les textes qu'une application ou un site présente à ses utilisateurs** : l'information sur les données personnelles, les conditions d'utilisation, une règle de sécurité. Il garde aussi **chacune de leurs versions**, **les réponses des personnes** et **les rappels** envoyés.
 
 > 🇬🇧 This page is also available in [English](../../en/oihana/legal.md).
 
@@ -14,7 +14,8 @@ Ces classes servent quand un texte change avec le temps et qu'il faut pouvoir di
 - préparer un brouillon que les lecteurs ne voient pas ;
 - publier aujourd'hui un texte qui entrera en vigueur le mois prochain ;
 - annuler une version publiée par erreur, en disant pourquoi ;
-- garder qui a lu ou accepté une version, et quand.
+- garder qui a lu ou accepté une version, et quand ;
+- voir qui n'a pas encore répondu, et lui envoyer un rappel.
 
 Chaque entité porte `@context = 'https://schema.oihana.xyz'` dans la sortie JSON-LD.
 
@@ -26,10 +27,11 @@ Chaque entité porte `@context = 'https://schema.oihana.xyz'` dans la sortie JSO
 |---|---|
 | [`LegalDocument`](../../../src/xyz/oihana/schema/legal/LegalDocument.php) | **Ce qui ne change pas** d'une version à l'autre : le nom court, le titre, ce qui est demandé, et à qui. |
 | [`LegalDocumentVersion`](../../../src/xyz/oihana/schema/legal/LegalDocumentVersion.php) | **Ce que dit le texte**, à un moment donné, et la façon de le présenter. |
-
 | [`LegalAgreement`](../../../src/xyz/oihana/schema/legal/LegalAgreement.php) | **La réponse d'une personne** : elle a lu une version, ou elle l'accepte. |
+| [`LegalRecipient`](../../../src/xyz/oihana/schema/legal/LegalRecipient.php) | **Où en est une personne** avec un texte : à jour, ou en attente. |
+| [`LegalReminder`](../../../src/xyz/oihana/schema/legal/LegalReminder.php) | **Un rappel** : le courriel qui dit à une personne quels textes l'attendent. |
 
-Les deux premières étendent `org\schema\creativeWork\DigitalDocument`, la troisième `org\schema\Action`.
+`LegalDocument` et `LegalDocumentVersion` étendent `org\schema\creativeWork\DigitalDocument`, `LegalAgreement` étend `org\schema\Action`, `LegalRecipient` étend [`User`](auth.md) et `LegalReminder` étend `org\schema\actions\InformAction`.
 
 ---
 
@@ -134,12 +136,40 @@ Une réponse est un fait, avec sa date : **elle ne change jamais**. Une nouvelle
 |---|---|
 | `agent` *(héritée)* | Le compte de la personne qui a répondu. |
 | `startTime` *(héritée)* | La date et l'heure de la réponse. |
-| `additionalType` *(héritée)* | Ce qu'elle a répondu, une valeur de [`LegalAgreementType`](#lists). |
+| `additionalType` *(héritée)* | Ce qu'elle a répondu, une valeur de [`LegalAgreementType`](#listes). |
 | `instrument` *(héritée)* | L'application utilisée. |
 | `document` | Le texte. |
 | `object`, `version` | La version concernée, et son numéro. |
 | `inLanguage` | La langue dans laquelle le texte était affiché. |
 | `sha256` | L'empreinte de la version, recopiée à ce moment. |
+
+---
+
+## <a id="legalrecipient"></a> `LegalRecipient`
+
+Une personne concernée par un texte, vue par celle qui suit ce texte. C'est un compte, avec ce qui est calculé pour **un** texte au moment où la liste est lue. Rien n'est enregistré ici.
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `givenName`, `familyName` *(héritées)* | Son nom. |
+| `activated` *(héritée)* | Faux pour une personne qui n'est encore jamais venue. |
+| `pending` | Dit si le texte attend une réponse de cette personne. |
+| `agreement` | Sa dernière réponse à ce texte, si elle compte encore. |
+| `reminder` | Son dernier rappel, quel que soit le texte. |
+| `remindable` | Dit si un rappel peut lui être envoyé maintenant. |
+
+---
+
+## <a id="legalreminder"></a> `LegalReminder`
+
+Un rappel cite **tous** les textes qui attendent la personne : elle ne reçoit qu'un courriel.
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `agent` *(héritée)* | Qui a demandé le rappel. |
+| `startTime` *(héritée)* | La date et l'heure du rappel. |
+| `actionStatus` *(héritée)* | Ce qu'est devenu le courriel, une valeur de [`LegalReminderStatus`](#listes). |
+| `object` | Les versions qui attendaient la personne. |
 
 ---
 
@@ -163,6 +193,7 @@ Une réponse est un fait, avec sa date : **elle ne change jamais**. Une nouvelle
 |---|---|
 | [`LegalAgreementType`](../../../src/xyz/oihana/schema/constants/LegalAgreementType.php) | `read` (dire qu'on a lu : c'est un fait, pas un consentement), `accept` (accepter : un contrat, sans lequel il n'y a pas d'accès). |
 | [`LegalDocumentType`](../../../src/xyz/oihana/schema/constants/LegalDocumentType.php) | `cookies`, `privacy` (données personnelles), `security` (règle de sécurité), `terms` (conditions d'utilisation ou de vente). |
+| [`LegalReminderStatus`](../../../src/xyz/oihana/schema/constants/LegalReminderStatus.php) | `pending` (le courriel va partir), `sent` (il est parti, ce qui ne dit pas qu'il a été lu), `failed` (il n'est pas parti). |
 | [`LegalStrategy`](../../../src/xyz/oihana/schema/constants/LegalStrategy.php) | `available` (rien ne s'affiche), `reminder` (un rappel que l'on peut fermer), `deadline` (un rappel, qui ne se ferme plus après la date limite), `immediate` (avant toute autre chose). |
 
 Ces classes décrivent les valeurs. C'est à l'application de les appliquer.

@@ -10,9 +10,13 @@ use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\legal\LegalAgreementTrait;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentVersionTrait;
+use xyz\oihana\schema\constants\traits\legal\LegalRecipientTrait;
+use xyz\oihana\schema\constants\traits\legal\LegalReminderTrait;
 use xyz\oihana\schema\legal\LegalAgreement;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\legal\LegalDocumentVersion;
+use xyz\oihana\schema\legal\LegalRecipient;
+use xyz\oihana\schema\legal\LegalReminder;
 
 class LegalTraitTest extends TestCase
 {
@@ -25,6 +29,8 @@ class LegalTraitTest extends TestCase
         [
             'agreement' => [ LegalAgreementTrait::class       , LegalAgreement::class       ] ,
             'document'  => [ LegalDocumentTrait::class        , LegalDocument::class        ] ,
+            'recipient' => [ LegalRecipientTrait::class       , LegalRecipient::class       ] ,
+            'reminder'  => [ LegalReminderTrait::class        , LegalReminder::class        ] ,
             'version'   => [ LegalDocumentVersionTrait::class , LegalDocumentVersion::class ] ,
         ];
     }

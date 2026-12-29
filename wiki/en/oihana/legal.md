@@ -1,6 +1,6 @@
 # `xyz\oihana\schema\legal` — Texts to read or to accept
 
-The `xyz\oihana\schema\legal` namespace describes **the texts an application or a site puts before its users**: the information on personal data, terms of use, a security rule. It also keeps **each of their versions**, and **what people answered**.
+The `xyz\oihana\schema\legal` namespace describes **the texts an application or a site puts before its users**: the information on personal data, terms of use, a security rule. It also keeps **each of their versions**, **what people answered** and **the reminders** sent.
 
 > 🇫🇷 Cette page existe aussi en [français](../../fr/oihana/legal.md).
 
@@ -14,7 +14,8 @@ Reach for these classes when a text changes over time and you must be able to te
 - prepare a draft its readers do not see;
 - publish today a text that comes into force next month;
 - cancel a version published by mistake, and say why;
-- keep who read or accepted a version, and when.
+- keep who read or accepted a version, and when;
+- see who has not answered yet, and send them a reminder.
 
 Every entity exposes `@context = 'https://schema.oihana.xyz'` in the JSON-LD output.
 
@@ -26,10 +27,11 @@ Every entity exposes `@context = 'https://schema.oihana.xyz'` in the JSON-LD out
 |---|---|
 | [`LegalDocument`](../../../src/xyz/oihana/schema/legal/LegalDocument.php) | **What stays the same** from one version to the next: the short name, the title, what is asked, and of whom. |
 | [`LegalDocumentVersion`](../../../src/xyz/oihana/schema/legal/LegalDocumentVersion.php) | **What the text says**, at a given time, and how it is put before its readers. |
-
 | [`LegalAgreement`](../../../src/xyz/oihana/schema/legal/LegalAgreement.php) | **What a person answered**: they have read a version, or they accept it. |
+| [`LegalRecipient`](../../../src/xyz/oihana/schema/legal/LegalRecipient.php) | **Where a person is** with a text: up to date, or waited for. |
+| [`LegalReminder`](../../../src/xyz/oihana/schema/legal/LegalReminder.php) | **A reminder**: the mail that tells a person which texts wait for them. |
 
-The first two extend `org\schema\creativeWork\DigitalDocument`, the third `org\schema\Action`.
+`LegalDocument` and `LegalDocumentVersion` extend `org\schema\creativeWork\DigitalDocument`, `LegalAgreement` extends `org\schema\Action`, `LegalRecipient` extends [`User`](auth.md) and `LegalReminder` extends `org\schema\actions\InformAction`.
 
 ---
 
@@ -143,6 +145,34 @@ An answer is a fact with its date: **it is never changed**. A new version may as
 
 ---
 
+## <a id="legalrecipient"></a> `LegalRecipient`
+
+A person a text is for, seen by who follows this text. It is an account, with what is computed for **one** text when the list is read. Nothing is stored here.
+
+| Property | What it holds |
+|---|---|
+| `givenName`, `familyName` *(inherited)* | Their name. |
+| `activated` *(inherited)* | False for a person who never came. |
+| `pending` | Whether the text waits for an answer of this person. |
+| `agreement` | Their last answer to this text, when they gave one that still counts. |
+| `reminder` | Their last reminder, whatever the text. |
+| `remindable` | Whether a reminder may be sent to them now. |
+
+---
+
+## <a id="legalreminder"></a> `LegalReminder`
+
+A reminder names **every** text that waits for the person: they receive a single mail.
+
+| Property | What it holds |
+|---|---|
+| `agent` *(inherited)* | Who asked for the reminder. |
+| `startTime` *(inherited)* | When it was asked for. |
+| `actionStatus` *(inherited)* | What became of the mail, a value of [`LegalReminderStatus`](#lists). |
+| `object` | The versions that waited for the person. |
+
+---
+
 ## <a id="legaldocumentstatus"></a> `LegalDocumentStatus`
 
 [`LegalDocumentStatus`](../../../src/xyz/oihana/schema/enumerations/LegalDocumentStatus.php) is a status enumeration (`StatusEnumeration`). Each value is an address, `https://schema.oihana.xyz/LegalDocumentStatus#…`.
@@ -163,6 +193,7 @@ An answer is a fact with its date: **it is never changed**. A new version may as
 |---|---|
 | [`LegalAgreementType`](../../../src/xyz/oihana/schema/constants/LegalAgreementType.php) | `read` (to say one has read it: a fact, not a consent), `accept` (to accept it: a contract, without which there is no access). |
 | [`LegalDocumentType`](../../../src/xyz/oihana/schema/constants/LegalDocumentType.php) | `cookies`, `privacy` (personal data), `security` (a security rule), `terms` (terms of use or of sale). |
+| [`LegalReminderStatus`](../../../src/xyz/oihana/schema/constants/LegalReminderStatus.php) | `pending` (the mail is about to leave), `sent` (it left, which does not tell that it was read), `failed` (it did not leave). |
 | [`LegalStrategy`](../../../src/xyz/oihana/schema/constants/LegalStrategy.php) | `available` (nothing is shown), `reminder` (a reminder that can be closed), `deadline` (a reminder, which no longer closes after the date limit), `immediate` (before anything else). |
 
 These classes describe the values. Applying them is up to the application.
