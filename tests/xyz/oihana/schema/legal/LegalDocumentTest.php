@@ -145,7 +145,9 @@ class LegalDocumentTest extends TestCase
         [
             LegalDocument::AGREEMENT        ,
             LegalDocument::BLOCKING         ,
+            LegalDocument::COLOR            ,
             LegalDocument::DRAFT            ,
+            LegalDocument::ICON             ,
             LegalDocument::PENDING          ,
             LegalDocument::RETIRED_BY       ,
             LegalDocument::UPCOMING_VERSION ,

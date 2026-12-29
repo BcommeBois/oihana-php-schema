@@ -14,6 +14,7 @@ use org\schema\Thing;
 
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\products\Certification;
 use xyz\oihana\schema\products\PriceSegmentation;
@@ -54,6 +55,7 @@ final class HasColorTest extends TestCase
             'a domain'             => [ ThesaurusDomain::class          ] ,
             'a scheme'             => [ ThesaurusScheme::class          ] ,
             'a term'               => [ ThesaurusTerm::class            ] ,
+            'a text to read'       => [ LegalDocument::class            ] ,
         ];
     }
 

@@ -17,8 +17,9 @@ use xyz\oihana\schema\medias\ImageObject;
  * ({@see \xyz\oihana\schema\products\Certification}), the price segmentation
  * ({@see \xyz\oihana\schema\products\PriceSegmentation}), the tax rate ({@see \xyz\oihana\schema\products\TaxRate}),
  * the role ({@see \xyz\oihana\schema\auth\Role}), the policy ({@see \xyz\oihana\schema\auth\Policy}), the user profile
- * ({@see \xyz\oihana\schema\business\UserProfile}) and the catalogue of a media library
- * ({@see \xyz\oihana\schema\medias\MediaCatalogue}).
+ * ({@see \xyz\oihana\schema\business\UserProfile}), the catalogue of a media library
+ * ({@see \xyz\oihana\schema\medias\MediaCatalogue}) and the text people read or accept
+ * ({@see \xyz\oihana\schema\legal\LegalDocument}).
  *
  * The icon is the image itself, not its address : it tells its type of file, its size and the addresses of its copies. The
  * same image may be the icon of several entities.
@@ -26,7 +27,7 @@ use xyz\oihana\schema\medias\ImageObject;
  * The constant of its name, `ICON`, lives next to the one of the color : in
  * {@see \xyz\oihana\schema\constants\traits\thesaurus\ThesaurusTermTrait} for the thesaurus families, in
  * {@see \xyz\oihana\schema\constants\traits\products\ProductType} for the product type. The role, the policy, the user
- * profile and the catalogue have it in their own constants. The others are named with
+ * profile, the catalogue and the text have it in their own constants. The others are named with
  * {@see \xyz\oihana\schema\constants\Oihana::ICON}.
  *
  * @package xyz\oihana\schema\traits

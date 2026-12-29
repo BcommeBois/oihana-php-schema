@@ -10,6 +10,8 @@ use org\schema\Person;
 use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
+use xyz\oihana\schema\traits\HasColor;
+use xyz\oihana\schema\traits\HasIcon;
 
 /**
  * A text people read or accept : the information on their personal data, terms of use, a security rule.
@@ -19,6 +21,8 @@ use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
  * - **Its identity** : `name`, a short name that never changes, which a page asks for ; `alternateName`, its title, and
  *   `description`, each a text or one by language ; `additionalType`, its kind, one of
  *   {@see \xyz\oihana\schema\constants\LegalDocumentType}.
+ * - **Its display** : `color` ({@see HasColor}) and `icon`, an image of a media library ({@see HasIcon}). They belong to the
+ *   text, not to its versions : changing them changes nothing of what people read.
  * - **What it asks, and of whom** : `agreementType` and `roles`.
  * - **Its versions** : `currentVersion`, the one in force ; `upcomingVersion`, published for a later date ; `draft`, being
  *   written. The others are read from the versions themselves, whose `isPartOf` is this text.
@@ -53,7 +57,9 @@ use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
  */
 class LegalDocument extends DigitalDocument
 {
-    use LegalDocumentTrait ;
+    use HasColor           ,
+        HasIcon            ,
+        LegalDocumentTrait ;
 
     /**
      * The @context of the json-ld representation of the thing.

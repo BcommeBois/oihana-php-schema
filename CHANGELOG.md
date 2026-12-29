@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **The icon and the color of a text to read** — feat(legal): give a text an icon and a color.
+  A user interface shows several texts side by side, and could only tell them apart by their title.
+
+  - **`legal\LegalDocument`** — `$color` and `$icon`, from the `HasColor` and `HasIcon` traits. They belong to the text, not to its versions :
+    changing them asks nobody to read again.
+
+  The wiki (`wiki/{fr,en}/oihana/legal.md`, `thesaurus.md`) says it.
+
 - **2026-12-29** — **Who has not answered to a text yet, and the reminder they are sent** — feat(legal): describe who a text waits for, and the reminders.
   The answers were kept, but nothing told who had given none : who follows a text could neither see it, nor remind them.
 

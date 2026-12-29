@@ -55,6 +55,17 @@ trait LegalDocumentTrait
     const string BLOCKING = 'blocking' ;
 
     /**
+     * The color a user interface shows the text with, a `#RRGGBB` string.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $color ;
+     * ```
+     */
+    const string COLOR = 'color' ;
+
+    /**
      * The version in force : a key, a projected array or a hydrated version. Null when none is : the text was never published,
      * its only version was cancelled, or it has ended.
      *
@@ -77,6 +88,17 @@ trait LegalDocumentTrait
      * ```
      */
     const string DRAFT = 'draft' ;
+
+    /**
+     * The icon a user interface shows the text with, an image of a media library.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|array|ImageObject $icon ;
+     * ```
+     */
+    const string ICON = 'icon' ;
 
     /**
      * Whether the text waits for an answer of the person who reads. Computed when the text is read for somebody, never stored.

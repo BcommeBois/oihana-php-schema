@@ -18,6 +18,8 @@ use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
 use xyz\oihana\schema\business\UserProfile;
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\legal\LegalDocument;
+use xyz\oihana\schema\legal\LegalDocumentVersion;
 use xyz\oihana\schema\medias\ImageObject;
 use xyz\oihana\schema\medias\MediaCatalogue;
 use xyz\oihana\schema\medias\MediaFolder;
@@ -76,12 +78,14 @@ final class HasIconTest extends TestCase
             'a domain'             => [ ThesaurusDomain::class          ] ,
             'a scheme'             => [ ThesaurusScheme::class          ] ,
             'a term'               => [ ThesaurusTerm::class            ] ,
+            'a text to read'       => [ LegalDocument::class            ] ,
         ];
     }
 
     public function testTheConstantOfTheName(): void
     {
         $this->assertSame( 'icon' , Oihana::ICON );
+        $this->assertSame( 'icon' , LegalDocument::ICON );
         $this->assertSame( 'icon' , MediaCatalogue::ICON );
         $this->assertSame( 'icon' , Policy::ICON );
         $this->assertSame( 'icon' , ProductCategoryTerm::ICON );
@@ -137,11 +141,13 @@ final class HasIconTest extends TestCase
     }
 
     /**
-     * The line of a document and a folder have a color, not an icon ; a permission, which shares the flags of a role, neither.
+     * The line of a document and a folder have a color, not an icon ; a permission, which shares the flags of a role, neither. The
+     * version of a text is shown with the icon of its text.
      */
     public function testWhatHasNoIcon(): void
     {
         $this->assertFalse( property_exists( BusinessDocumentLine::class , Oihana::ICON ) );
+        $this->assertFalse( property_exists( LegalDocumentVersion::class , Oihana::ICON ) );
         $this->assertFalse( property_exists( MediaFolder::class          , Oihana::ICON ) );
         $this->assertFalse( property_exists( Permission::class           , Oihana::ICON ) );
     }

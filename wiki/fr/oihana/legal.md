@@ -91,6 +91,7 @@ $agreement = new LegalAgreement
 | `alternateName`, `description` *(héritées)* | Son titre et une phrase : un texte, ou un par langue. |
 | `additionalType` *(héritée)* | Sa nature, une valeur de [`LegalDocumentType`](#listes). |
 | `creativeWorkStatus` *(héritée)* | Son état, une valeur de [`LegalDocumentStatus`](#legaldocumentstatus). |
+| `color`, `icon` | Sa couleur (`#RRGGBB`) et son icône, une image d'une médiathèque. Elles sont au texte, pas à ses versions : les changer ne demande à personne de relire. |
 | `agreementType` | Ce que le texte demande : l'avoir lu, ou l'accepter. Une valeur de [`LegalAgreementType`](#listes). |
 | `roles` | Les rôles concernés. Vide, le texte s'adresse à tout le monde. |
 | `currentVersion` | La version en vigueur, ou rien quand aucune ne l'est. |

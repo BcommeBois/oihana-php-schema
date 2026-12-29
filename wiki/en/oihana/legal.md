@@ -91,6 +91,7 @@ $agreement = new LegalAgreement
 | `alternateName`, `description` *(inherited)* | Its title and a sentence: a text, or one by language. |
 | `additionalType` *(inherited)* | Its kind, a value of [`LegalDocumentType`](#lists). |
 | `creativeWorkStatus` *(inherited)* | Its state, a value of [`LegalDocumentStatus`](#legaldocumentstatus). |
+| `color`, `icon` | Its color (`#RRGGBB`) and its icon, an image of a media library. They belong to the text, not to its versions: changing them asks nobody to read again. |
 | `agreementType` | What the text asks: to have read it, or to accept it. A value of [`LegalAgreementType`](#lists). |
 | `roles` | The roles it is for. Empty, the text is for everybody. |
 | `currentVersion` | The version in force, or nothing when none is. |
