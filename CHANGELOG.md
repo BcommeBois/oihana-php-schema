@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **A session tells whether it comes from a device never seen** — feat(auth): remember the devices of a user.
+  A list of sessions showed the browser of each one, and left the reader to find the one that person had never used.
+
+  - **`auth\Session`** — `$newDevice` (`NEW_DEVICE`), told once, when the session is created ;
+  - **`auth\KnownDevice`** (new) — a device a user already signed in from : `$browser`, `$os` and `$deviceType` without any version,
+    `$userId`, and `$expiresAt`, the date it is forgotten. It holds neither the IP address nor the whole `User-Agent`.
+
+  Everything is optional, and absent of the JSON when it was not read. The wiki (`wiki/{fr,en}/oihana/auth.md`) says it.
+
 - **2026-12-29** — **A session may be read with the user it belongs to** — feat(auth): let a session carry its user.
   A list of the sessions of several people showed the key of each account, and nothing to tell who it is.
 

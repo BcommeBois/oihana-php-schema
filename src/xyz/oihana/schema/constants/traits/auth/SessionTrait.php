@@ -24,6 +24,7 @@ trait SessionTrait
     const string EXPIRES_AT        = 'expiresAt'        ;
     const string IP                = 'ip'               ;
     const string METADATA          = 'metadata'         ;
+    const string NEW_DEVICE        = 'newDevice'        ;
     const string REVOKED_AT        = 'revokedAt'        ;
     const string REVOCATION_REASON = 'revocationReason' ;
     const string TOKEN_HASH        = 'tokenHash'        ;

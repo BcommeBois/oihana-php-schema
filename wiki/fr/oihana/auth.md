@@ -58,7 +58,8 @@ echo json_encode( $application , JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 | `User`           | Utilisateur authentifié — étend `org\schema\Person`, ajoute l'activation, les compteurs de login, le workflow pending-email, le scope blocked-for, le cutoff tokens-invalid-before, les métadonnées, les devices, les permissions qu'il hérite de ses rôles (`inheritedPermissions`), la photo tenue par le fournisseur d'identité (`accountImage`) et ses **disponibilités** (voir ci-dessous). |
 | `Invitation`     | Étend `InviteAction` de Schema.org — cycle de vie d'invitation par email (pending / accepted / cancelled / expired / revoked). |
 | `PasswordReset`  | Étend `UpdateAction` de Schema.org — workflow de réinitialisation (hash de token, URL de redirection, horodatage d'envoi, statut). |
-| `Session`        | Enregistrement de connexion active — IP, user-agent, hash de token, expiration, raison de révocation. `$user` porte la personne à qui elle appartient, quand la session est lue avec elle ; seule sa clé, `$userId`, est enregistrée. |
+| `Session`        | Enregistrement de connexion active — IP, user-agent, hash de token, expiration, raison de révocation. `$user` porte la personne à qui elle appartient, quand la session est lue avec elle ; seule sa clé, `$userId`, est enregistrée. `$newDevice` dit si la session vient d'un appareil que cette personne n'avait jamais utilisé. |
+| `KnownDevice`    | Appareil depuis lequel une personne s'est déjà connectée — navigateur, système et type d'appareil, sans version, sans adresse IP. `$expiresAt` dit quand il est oublié. |
 
 #### `User::$hoursAvailable` — quand la personne prend des rendez-vous
 

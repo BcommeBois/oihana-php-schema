@@ -67,6 +67,17 @@ class Session extends Thing
     public object|array|null $metadata ;
 
     /**
+     * Whether the session was opened from a device its user had never used : see {@see KnownDevice} for what a device is.
+     *
+     * Told once, when the session is created. The first sign-in of a user is not one from a new device. Null when nothing was
+     * told : the devices are not remembered, or the session is older.
+     *
+     * @var bool|null
+     * @since 1.6.0
+     */
+    public bool|null $newDevice ;
+
+    /**
      * The date when this session was revoked (ISO 8601).
      * @var string|null
      */

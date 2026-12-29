@@ -24,6 +24,7 @@ class SessionTest extends TestCase
         $this->assertNull( $session->expiresAt  ?? null );
         $this->assertNull( $session->ip         ?? null );
         $this->assertNull( $session->metadata   ?? null );
+        $this->assertNull( $session->newDevice  ?? null );
         $this->assertNull( $session->revokedAt  ?? null );
         $this->assertNull( $session->tokenHash  ?? null );
         $this->assertNull( $session->user       ?? null );
@@ -47,6 +48,7 @@ class SessionTest extends TestCase
         $this->assertSame( 'current'   , Session::CURRENT    );
         $this->assertSame( 'expiresAt' , Session::EXPIRES_AT );
         $this->assertSame( 'ip'        , Session::IP         );
+        $this->assertSame( 'newDevice' , Session::NEW_DEVICE );
         $this->assertSame( 'revokedAt' , Session::REVOKED_AT );
         $this->assertSame( 'tokenHash' , Session::TOKEN_HASH );
         $this->assertSame( 'user'      , Session::USER       );
@@ -110,5 +112,16 @@ class SessionTest extends TestCase
         $this->assertStringNotContainsString( '"user"' , (string) json_encode( new Session( [ Session::USER_ID => '4242' ] ) ) );
 
         $this->assertNull( new Session( [ Session::USER => null ] )->user );
+    }
+
+    /**
+     * A session tells whether it comes from a new device ; one that was told nothing does not mention it.
+     */
+    public function testASessionTellsWhetherItComesFromANewDevice(): void
+    {
+        $this->assertTrue ( new Session( [ Session::NEW_DEVICE => true  ] )->newDevice );
+        $this->assertFalse( new Session( [ Session::NEW_DEVICE => false ] )->newDevice );
+
+        $this->assertStringNotContainsString( '"newDevice"' , (string) json_encode( new Session( [ Session::USER_ID => '4242' ] ) ) );
     }
 }
