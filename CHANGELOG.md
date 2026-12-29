@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **A session may be read with the user it belongs to** — feat(auth): let a session carry its user.
+  A list of the sessions of several people showed the key of each account, and nothing to tell who it is.
+
+  - **`auth\Session`** — `$user` (`USER`), the user who owns the session, a `User` once hydrated. It is read from `$userId`,
+    and never stored.
+
+  It is optional, and absent of the JSON when it was not read. The wiki (`wiki/{fr,en}/oihana/auth.md`) says it.
+
 - **2026-12-28** — **An audited action tells who ran a command, and the error that stopped it** — feat(audit): tell who ran a command.
   A command of the server writes a trace that no user signs : `AuditAction` could not hold the account that ran it, nor its error.
 

@@ -27,6 +27,7 @@ trait SessionTrait
     const string REVOKED_AT        = 'revokedAt'        ;
     const string REVOCATION_REASON = 'revocationReason' ;
     const string TOKEN_HASH        = 'tokenHash'        ;
+    const string USER              = 'user'             ;
     const string USER_AGENT        = 'userAgent'        ;
     const string USER_ID           = 'userId'           ;
 }

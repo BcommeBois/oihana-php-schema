@@ -2,6 +2,8 @@
 
 namespace xyz\oihana\schema\auth;
 
+use oihana\reflect\attributes\HydrateAs;
+
 use xyz\oihana\schema\constants\traits\auth\SessionTrait;
 
 use org\schema\Thing;
@@ -88,6 +90,18 @@ class Session extends Thing
      * @var string|null
      */
     public string|null $tokenHash ;
+
+    /**
+     * The user who owns this session, when it is read with it : who they are, to show their name beside the session.
+     *
+     * Read from {@see self::$userId}, never stored. Null when the session no longer tells whose it is, or when the
+     * account is gone.
+     *
+     * @var User|array|null
+     * @since 1.6.0
+     */
+    #[HydrateAs( User::class )]
+    public User|array|null $user ;
 
     /**
      * The browser/client User-Agent string.

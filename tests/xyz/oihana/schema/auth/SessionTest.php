@@ -5,9 +5,13 @@ namespace tests\xyz\oihana\schema\auth ;
 use PHPUnit\Framework\TestCase;
 use ReflectionException;
 
+use oihana\reflect\Reflection;
+
+use org\schema\constants\Schema;
 use org\schema\Thing;
 
 use xyz\oihana\schema\auth\Session;
+use xyz\oihana\schema\auth\User;
 
 class SessionTest extends TestCase
 {
@@ -22,6 +26,7 @@ class SessionTest extends TestCase
         $this->assertNull( $session->metadata   ?? null );
         $this->assertNull( $session->revokedAt  ?? null );
         $this->assertNull( $session->tokenHash  ?? null );
+        $this->assertNull( $session->user       ?? null );
         $this->assertNull( $session->userAgent  ?? null );
         $this->assertNull( $session->userId     ?? null );
     }
@@ -44,6 +49,7 @@ class SessionTest extends TestCase
         $this->assertSame( 'ip'        , Session::IP         );
         $this->assertSame( 'revokedAt' , Session::REVOKED_AT );
         $this->assertSame( 'tokenHash' , Session::TOKEN_HASH );
+        $this->assertSame( 'user'      , Session::USER       );
         $this->assertSame( 'userAgent' , Session::USER_AGENT );
         $this->assertSame( 'userId'    , Session::USER_ID    );
     }
@@ -77,5 +83,32 @@ class SessionTest extends TestCase
         $this->assertSame( 'Mozilla/5.0'           , $session->userAgent );
         $this->assertSame( 'user-key-123'          , $session->userId    );
         $this->assertSame( [ 'foo' => 'bar' ]      , $session->metadata  );
+    }
+
+    /**
+     * The user a session is read with is a user, once the row is hydrated.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheUserOfASessionIsHydrated(): void
+    {
+        $session = new Reflection()->hydrate
+        (
+            [ Session::USER_ID => '4242' , Session::USER => [ Schema::_KEY => '4242' , Schema::GIVEN_NAME => 'Léa' ] ] ,
+            Session::class
+        );
+
+        $this->assertInstanceOf( User::class , $session->user );
+        $this->assertSame( 'Léa' , $session->user->givenName );
+    }
+
+    /**
+     * A session read without its user does not mention one ; one whose account is gone says null.
+     */
+    public function testASessionReadWithoutItsUserDoesNotMentionOne(): void
+    {
+        $this->assertStringNotContainsString( '"user"' , (string) json_encode( new Session( [ Session::USER_ID => '4242' ] ) ) );
+
+        $this->assertNull( new Session( [ Session::USER => null ] )->user );
     }
 }
