@@ -75,6 +75,18 @@ trait LegalDocumentVersionTrait
     const string DEADLINE = 'deadline' ;
 
     /**
+     * Whether the text must be gone through in full before a person may answer. How it is checked is up to the application : the
+     * end of the text reached, every page of a file seen. It does not prove that the text was read.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $fullReadRequired ;
+     * ```
+     */
+    const string FULL_READ_REQUIRED = 'fullReadRequired' ;
+
+    /**
      * Who published the version : a key, a projected array or a person. Null on a draft. The date is `datePublished`.
      *
      * Related model property:

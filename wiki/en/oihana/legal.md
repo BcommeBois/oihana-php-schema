@@ -122,6 +122,7 @@ A published version **is never changed again**: what somebody read must still be
 | `changeSummary` | What changes since the version before, in a few lines: a text, or one by language. |
 | `strategy` | How it is put before its readers, a value of [`LegalStrategy`](#lists). |
 | `deadline` | The date limit, with the `deadline` strategy. |
+| `fullReadRequired` | Whether the text must be gone through in full before answering. The application chooses how to check it: the end of the text reached, every page of a file seen. It does not prove that the text was read. |
 | `reviewRequired` | Whether those who read the version before must read this one. False for a corrected mistake. |
 | `validFrom`, `validThrough` | When it comes into force, and when it stops being so. |
 | `sha256` | The fingerprint of what it says: it shows that the text read is the text kept. |

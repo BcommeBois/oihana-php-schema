@@ -37,25 +37,26 @@ class LegalDocumentVersionTest extends TestCase
         $version = new Reflection()->hydrate
         (
             [
-                Schema::IS_PART_OF                     => 'personal-data' ,
-                Schema::VERSION                        => 2 ,
-                Schema::CREATIVE_WORK_STATUS           => LegalDocumentStatus::CANCELLED ,
-                Schema::IN_LANGUAGE                    => [ 'en' , 'es' , 'fr' ] ,
-                Schema::HEADLINE                       => $headline ,
-                Schema::TEXT                           => $text ,
-                Schema::AUTHOR                         => '4242' ,
-                Schema::DATE_PUBLISHED                 => '2030-03-03T09:00:00Z' ,
-                LegalDocumentVersion::CANCELLED_AT     => '2030-03-18T10:00:00Z' ,
-                LegalDocumentVersion::CANCELLED_BY     => '4343' ,
-                LegalDocumentVersion::CANCELLED_REASON => 'A period is wrong' ,
-                LegalDocumentVersion::CHANGE_SUMMARY   => $summary ,
-                LegalDocumentVersion::DEADLINE         => '2030-04-01T00:00:00Z' ,
-                LegalDocumentVersion::PUBLISHED_BY     => '4343' ,
-                LegalDocumentVersion::REVIEW_REQUIRED  => true ,
-                LegalDocumentVersion::SHA256           => 'a3f1' ,
-                LegalDocumentVersion::STRATEGY         => LegalStrategy::DEADLINE ,
-                LegalDocumentVersion::VALID_FROM       => '2030-03-16T00:00:00Z' ,
-                LegalDocumentVersion::VALID_THROUGH    => '2030-03-18T10:00:00Z' ,
+                Schema::IS_PART_OF                       => 'personal-data' ,
+                Schema::VERSION                          => 2 ,
+                Schema::CREATIVE_WORK_STATUS             => LegalDocumentStatus::CANCELLED ,
+                Schema::IN_LANGUAGE                      => [ 'en' , 'es' , 'fr' ] ,
+                Schema::HEADLINE                         => $headline ,
+                Schema::TEXT                             => $text ,
+                Schema::AUTHOR                           => '4242' ,
+                Schema::DATE_PUBLISHED                   => '2030-03-03T09:00:00Z' ,
+                LegalDocumentVersion::CANCELLED_AT       => '2030-03-18T10:00:00Z' ,
+                LegalDocumentVersion::CANCELLED_BY       => '4343' ,
+                LegalDocumentVersion::CANCELLED_REASON   => 'A period is wrong' ,
+                LegalDocumentVersion::CHANGE_SUMMARY     => $summary ,
+                LegalDocumentVersion::DEADLINE           => '2030-04-01T00:00:00Z' ,
+                LegalDocumentVersion::FULL_READ_REQUIRED => true ,
+                LegalDocumentVersion::PUBLISHED_BY       => '4343' ,
+                LegalDocumentVersion::REVIEW_REQUIRED    => true ,
+                LegalDocumentVersion::SHA256             => 'a3f1' ,
+                LegalDocumentVersion::STRATEGY           => LegalStrategy::DEADLINE ,
+                LegalDocumentVersion::VALID_FROM         => '2030-03-16T00:00:00Z' ,
+                LegalDocumentVersion::VALID_THROUGH      => '2030-03-18T10:00:00Z' ,
             ] ,
             LegalDocumentVersion::class
         );
@@ -75,6 +76,7 @@ class LegalDocumentVersionTest extends TestCase
         $this->assertSame( $summary                       , $version->changeSummary      );
         $this->assertSame( '2030-04-01T00:00:00Z'         , $version->deadline           );
         $this->assertSame( '4343'                         , $version->publishedBy        );
+        $this->assertTrue( $version->fullReadRequired );
         $this->assertTrue( $version->reviewRequired );
         $this->assertSame( 'a3f1'                         , $version->sha256             );
         $this->assertSame( 'deadline'                     , $version->strategy           );

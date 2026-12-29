@@ -16,7 +16,7 @@ use xyz\oihana\schema\constants\traits\legal\LegalDocumentVersionTrait;
  *
  * - **What it says** : `headline`, its title, and `text`, its content — each a text, or one by language ; `inLanguage`, the
  *   languages it is written in ; `changeSummary`, what changes since the version before.
- * - **How it is put before its readers** : `strategy`, `deadline` and `reviewRequired`.
+ * - **How it is put before its readers** : `strategy`, `deadline`, `fullReadRequired` and `reviewRequired`.
  * - **When it is in force** : `validFrom` and `validThrough`.
  * - **Its state** : `creativeWorkStatus`, one of {@see \xyz\oihana\schema\enumerations\LegalDocumentStatus} ; `version`, its
  *   number, given when it is published ; `cancelledAt`, `cancelledBy` and `cancelledReason`.
@@ -96,6 +96,14 @@ class LegalDocumentVersion extends DigitalDocument
      * @var string|null
      */
     public ?string $deadline ;
+
+    /**
+     * Whether the text must be gone through in full before a person may answer. How it is checked is up to the application : the
+     * end of the text reached, every page of a file seen. It does not prove that the text was read.
+     *
+     * @var bool|null
+     */
+    public ?bool $fullReadRequired ;
 
     /**
      * Who published the version : a key, a projected array or a person. Null on a draft. The date is `datePublished`.

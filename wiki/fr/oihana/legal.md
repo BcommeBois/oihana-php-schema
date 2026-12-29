@@ -122,6 +122,7 @@ Une version publiée **ne se modifie plus** : ce que quelqu'un a lu doit pouvoir
 | `changeSummary` | Ce qui change depuis la version précédente, en quelques lignes : un texte, ou un par langue. |
 | `strategy` | La façon de la présenter, une valeur de [`LegalStrategy`](#listes). |
 | `deadline` | La date limite, avec la stratégie `deadline`. |
+| `fullReadRequired` | Dit si le texte doit être parcouru en entier avant de pouvoir répondre. L'application choisit comment le vérifier : la fin du texte atteinte, toutes les pages d'un fichier vues. Ce n'est pas une preuve de lecture. |
 | `reviewRequired` | Dit si ceux qui ont lu la version précédente doivent lire celle-ci. Faux pour une faute corrigée. |
 | `validFrom`, `validThrough` | Le début et la fin de sa validité. |
 | `sha256` | L'empreinte de ce qu'elle dit : elle montre que le texte lu est bien le texte gardé. |

@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **A text to go through in full before answering** — feat(legal): let a version ask to be read in full.
+  A person could answer to a long text as soon as it opened.
+
+  - **`legal\LegalDocumentVersion`** — `$fullReadRequired`, next to `$reviewRequired`. How it is checked is up to the application : the end of
+    the text reached, every page of a file seen. It does not prove that the text was read.
+
+  The wiki (`wiki/{fr,en}/oihana/legal.md`) says it.
+
 - **2026-12-29** — **The icon and the color of a text to read** — feat(legal): give a text an icon and a color.
   A user interface shows several texts side by side, and could only tell them apart by their title.
 
