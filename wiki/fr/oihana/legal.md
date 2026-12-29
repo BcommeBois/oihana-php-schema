@@ -1,6 +1,6 @@
 # `xyz\oihana\schema\legal` — Textes à lire ou à accepter
 
-L'espace de noms `xyz\oihana\schema\legal` décrit **les textes qu'une application ou un site présente à ses utilisateurs** : l'information sur les données personnelles, les conditions d'utilisation, une règle de sécurité. Il garde aussi **chacune de leurs versions**.
+L'espace de noms `xyz\oihana\schema\legal` décrit **les textes qu'une application ou un site présente à ses utilisateurs** : l'information sur les données personnelles, les conditions d'utilisation, une règle de sécurité. Il garde aussi **chacune de leurs versions**, et **les réponses des personnes**.
 
 > 🇬🇧 This page is also available in [English](../../en/oihana/legal.md).
 
@@ -13,22 +13,23 @@ Ces classes servent quand un texte change avec le temps et qu'il faut pouvoir di
 - publier une nouvelle version sans perdre la précédente ;
 - préparer un brouillon que les lecteurs ne voient pas ;
 - publier aujourd'hui un texte qui entrera en vigueur le mois prochain ;
-- annuler une version publiée par erreur, en disant pourquoi.
-
-Les deux classes décrivent les textes. Elles n'enregistrent pas qui les a lus ou acceptés.
+- annuler une version publiée par erreur, en disant pourquoi ;
+- garder qui a lu ou accepté une version, et quand.
 
 Chaque entité porte `@context = 'https://schema.oihana.xyz'` dans la sortie JSON-LD.
 
 ---
 
-## Le texte et ses versions
+## Le texte, ses versions et les réponses
 
 | Classe | Ce qu'elle dit |
 |---|---|
 | [`LegalDocument`](../../../src/xyz/oihana/schema/legal/LegalDocument.php) | **Ce qui ne change pas** d'une version à l'autre : le nom court, le titre, ce qui est demandé, et à qui. |
 | [`LegalDocumentVersion`](../../../src/xyz/oihana/schema/legal/LegalDocumentVersion.php) | **Ce que dit le texte**, à un moment donné, et la façon de le présenter. |
 
-Les deux étendent `org\schema\creativeWork\DigitalDocument`.
+| [`LegalAgreement`](../../../src/xyz/oihana/schema/legal/LegalAgreement.php) | **La réponse d'une personne** : elle a lu une version, ou elle l'accepte. |
+
+Les deux premières étendent `org\schema\creativeWork\DigitalDocument`, la troisième `org\schema\Action`.
 
 ---
 
@@ -41,6 +42,7 @@ use xyz\oihana\schema\constants\LegalAgreementType;
 use xyz\oihana\schema\constants\LegalDocumentType;
 use xyz\oihana\schema\constants\LegalStrategy;
 use xyz\oihana\schema\enumerations\LegalDocumentStatus;
+use xyz\oihana\schema\legal\LegalAgreement;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\legal\LegalDocumentVersion;
 
@@ -64,6 +66,17 @@ $version = new LegalDocumentVersion
     LegalDocumentVersion::REVIEW_REQUIRED => true ,
     LegalDocumentVersion::VALID_FROM      => '2030-03-16T00:00:00Z' ,
 ]);
+
+$agreement = new LegalAgreement
+([
+    Schema::AGENT               => '4242' ,
+    Schema::ADDITIONAL_TYPE     => LegalAgreementType::READ ,
+    Schema::START_TIME          => '2030-03-17T08:12:00Z' ,
+    LegalAgreement::DOCUMENT    => 'personal-data' ,
+    LegalAgreement::OBJECT      => 'personal-data-2' ,
+    LegalAgreement::VERSION     => 2 ,
+    LegalAgreement::IN_LANGUAGE => 'en' ,
+]);
 ```
 
 ---
@@ -82,6 +95,11 @@ $version = new LegalDocumentVersion
 | `upcomingVersion` | La version publiée pour une date à venir. |
 | `draft` | La version en cours d'écriture. |
 | `retiredAt`, `retiredBy` | Quand le texte a été retiré, et par qui. |
+| `agreement` | La dernière réponse de la personne qui lit, si elle compte encore. |
+| `pending` | Dit si le texte attend une réponse de cette personne. |
+| `blocking` | Dit si l'application reste inutilisable tant qu'elle n'a pas répondu. |
+
+Les trois dernières sont calculées quand le texte est lu pour quelqu'un. Elles ne sont jamais enregistrées.
 
 ---
 
@@ -105,6 +123,23 @@ Une version publiée **ne se modifie plus** : ce que quelqu'un a lu doit pouvoir
 | `validFrom`, `validThrough` | Le début et la fin de sa validité. |
 | `sha256` | L'empreinte de ce qu'elle dit : elle montre que le texte lu est bien le texte gardé. |
 | `cancelledAt`, `cancelledBy`, `cancelledReason` | Quand elle a été annulée, par qui, et pourquoi. |
+
+---
+
+## <a id="legalagreement"></a> `LegalAgreement`
+
+Une réponse est un fait, avec sa date : **elle ne change jamais**. Une nouvelle version peut demander une autre réponse. Un choix que l'on peut retirer, comme autoriser un site à mesurer son audience, est autre chose.
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `agent` *(héritée)* | Le compte de la personne qui a répondu. |
+| `startTime` *(héritée)* | La date et l'heure de la réponse. |
+| `additionalType` *(héritée)* | Ce qu'elle a répondu, une valeur de [`LegalAgreementType`](#lists). |
+| `instrument` *(héritée)* | L'application utilisée. |
+| `document` | Le texte. |
+| `object`, `version` | La version concernée, et son numéro. |
+| `inLanguage` | La langue dans laquelle le texte était affiché. |
+| `sha256` | L'empreinte de la version, recopiée à ce moment. |
 
 ---
 

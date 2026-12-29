@@ -15,6 +15,7 @@ use xyz\oihana\schema\constants\LegalAgreementType;
 use xyz\oihana\schema\constants\LegalDocumentType;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\enumerations\LegalDocumentStatus;
+use xyz\oihana\schema\legal\LegalAgreement;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\legal\LegalDocumentVersion;
 
@@ -109,13 +110,48 @@ class LegalDocumentTest extends TestCase
     }
 
     /**
-     * 🔑 The draft and the version to come are not for every reader : what was not read is absent, never null.
+     * What the text is for the person who reads : their last answer finds its class.
+     *
+     * @throws ReflectionException
+     */
+    public function testItTellsWhatItIsForThePersonWhoReads(): void
+    {
+        $document = new Reflection()->hydrate
+        (
+            [
+                LegalDocument::AGREEMENT => [ LegalAgreement::VERSION => 1 ] ,
+                LegalDocument::BLOCKING  => false ,
+                LegalDocument::PENDING   => true ,
+            ] ,
+            LegalDocument::class
+        );
+
+        $this->assertInstanceOf( LegalDocument::class  , $document            );
+        $this->assertInstanceOf( LegalAgreement::class , $document->agreement );
+        $this->assertSame( 1 , $document->agreement->version );
+        $this->assertFalse( $document->blocking );
+        $this->assertTrue( $document->pending );
+    }
+
+    /**
+     * 🔑 The draft and the version to come are not for every reader : what was not read is absent, never null. So is what the text
+     * is for somebody, when it was read for nobody.
      */
     public function testWhatWasNotReadIsAbsentOfTheJson(): void
     {
         $json = (string) json_encode( new LegalDocument( [ Schema::NAME => 'personal-data' ] ) ) ;
 
-        foreach ( [ LegalDocument::DRAFT , LegalDocument::UPCOMING_VERSION , LegalDocument::RETIRED_BY ] as $property )
+        $absent =
+        [
+            LegalDocument::AGREEMENT        ,
+            LegalDocument::BLOCKING         ,
+            LegalDocument::DRAFT            ,
+            LegalDocument::PENDING          ,
+            LegalDocument::RETIRED_BY       ,
+            LegalDocument::UPCOMING_VERSION ,
+        ];
+
+        foreach ( $absent as $property )
         {
             $this->assertStringNotContainsString( '"' . $property . '"' , $json );
         }

@@ -22,6 +22,8 @@ use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
  * - **What it asks, and of whom** : `agreementType` and `roles`.
  * - **Its versions** : `currentVersion`, the one in force ; `upcomingVersion`, published for a later date ; `draft`, being
  *   written. The others are read from the versions themselves, whose `isPartOf` is this text.
+ * - **What it is for the person who reads** : `agreement`, their last answer ; `pending`, whether it waits for one ; `blocking`,
+ *   whether nothing else can be done before.
  * - **Its end** : `retiredAt` and `retiredBy`. Its `creativeWorkStatus` is then
  *   {@see \xyz\oihana\schema\enumerations\LegalDocumentStatus::RETIRED}.
  *
@@ -41,6 +43,7 @@ use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
  * ]);
  * ```
  *
+ * @see LegalAgreement
  * @see LegalDocumentVersion
  *
  * @package xyz\oihana\schema\legal
@@ -58,12 +61,29 @@ class LegalDocument extends DigitalDocument
     public const string CONTEXT = Oihana::SCHEMA ;
 
     /**
+     * The last answer of the person who reads to this text, when they gave one that still counts : a key, a projected array or a
+     * hydrated answer. Computed when the text is read for somebody, never stored.
+     *
+     * @var string|array<string, mixed>|LegalAgreement|null
+     */
+    #[ HydrateWith( LegalAgreement::class ) ]
+    public null|string|array|LegalAgreement $agreement ;
+
+    /**
      * What the text asks of its readers, one of {@see \xyz\oihana\schema\constants\LegalAgreementType} : to say they have
      * read it, or to accept it.
      *
      * @var string|null
      */
     public ?string $agreementType ;
+
+    /**
+     * Whether the application must not be used before the person answers. Computed when the text is read for somebody, never
+     * stored.
+     *
+     * @var bool|null
+     */
+    public ?bool $blocking ;
 
     /**
      * The version in force : a key, a projected array or a hydrated version. Null when none is : the text was never published,
@@ -82,6 +102,13 @@ class LegalDocument extends DigitalDocument
      */
     #[ HydrateWith( LegalDocumentVersion::class ) ]
     public null|string|array|LegalDocumentVersion $draft ;
+
+    /**
+     * Whether the text waits for an answer of the person who reads. Computed when the text is read for somebody, never stored.
+     *
+     * @var bool|null
+     */
+    public ?bool $pending ;
 
     /**
      * When the text was withdrawn : it asks nothing of anybody any more. Null while it is used.

@@ -7,8 +7,10 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\traits\legal\LegalAgreementTrait;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentVersionTrait;
+use xyz\oihana\schema\legal\LegalAgreement;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\legal\LegalDocumentVersion;
 
@@ -21,8 +23,9 @@ class LegalTraitTest extends TestCase
     {
         return
         [
-            'document' => [ LegalDocumentTrait::class        , LegalDocument::class        ] ,
-            'version'  => [ LegalDocumentVersionTrait::class , LegalDocumentVersion::class ] ,
+            'agreement' => [ LegalAgreementTrait::class       , LegalAgreement::class       ] ,
+            'document'  => [ LegalDocumentTrait::class        , LegalDocument::class        ] ,
+            'version'   => [ LegalDocumentVersionTrait::class , LegalDocumentVersion::class ] ,
         ];
     }
 

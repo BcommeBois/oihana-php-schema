@@ -2,11 +2,12 @@
 
 namespace xyz\oihana\schema\constants\traits;
 
+use xyz\oihana\schema\constants\traits\legal\LegalAgreementTrait;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentVersionTrait;
 
 /**
- * The property names of the texts people read or accept, and of their versions.
+ * The property names of the texts people read or accept, of their versions, and of what people answered.
  *
  * @package xyz\oihana\schema\constants\traits
  * @author  Marc Alcaraz (ekameleon)
@@ -14,6 +15,7 @@ use xyz\oihana\schema\constants\traits\legal\LegalDocumentVersionTrait;
  */
 trait LegalTrait
 {
-    use LegalDocumentTrait        ,
+    use LegalAgreementTrait       ,
+        LegalDocumentTrait        ,
         LegalDocumentVersionTrait ;
 }

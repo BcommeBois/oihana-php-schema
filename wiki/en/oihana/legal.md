@@ -1,6 +1,6 @@
 # `xyz\oihana\schema\legal` — Texts to read or to accept
 
-The `xyz\oihana\schema\legal` namespace describes **the texts an application or a site puts before its users**: the information on personal data, terms of use, a security rule. It also keeps **each of their versions**.
+The `xyz\oihana\schema\legal` namespace describes **the texts an application or a site puts before its users**: the information on personal data, terms of use, a security rule. It also keeps **each of their versions**, and **what people answered**.
 
 > 🇫🇷 Cette page existe aussi en [français](../../fr/oihana/legal.md).
 
@@ -13,22 +13,23 @@ Reach for these classes when a text changes over time and you must be able to te
 - publish a new version without losing the one before;
 - prepare a draft its readers do not see;
 - publish today a text that comes into force next month;
-- cancel a version published by mistake, and say why.
-
-Both classes describe the texts. They do not record who read or accepted them.
+- cancel a version published by mistake, and say why;
+- keep who read or accepted a version, and when.
 
 Every entity exposes `@context = 'https://schema.oihana.xyz'` in the JSON-LD output.
 
 ---
 
-## The text and its versions
+## The text, its versions and the answers
 
 | Class | What it tells |
 |---|---|
 | [`LegalDocument`](../../../src/xyz/oihana/schema/legal/LegalDocument.php) | **What stays the same** from one version to the next: the short name, the title, what is asked, and of whom. |
 | [`LegalDocumentVersion`](../../../src/xyz/oihana/schema/legal/LegalDocumentVersion.php) | **What the text says**, at a given time, and how it is put before its readers. |
 
-Both extend `org\schema\creativeWork\DigitalDocument`.
+| [`LegalAgreement`](../../../src/xyz/oihana/schema/legal/LegalAgreement.php) | **What a person answered**: they have read a version, or they accept it. |
+
+The first two extend `org\schema\creativeWork\DigitalDocument`, the third `org\schema\Action`.
 
 ---
 
@@ -41,6 +42,7 @@ use xyz\oihana\schema\constants\LegalAgreementType;
 use xyz\oihana\schema\constants\LegalDocumentType;
 use xyz\oihana\schema\constants\LegalStrategy;
 use xyz\oihana\schema\enumerations\LegalDocumentStatus;
+use xyz\oihana\schema\legal\LegalAgreement;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\legal\LegalDocumentVersion;
 
@@ -64,6 +66,17 @@ $version = new LegalDocumentVersion
     LegalDocumentVersion::REVIEW_REQUIRED => true ,
     LegalDocumentVersion::VALID_FROM      => '2030-03-16T00:00:00Z' ,
 ]);
+
+$agreement = new LegalAgreement
+([
+    Schema::AGENT               => '4242' ,
+    Schema::ADDITIONAL_TYPE     => LegalAgreementType::READ ,
+    Schema::START_TIME          => '2030-03-17T08:12:00Z' ,
+    LegalAgreement::DOCUMENT    => 'personal-data' ,
+    LegalAgreement::OBJECT      => 'personal-data-2' ,
+    LegalAgreement::VERSION     => 2 ,
+    LegalAgreement::IN_LANGUAGE => 'en' ,
+]);
 ```
 
 ---
@@ -82,6 +95,11 @@ $version = new LegalDocumentVersion
 | `upcomingVersion` | The version published for a later date. |
 | `draft` | The version being written. |
 | `retiredAt`, `retiredBy` | When the text was withdrawn, and by whom. |
+| `agreement` | The last answer of the person who reads, when they gave one that still counts. |
+| `pending` | Whether the text waits for an answer of this person. |
+| `blocking` | Whether the application must not be used before they answer. |
+
+The last three are computed when the text is read for somebody. They are never stored.
 
 ---
 
@@ -105,6 +123,23 @@ A published version **is never changed again**: what somebody read must still be
 | `validFrom`, `validThrough` | When it comes into force, and when it stops being so. |
 | `sha256` | The fingerprint of what it says: it shows that the text read is the text kept. |
 | `cancelledAt`, `cancelledBy`, `cancelledReason` | When it was cancelled, by whom, and why. |
+
+---
+
+## <a id="legalagreement"></a> `LegalAgreement`
+
+An answer is a fact with its date: **it is never changed**. A new version may ask for another answer. A choice that can be taken back, such as letting a site measure its audience, is something else.
+
+| Property | What it holds |
+|---|---|
+| `agent` *(inherited)* | The account of the person who answered. |
+| `startTime` *(inherited)* | When they answered. |
+| `additionalType` *(inherited)* | What they answered, a value of [`LegalAgreementType`](#lists). |
+| `instrument` *(inherited)* | The application they used. |
+| `document` | The text. |
+| `object`, `version` | The version they answered to, and its number. |
+| `inLanguage` | The language the text was shown in. |
+| `sha256` | The fingerprint of the version, copied at that moment. |
 
 ---
 

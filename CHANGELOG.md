@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **What a person answered to a text** — feat(legal): keep who read or accepted a text.
+  The texts and their versions were described, but not who read them : an application could neither ask, nor stop asking.
+
+  - **`legal\LegalAgreement`** (new, an `Action`) — `$document`, `$object` (the version, hydrated as a `LegalDocumentVersion`), `$version`,
+    `$inLanguage`, `$sha256`. Who, when, what and with which application are the `agent`, `startTime`, `additionalType` and `instrument` of
+    an action ;
+  - **`legal\LegalDocument`** — `$agreement`, `$pending`, `$blocking` : what the text is for the person who reads. They are computed when it
+    is read, never stored, and absent of the JSON when it was read for nobody.
+
+  The wiki (`wiki/{fr,en}/oihana/legal.md`) says it.
+
 - **2026-12-29** — **An account tells when it may be removed, a service the state of its owner, a session that the password changed** — feat(auth): tell what becomes of an account and of its services.
   Three things a person could not be told : when a disabled account goes away, why a service that looks active is refused, and why their
   other sessions were closed after they changed their password.

@@ -19,6 +19,18 @@ namespace xyz\oihana\schema\constants\traits\legal;
 trait LegalDocumentTrait
 {
     /**
+     * The last answer of the person who reads to this text, when they gave one that still counts : a key, a projected array or a
+     * hydrated answer. Computed when the text is read for somebody, never stored.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|LegalAgreement $agreement ;
+     * ```
+     */
+    const string AGREEMENT = 'agreement' ;
+
+    /**
      * What the text asks of its readers, one of {@see \xyz\oihana\schema\constants\LegalAgreementType} : to say they have
      * read it, or to accept it.
      *
@@ -29,6 +41,18 @@ trait LegalDocumentTrait
      * ```
      */
     const string AGREEMENT_TYPE = 'agreementType' ;
+
+    /**
+     * Whether the application must not be used before the person answers. Computed when the text is read for somebody, never
+     * stored.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $blocking ;
+     * ```
+     */
+    const string BLOCKING = 'blocking' ;
 
     /**
      * The version in force : a key, a projected array or a hydrated version. Null when none is : the text was never published,
@@ -53,6 +77,17 @@ trait LegalDocumentTrait
      * ```
      */
     const string DRAFT = 'draft' ;
+
+    /**
+     * Whether the text waits for an answer of the person who reads. Computed when the text is read for somebody, never stored.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $pending ;
+     * ```
+     */
+    const string PENDING = 'pending' ;
 
     /**
      * When the text was withdrawn : it asks nothing of anybody any more. Null while it is used.
