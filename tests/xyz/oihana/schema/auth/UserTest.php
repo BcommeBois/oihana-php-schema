@@ -16,6 +16,7 @@ use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\auth\User;
 use xyz\oihana\schema\business\BusinessIdentity;
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\UserStatus;
 
 class UserTest extends TestCase
 {
@@ -50,6 +51,28 @@ class UserTest extends TestCase
         $this->assertNull( $user->signedUp          ?? null );
         $this->assertNull( $user->system            ?? null );
         $this->assertNull( $user->tokensInvalidBefore ?? null );
+    }
+
+    /**
+     * A disabled account tells since when it is, an active one has no date, and one read without it says nothing of it.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheDateTheAccountWasDisabled(): void
+    {
+        $user = new User
+        ([
+            User::DISABLED_AT => '2030-06-01T10:12:00Z' ,
+            User::STATUS      => UserStatus::DISABLED   ,
+        ]) ;
+
+        $this->assertSame( '2030-06-01T10:12:00Z' , $user->disabledAt ) ;
+        $this->assertSame( '2030-06-01T10:12:00Z' , $user->jsonSerialize()[ 'disabledAt' ] ?? null ) ;
+
+        $active = new User([ User::DISABLED_AT => null , User::STATUS => UserStatus::ACTIVE ]) ;
+
+        $this->assertNull( $active->disabledAt ) ;
+        $this->assertArrayNotHasKey( 'disabledAt' , new User([ User::STATUS => UserStatus::ACTIVE ])->jsonSerialize() ) ;
     }
 
     public function testIsPerson(): void

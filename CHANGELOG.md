@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **An account tells since when it is disabled** — feat(auth): date the disabling of a user.
+  `$status` said that an account is disabled, and nothing said since when : an application could not remove an account disabled long ago.
+
+  - **`auth\User`** — `$disabledAt` (`DISABLED_AT`), the date the account was disabled, null for an active one. `Service` and
+    `Application` already date theirs by the same name.
+
+  It is optional, and absent of the JSON when it was not read. The wiki (`wiki/{fr,en}/oihana/auth.md`) says it.
+
 - **2026-12-29** — **A session tells whether it comes from a device never seen** — feat(auth): remember the devices of a user.
   A list of sessions showed the browser of each one, and left the reader to find the one that person had never used.
 

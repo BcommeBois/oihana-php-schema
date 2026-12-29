@@ -11,6 +11,7 @@ use xyz\oihana\schema\auth\traits\HasProtectedResource;
 use xyz\oihana\schema\business\BusinessIdentity;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\auth\UserTrait;
+use xyz\oihana\schema\constants\UserStatus;
 
 /**
  * Represents a User resource within an OAuth2 and RBAC (Role-Based Access Control) context.
@@ -89,6 +90,18 @@ class User extends Person
      * @var array|null
      */
     public array|null $devices ;
+
+    /**
+     * The date the account was disabled (ISO 8601).
+     *
+     * It dates {@see self::$status}, which only says that the account is disabled : without it, nothing tells since when.
+     * Null for an active account, a disabled one that is enabled again included.
+     *
+     * @see UserStatus::DISABLED
+     * @var string|null
+     * @since 1.6.0
+     */
+    public string|null $disabledAt ;
 
     /**
      * The timestamp of the first successful login (ISO 8601).

@@ -22,6 +22,7 @@ class UserTraitTest extends TestCase
             'BLOCKED_FOR'                   => 'blockedFor' ,
             'COLOR'                         => 'color' ,
             'DEVICES'                       => 'devices' ,
+            'DISABLED_AT'                   => 'disabledAt' ,
             'FIRST_LOGIN_AT'                => 'firstLoginAt' ,
             'INHERITED_PERMISSIONS'         => 'inheritedPermissions' ,
             'INVITATION_STATUS'             => 'invitationStatus' ,

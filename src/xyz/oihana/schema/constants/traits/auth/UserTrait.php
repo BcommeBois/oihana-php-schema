@@ -138,6 +138,19 @@ trait UserTrait
     const string DEVICES = 'devices' ;
 
     /**
+     * The date the account was disabled (ISO 8601).
+     *
+     * Null for an active account.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public string|null $disabledAt ;
+     * ```
+     */
+    const string DISABLED_AT = 'disabledAt' ;
+
+    /**
      * Timestamp of the user's first successful login.
      *
      * Immutable audit-oriented field generally stored in ISO 8601 format.
