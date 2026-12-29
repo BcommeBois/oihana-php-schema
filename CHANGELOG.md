@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **An account tells when it may be removed, a service the state of its owner, a session that the password changed** — feat(auth): tell what becomes of an account and of its services.
+  Three things a person could not be told : when a disabled account goes away, why a service that looks active is refused, and why their
+  other sessions were closed after they changed their password.
+
+  - **`auth\User`** — `$purgeAt` (`PURGE_AT`), the date from which a disabled account may be removed, null when no removal is planned ;
+  - **`auth\Service`** — `$ownerStatus` (`OWNER_STATUS`), the state of the account that owns it ;
+  - **`constants\ServiceOwnerStatus`** (new) — active, disabled, deleted. `UserStatus` stays what an account keeps : a removed one keeps nothing ;
+  - **`constants\SessionRevocationReason`** — `PASSWORD_CHANGED`, whatever the way the password changed.
+
+  Both properties are computed when they are read, never stored, optional, and absent of the JSON when they were not read. The wiki
+  (`wiki/{fr,en}/oihana/auth.md`) says it.
+
 - **2026-12-29** — **A text to read or to accept, and each of its versions** — feat(legal): describe the texts people read or accept.
   An application had nothing to tell the information on personal data or the terms of use it shows, nor what they said before.
 

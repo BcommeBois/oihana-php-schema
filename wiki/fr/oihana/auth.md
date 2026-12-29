@@ -55,7 +55,7 @@ echo json_encode( $application , JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 
 | Classe           | Rôle                                                                                                  |
 |------------------|-------------------------------------------------------------------------------------------------------|
-| `User`           | Utilisateur authentifié — étend `org\schema\Person`, ajoute l'activation, les compteurs de login, le workflow pending-email, le scope blocked-for, le cutoff tokens-invalid-before, la date à laquelle le compte a été désactivé (`disabledAt`), les métadonnées, les devices, les permissions qu'il hérite de ses rôles (`inheritedPermissions`), la photo tenue par le fournisseur d'identité (`accountImage`) et ses **disponibilités** (voir ci-dessous). |
+| `User`           | Utilisateur authentifié — étend `org\schema\Person`, ajoute l'activation, les compteurs de login, le workflow pending-email, le scope blocked-for, le cutoff tokens-invalid-before, la date à laquelle le compte a été désactivé (`disabledAt`), celle à partir de laquelle il peut être supprimé (`purgeAt`, calculée à la lecture), les métadonnées, les devices, les permissions qu'il hérite de ses rôles (`inheritedPermissions`), la photo tenue par le fournisseur d'identité (`accountImage`) et ses **disponibilités** (voir ci-dessous). |
 | `Invitation`     | Étend `InviteAction` de Schema.org — cycle de vie d'invitation par email (pending / accepted / cancelled / expired / revoked). |
 | `PasswordReset`  | Étend `UpdateAction` de Schema.org — workflow de réinitialisation (hash de token, URL de redirection, horodatage d'envoi, statut). |
 | `Session`        | Enregistrement de connexion active — IP, user-agent, hash de token, expiration, raison de révocation. `$user` porte la personne à qui elle appartient, quand la session est lue avec elle ; seule sa clé, `$userId`, est enregistrée. `$newDevice` dit si la session vient d'un appareil que cette personne n'avait jamais utilisé. |
@@ -114,7 +114,7 @@ Sans `accountImageHidden`, une personne qui retire la photo de l'application ver
 | `OAuthClient`     | Miroir d'un client côté IdP (par exemple Zitadel) — résout un `clientId` opaque en libellé humainement lisible. |
 | `WebApplication`  | Application OAuth2 côté navigateur (étend `WebApplication` de Schema.org). |
 | `WebAPI`          | API backend consommée par les applications (audience cible des tokens d'accès). |
-| `Service`         | Identité machine / Service Account adossé à un Machine User Zitadel — JWT private_key_jwt RFC 7523. `domain` nomme l'API à laquelle il appartient. |
+| `Service`         | Identité machine / Service Account adossé à un Machine User Zitadel — JWT private_key_jwt RFC 7523. `domain` nomme l'API à laquelle il appartient. `ownerStatus` dit l'état du compte de son propriétaire, une valeur de `ServiceOwnerStatus`, calculée à la lecture. |
 
 ### Autorisation (RBAC)
 
@@ -138,7 +138,8 @@ Sans `accountImageHidden`, une personne qui retire la photo de l'application ver
 | `xyz\oihana\schema\constants\InvitationStatus`  | États du cycle de vie d'invitation (`none`, `pending`, `accepted`, `expired`, `canceled`). |
 | `xyz\oihana\schema\constants\JWTAlgorithm`      | Algorithmes de signature JWT (`RS256`, `ES256`, `HS256`, …). |
 | `xyz\oihana\schema\constants\JwtClaim`          | Registre IANA JWT Claims complet (RFC 7519, OIDC, OAuth2, RFC 7800, RFC 8693). |
-| `xyz\oihana\schema\constants\SessionRevocationReason` | Taxonomie de révocation de session (`LOGOUT`, `TOKENS_REVOKED`, `USER_REVOKED`, `EMERGENCY_REVOKE`, `ORPHANED`, `USER_DELETED`). |
+| `xyz\oihana\schema\constants\ServiceOwnerStatus` | État du compte qui possède un service (`active`, `disabled`, `deleted`). |
+| `xyz\oihana\schema\constants\SessionRevocationReason` | Taxonomie de révocation de session (`ADMIN_REVOKED`, `EMERGENCY_REVOKE`, `LOGOUT`, `ORPHANED`, `PASSWORD_CHANGED`, `TOKENS_REVOKED`, `USER_DELETED`, `USER_DISABLED`, `USER_REVOKED`). |
 | `xyz\oihana\schema\constants\UserStatus`        | Cycle de vie du compte (`active`, `disabled`). |
 | `xyz\oihana\schema\constants\auth\KeyfileType`  | Types de keyfile émis par l'IdP (`application`, `serviceaccount`). |
 | `xyz\oihana\schema\constants\auth\TokenRequestField` / `TokenRequestValue` | Champs et valeurs canoniques du formulaire d'endpoint OAuth2 token. |

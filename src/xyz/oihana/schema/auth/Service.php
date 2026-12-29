@@ -7,6 +7,7 @@ use oihana\reflect\attributes\HydrateWith;
 use org\schema\Thing;
 
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\ServiceOwnerStatus;
 use xyz\oihana\schema\constants\traits\auth\ServiceTrait;
 
 /**
@@ -88,6 +89,8 @@ class Service extends Thing
     /**
      * Zitadel User Key identifier (POST /v2/users/{userId}/keys response).
      * Required for JWT assertion (`kid` header). Rotated by `services:rotate`.
+     *
+     * @var string|null
      */
     public ?string $keyId = null ;
 
@@ -98,7 +101,7 @@ class Service extends Thing
      * POST /me/services, POST /services/{id}/rotate-key and
      * POST /me/services/{id}/rotate-key. Never persisted server-side
      * and never returned by GET endpoints.
-     * 
+     *
      * @var null|array|Keyfile
      */
     public null|array|Keyfile $keyfile = null ;
@@ -120,6 +123,21 @@ class Service extends Thing
      * @var object|array|null
      */
     public object|array|null $metadata ;
+
+    /**
+     * The state of the account that owns this service.
+     *
+     * A service acts for its owner : an application may refuse its calls while the account is disabled, although the
+     * service itself is still active. Without this value, a list shows such a service as if it worked.
+     *
+     * Computed when the service is read, never stored. Null when the reader does not tell it, or when the service has
+     * no owner.
+     *
+     * @see ServiceOwnerStatus
+     * @var string|null
+     * @since 1.6.0
+     */
+    public string|null $ownerStatus ;
 
     /**
      * The direct permissions assigned to this service.
@@ -157,6 +175,8 @@ class Service extends Thing
      *
      * Use this flag for system-critical M2M services (cron sync, monitoring,
      * integrations) that must survive any UI mishandling.
+     *
+     * @var bool|null
      */
     public ?bool $protected = null ;
 }

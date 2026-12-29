@@ -119,6 +119,22 @@ class SessionRevocationReason
     public const string ORPHANED = 'orphaned' ;
 
     /**
+     * Indicates that the session was revoked because the password of the
+     * account changed.
+     *
+     * Whoever knew the former password may hold a session opened with it :
+     * the other sessions of the account are closed along with it.
+     *
+     * It covers every way a password changes : its owner replaces it, sets
+     * a new one after forgetting it, or the identity provider reports that
+     * it changed. The provider does not tell one from the other, so a
+     * single value names them all.
+     *
+     * @since 1.6.0
+     */
+    public const string PASSWORD_CHANGED = 'password_changed' ;
+
+    /**
      * Indicates that the session was revoked because the associated
      * user account was permanently removed from the system.
      */

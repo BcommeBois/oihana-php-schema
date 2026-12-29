@@ -55,7 +55,7 @@ echo json_encode( $application , JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 
 | Class            | Role                                                                                                  |
 |------------------|-------------------------------------------------------------------------------------------------------|
-| `User`           | Authenticated user — extends `org\schema\Person`, adds activation, login counters, pending-email workflow, blocked-for scope, tokens-invalid-before cutoff, the date the account was disabled (`disabledAt`), metadata, devices, the permissions it inherits through its roles (`inheritedPermissions`), the photo held by the identity provider (`accountImage`) and its **availability** (see below). |
+| `User`           | Authenticated user — extends `org\schema\Person`, adds activation, login counters, pending-email workflow, blocked-for scope, tokens-invalid-before cutoff, the date the account was disabled (`disabledAt`), the one from which it may be removed (`purgeAt`, computed when it is read), metadata, devices, the permissions it inherits through its roles (`inheritedPermissions`), the photo held by the identity provider (`accountImage`) and its **availability** (see below). |
 | `Invitation`     | Extends Schema.org `InviteAction` — email invitation lifecycle (pending / accepted / cancelled / expired / revoked). |
 | `PasswordReset`  | Extends Schema.org `UpdateAction` — password-reset workflow (token hash, redirect URL, sent timestamp, status). |
 | `Session`        | Active connection record — IP, user-agent, token hash, expiration, revocation reason. `$user` holds the person it belongs to, when the session is read with them ; only their key, `$userId`, is stored. `$newDevice` tells whether the session comes from a device this person had never used. |
@@ -114,7 +114,7 @@ Without `accountImageHidden`, a person who takes out the photo of the applicatio
 | `OAuthClient`     | Mirror of an IdP client (e.g. Zitadel) — resolves an opaque `clientId` to a human-readable label. |
 | `WebApplication`  | Browser-facing OAuth2 application (extends Schema.org `WebApplication`). |
 | `WebAPI`          | Backend API consumed by applications (audience target of the access tokens). |
-| `Service`         | Machine identity / Service Account backed by a Zitadel Machine User — JWT private_key_jwt RFC 7523. `domain` names the API it belongs to. |
+| `Service`         | Machine identity / Service Account backed by a Zitadel Machine User — JWT private_key_jwt RFC 7523. `domain` names the API it belongs to. `ownerStatus` tells the state of the account that owns it, a value of `ServiceOwnerStatus`, computed when it is read. |
 
 ### Authorization (RBAC)
 
@@ -138,7 +138,8 @@ Without `accountImageHidden`, a person who takes out the photo of the applicatio
 | `xyz\oihana\schema\constants\InvitationStatus`  | Invitation lifecycle states (`none`, `pending`, `accepted`, `expired`, `canceled`). |
 | `xyz\oihana\schema\constants\JWTAlgorithm`      | JWT signing algorithms (`RS256`, `ES256`, `HS256`, …). |
 | `xyz\oihana\schema\constants\JwtClaim`          | Full IANA JWT Claims registry (RFC 7519, OIDC, OAuth2, RFC 7800, RFC 8693). |
-| `xyz\oihana\schema\constants\SessionRevocationReason` | Session revocation taxonomy (`LOGOUT`, `TOKENS_REVOKED`, `USER_REVOKED`, `EMERGENCY_REVOKE`, `ORPHANED`, `USER_DELETED`). |
+| `xyz\oihana\schema\constants\ServiceOwnerStatus` | State of the account that owns a service (`active`, `disabled`, `deleted`). |
+| `xyz\oihana\schema\constants\SessionRevocationReason` | Session revocation taxonomy (`ADMIN_REVOKED`, `EMERGENCY_REVOKE`, `LOGOUT`, `ORPHANED`, `PASSWORD_CHANGED`, `TOKENS_REVOKED`, `USER_DELETED`, `USER_DISABLED`, `USER_REVOKED`). |
 | `xyz\oihana\schema\constants\UserStatus`        | Account lifecycle (`active`, `disabled`). |
 | `xyz\oihana\schema\constants\auth\KeyfileType`  | IdP-emitted keyfile types (`application`, `serviceaccount`). |
 | `xyz\oihana\schema\constants\auth\TokenRequestField` / `TokenRequestValue` | OAuth2 token endpoint form fields and canonical values. |

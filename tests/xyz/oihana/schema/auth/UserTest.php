@@ -75,6 +75,27 @@ class UserTest extends TestCase
         $this->assertArrayNotHasKey( 'disabledAt' , new User([ User::STATUS => UserStatus::ACTIVE ])->jsonSerialize() ) ;
     }
 
+    /**
+     * A disabled account tells from when it may be removed, one no removal is planned for has no date, and one read
+     * without it says nothing of it.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheDateTheAccountMayBeRemoved(): void
+    {
+        $user = new User([ User::DISABLED_AT => '2030-06-01T10:12:00Z' , User::PURGE_AT => '2031-06-01T10:12:00Z' ]) ;
+
+        $this->assertSame( '2031-06-01T10:12:00Z' , $user->purgeAt ) ;
+        $this->assertSame( '2031-06-01T10:12:00Z' , $user->jsonSerialize()[ 'purgeAt' ] ?? null ) ;
+
+        $kept = new User([ User::PURGE_AT => null ])->jsonSerialize() ;
+
+        $this->assertArrayHasKey( 'purgeAt' , $kept ) ;
+        $this->assertNull( $kept[ 'purgeAt' ] ) ;
+
+        $this->assertArrayNotHasKey( 'purgeAt' , new User([ User::STATUS => UserStatus::ACTIVE ])->jsonSerialize() ) ;
+    }
+
     public function testIsPerson(): void
     {
         $this->assertInstanceOf( Person::class , new User() );

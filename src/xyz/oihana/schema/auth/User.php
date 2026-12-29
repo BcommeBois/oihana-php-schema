@@ -255,6 +255,20 @@ class User extends Person
     public int|null $permissionsCount ;
 
     /**
+     * The date from which a disabled account may be removed (ISO 8601).
+     *
+     * An application that keeps the disabled accounts for a time tells here when that time ends. The account is
+     * removed the next time the application cleans up, not at this very moment.
+     *
+     * Computed when the user is read, never stored : it follows {@see self::$disabledAt} and the retention period of
+     * the application. Null when no removal is planned, for an active account or a protected one for example.
+     *
+     * @var string|null
+     * @since 1.6.0
+     */
+    public string|null $purgeAt ;
+
+    /**
      * Define the roles (scopes) that this particular User.
      * @var array<Role>|null
      */

@@ -27,6 +27,7 @@ class ServiceTraitTest extends TestCase
             'LAST_SEEN_IP'     => 'lastSeenIP'      ,
             'LAST_USED_AT'     => 'lastUsedAt'      ,
             'METADATA'         => 'metadata'        ,
+            'OWNER_STATUS'     => 'ownerStatus'     ,
             'PERMISSIONS'      => 'permissions'     ,
             'PERMISSIONS_COUNT'=> 'permissionsCount',
             'POLICIES'         => 'policies'        ,

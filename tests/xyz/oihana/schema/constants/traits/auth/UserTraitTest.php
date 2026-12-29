@@ -37,6 +37,7 @@ class UserTraitTest extends TestCase
             'PERMISSIONS'                   => 'permissions' ,
             'PERMISSIONS_COUNT'             => 'permissionsCount' ,
             'PROTECTED'                     => 'protected' ,
+            'PURGE_AT'                      => 'purgeAt' ,
             'ROLES'                         => 'roles' ,
             'ROLES_COUNT'                   => 'rolesCount' ,
             'SERVICES'                      => 'services' ,

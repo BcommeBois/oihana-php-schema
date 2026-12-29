@@ -337,6 +337,19 @@ trait UserTrait
     const string PENDING_EMAIL_SINCE = 'pendingEmailSince' ;
 
     /**
+     * The date from which a disabled account may be removed (ISO 8601).
+     *
+     * Computed when the user is read, null when no removal is planned.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public string|null $purgeAt ;
+     * ```
+     */
+    const string PURGE_AT = 'purgeAt' ;
+
+    /**
      * Indicates whether the user completed the signup workflow.
      *
      * Related model property:

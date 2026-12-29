@@ -5,12 +5,14 @@ namespace tests\xyz\oihana\schema\auth ;
 use PHPUnit\Framework\TestCase;
 use ReflectionException;
 
+use org\schema\constants\Schema;
 use org\schema\Thing;
 
 use xyz\oihana\schema\auth\Keyfile;
 use xyz\oihana\schema\auth\Permission;
 use xyz\oihana\schema\auth\Policy;
 use xyz\oihana\schema\auth\Service;
+use xyz\oihana\schema\constants\ServiceOwnerStatus;
 
 class ServiceTest extends TestCase
 {
@@ -31,6 +33,7 @@ class ServiceTest extends TestCase
         $this->assertNull( $service->lastSeenIP       ?? null );
         $this->assertNull( $service->lastUsedAt       ?? null );
         $this->assertNull( $service->metadata         ?? null );
+        $this->assertNull( $service->ownerStatus      ?? null );
         $this->assertNull( $service->permissions      ?? null );
         $this->assertNull( $service->permissionsCount ?? null );
         $this->assertNull( $service->policies         ?? null );
@@ -63,6 +66,7 @@ class ServiceTest extends TestCase
         $this->assertSame( 'lastSeenIP'     , Service::LAST_SEEN_IP    );
         $this->assertSame( 'lastUsedAt'     , Service::LAST_USED_AT    );
         $this->assertSame( 'metadata'       , Service::METADATA        );
+        $this->assertSame( 'ownerStatus'    , Service::OWNER_STATUS    );
         $this->assertSame( 'permissions'    , Service::PERMISSIONS     );
         $this->assertSame( 'protected'      , Service::PROTECTED       );
     }
@@ -117,6 +121,24 @@ class ServiceTest extends TestCase
 
         $this->assertIsArray( $json );
         $this->assertSame( 'example-api' , $json[ 'domain' ] ?? null );
+    }
+
+    /**
+     * The state of the owner is served beside the owner, which it leaves as it is, and a service read without it says
+     * nothing of it.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheStateOfTheOwner(): void
+    {
+        $service = new Service([ Schema::OWNER => 'user-42' , Service::OWNER_STATUS => ServiceOwnerStatus::DISABLED ]);
+        $json    = $service->jsonSerialize();
+
+        $this->assertSame( 'disabled' , $service->ownerStatus          );
+        $this->assertSame( 'disabled' , $json[ 'ownerStatus' ] ?? null );
+        $this->assertSame( 'user-42'  , $json[ 'owner' ]       ?? null );
+
+        $this->assertArrayNotHasKey( 'ownerStatus' , new Service([ Schema::OWNER => 'user-42' ])->jsonSerialize() );
     }
 
     public function testCreatedByAndDisabledByAcceptThing(): void
