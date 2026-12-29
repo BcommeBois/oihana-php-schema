@@ -10,6 +10,7 @@ use xyz\oihana\schema\constants\traits\BusinessTrait;
 use xyz\oihana\schema\constants\traits\ExtrasTrait;
 use xyz\oihana\schema\constants\traits\HttpTrait;
 use xyz\oihana\schema\constants\traits\InterfaceSettingsTrait;
+use xyz\oihana\schema\constants\traits\LegalTrait;
 use xyz\oihana\schema\constants\traits\LogTrait;
 use xyz\oihana\schema\constants\traits\MediasTrait;
 use xyz\oihana\schema\constants\traits\OrganizationTrait;
@@ -25,7 +26,7 @@ use xyz\oihana\schema\constants\traits\WebsiteTrait;
 /**
  * The enumeration of all the Oihana schema properties constants.
  *
- * Aggregates the domain specific constants traits (audit, auth, extras, http, interface, log, medias,
+ * Aggregates the domain specific constants traits (audit, auth, extras, http, interface, legal, log, medias,
  * organizations, pagination, people, places, products, statistics, thesaurus,
  * website) in a single access point.
  *
@@ -48,6 +49,7 @@ class Oihana
         ExtrasTrait            ,
         HttpTrait              ,
         InterfaceSettingsTrait ,
+        LegalTrait             ,
         LogTrait               ,
         MediasTrait            ,
         OrganizationTrait      ,

@@ -70,4 +70,21 @@ class CreativeWorkTraitTest extends TestCase
         $this->assertContains( Organization::class , $names );
         $this->assertNotContains( 'org\schema\creativeWork\medias\AudioObject' , $names );
     }
+
+    /**
+     * A headline and a text are one text, or one by language.
+     */
+    public function testAHeadlineAndATextMayBeToldByLanguage(): void
+    {
+        $headline = [ 'en' => 'The bridge' , 'fr' => 'Le pont' ] ;
+        $text     = [ 'en' => 'It is open.' , 'fr' => 'Il est ouvert.' ] ;
+
+        $many = new CreativeWork([ Schema::HEADLINE => $headline    , Schema::TEXT => $text         ] );
+        $one  = new CreativeWork([ Schema::HEADLINE => 'The bridge' , Schema::TEXT => 'It is open.' ] );
+
+        $this->assertSame( $headline     , $many->headline );
+        $this->assertSame( $text         , $many->text     );
+        $this->assertSame( 'The bridge'  , $one->headline  );
+        $this->assertSame( 'It is open.' , $one->text      );
+    }
 }

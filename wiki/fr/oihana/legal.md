@@ -1,0 +1,140 @@
+# `xyz\oihana\schema\legal` — Textes à lire ou à accepter
+
+L'espace de noms `xyz\oihana\schema\legal` décrit **les textes qu'une application ou un site présente à ses utilisateurs** : l'information sur les données personnelles, les conditions d'utilisation, une règle de sécurité. Il garde aussi **chacune de leurs versions**.
+
+> 🇬🇧 This page is also available in [English](../../en/oihana/legal.md).
+
+---
+
+## Quand l'utiliser
+
+Ces classes servent quand un texte change avec le temps et qu'il faut pouvoir dire **ce qu'il disait un jour donné** :
+
+- publier une nouvelle version sans perdre la précédente ;
+- préparer un brouillon que les lecteurs ne voient pas ;
+- publier aujourd'hui un texte qui entrera en vigueur le mois prochain ;
+- annuler une version publiée par erreur, en disant pourquoi.
+
+Les deux classes décrivent les textes. Elles n'enregistrent pas qui les a lus ou acceptés.
+
+Chaque entité porte `@context = 'https://schema.oihana.xyz'` dans la sortie JSON-LD.
+
+---
+
+## Le texte et ses versions
+
+| Classe | Ce qu'elle dit |
+|---|---|
+| [`LegalDocument`](../../../src/xyz/oihana/schema/legal/LegalDocument.php) | **Ce qui ne change pas** d'une version à l'autre : le nom court, le titre, ce qui est demandé, et à qui. |
+| [`LegalDocumentVersion`](../../../src/xyz/oihana/schema/legal/LegalDocumentVersion.php) | **Ce que dit le texte**, à un moment donné, et la façon de le présenter. |
+
+Les deux étendent `org\schema\creativeWork\DigitalDocument`.
+
+---
+
+## Exemple rapide
+
+```php
+use org\schema\constants\Schema;
+
+use xyz\oihana\schema\constants\LegalAgreementType;
+use xyz\oihana\schema\constants\LegalDocumentType;
+use xyz\oihana\schema\constants\LegalStrategy;
+use xyz\oihana\schema\enumerations\LegalDocumentStatus;
+use xyz\oihana\schema\legal\LegalDocument;
+use xyz\oihana\schema\legal\LegalDocumentVersion;
+
+$document = new LegalDocument
+([
+    Schema::NAME                  => 'personal-data' ,
+    Schema::ALTERNATE_NAME        => [ 'en' => 'Your data' , 'fr' => 'Vos données' ] ,
+    Schema::ADDITIONAL_TYPE       => LegalDocumentType::PRIVACY ,
+    LegalDocument::AGREEMENT_TYPE => LegalAgreementType::READ ,
+]);
+
+$version = new LegalDocumentVersion
+([
+    Schema::IS_PART_OF                    => 'personal-data' ,
+    Schema::VERSION                       => 2 ,
+    Schema::CREATIVE_WORK_STATUS          => LegalDocumentStatus::PUBLISHED ,
+    Schema::HEADLINE                      => [ 'en' => 'Your data' , 'fr' => 'Vos données' ] ,
+    Schema::TEXT                          => [ 'en' => '## What is kept' , 'fr' => '## Ce qui est gardé' ] ,
+    LegalDocumentVersion::CHANGE_SUMMARY  => [ 'en' => 'Shorter periods' , 'fr' => 'Des durées plus courtes' ] ,
+    LegalDocumentVersion::STRATEGY        => LegalStrategy::REMINDER ,
+    LegalDocumentVersion::REVIEW_REQUIRED => true ,
+    LegalDocumentVersion::VALID_FROM      => '2030-03-16T00:00:00Z' ,
+]);
+```
+
+---
+
+## <a id="legaldocument"></a> `LegalDocument`
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `name` *(héritée)* | Le nom court du texte, qui ne change jamais : une page demande le texte par ce nom. |
+| `alternateName`, `description` *(héritées)* | Son titre et une phrase : un texte, ou un par langue. |
+| `additionalType` *(héritée)* | Sa nature, une valeur de [`LegalDocumentType`](#listes). |
+| `creativeWorkStatus` *(héritée)* | Son état, une valeur de [`LegalDocumentStatus`](#legaldocumentstatus). |
+| `agreementType` | Ce que le texte demande : l'avoir lu, ou l'accepter. Une valeur de [`LegalAgreementType`](#listes). |
+| `roles` | Les rôles concernés. Vide, le texte s'adresse à tout le monde. |
+| `currentVersion` | La version en vigueur, ou rien quand aucune ne l'est. |
+| `upcomingVersion` | La version publiée pour une date à venir. |
+| `draft` | La version en cours d'écriture. |
+| `retiredAt`, `retiredBy` | Quand le texte a été retiré, et par qui. |
+
+---
+
+## <a id="legaldocumentversion"></a> `LegalDocumentVersion`
+
+Une version publiée **ne se modifie plus** : ce que quelqu'un a lu doit pouvoir être retrouvé. Une erreur se corrige par la version suivante, ou en annulant celle-ci.
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `isPartOf` *(héritée)* | Le texte dont c'est une version. |
+| `version` *(héritée)* | Son numéro, donné à la publication. |
+| `headline`, `text` *(héritées)* | Son titre et son contenu : un texte, ou un par langue. |
+| `inLanguage` *(héritée)* | Les langues dans lesquelles elle est écrite. |
+| `creativeWorkStatus` *(héritée)* | Son état, une valeur de [`LegalDocumentStatus`](#legaldocumentstatus). |
+| `author`, `datePublished` *(héritées)* | Qui l'a écrite, et la date de sa publication. |
+| `publishedBy` | Qui l'a publiée. |
+| `changeSummary` | Ce qui change depuis la version précédente, en quelques lignes : un texte, ou un par langue. |
+| `strategy` | La façon de la présenter, une valeur de [`LegalStrategy`](#listes). |
+| `deadline` | La date limite, avec la stratégie `deadline`. |
+| `reviewRequired` | Dit si ceux qui ont lu la version précédente doivent lire celle-ci. Faux pour une faute corrigée. |
+| `validFrom`, `validThrough` | Le début et la fin de sa validité. |
+| `sha256` | L'empreinte de ce qu'elle dit : elle montre que le texte lu est bien le texte gardé. |
+| `cancelledAt`, `cancelledBy`, `cancelledReason` | Quand elle a été annulée, par qui, et pourquoi. |
+
+---
+
+## <a id="legaldocumentstatus"></a> `LegalDocumentStatus`
+
+[`LegalDocumentStatus`](../../../src/xyz/oihana/schema/enumerations/LegalDocumentStatus.php) est une énumération de statut (`StatusEnumeration`). Chaque valeur est une adresse `https://schema.oihana.xyz/LegalDocumentStatus#…`.
+
+| Constante | Valeur | Ce qu'elle veut dire |
+|---|---|---|
+| `DRAFT` | `…#Draft` | En cours d'écriture : les lecteurs ne la voient pas. |
+| `PUBLISHED` | `…#Published` | Publiée : en vigueur, ou en attente de sa date. |
+| `REPLACED` | `…#Replaced` | Une version plus récente est en vigueur. Elle reste lisible dans l'historique. |
+| `CANCELLED` | `…#Cancelled` | Publiée par erreur, puis annulée : elle ne compte plus. |
+| `RETIRED` | `…#Retired` | Le texte lui-même n'est plus utilisé. C'est l'état d'un texte, jamais d'une version. |
+
+---
+
+## <a id="listes"></a> Les listes de valeurs
+
+| Classe | Valeurs |
+|---|---|
+| [`LegalAgreementType`](../../../src/xyz/oihana/schema/constants/LegalAgreementType.php) | `read` (dire qu'on a lu : c'est un fait, pas un consentement), `accept` (accepter : un contrat, sans lequel il n'y a pas d'accès). |
+| [`LegalDocumentType`](../../../src/xyz/oihana/schema/constants/LegalDocumentType.php) | `cookies`, `privacy` (données personnelles), `security` (règle de sécurité), `terms` (conditions d'utilisation ou de vente). |
+| [`LegalStrategy`](../../../src/xyz/oihana/schema/constants/LegalStrategy.php) | `available` (rien ne s'affiche), `reminder` (un rappel que l'on peut fermer), `deadline` (un rappel, qui ne se ferme plus après la date limite), `immediate` (avant toute autre chose). |
+
+Ces classes décrivent les valeurs. C'est à l'application de les appliquer.
+
+---
+
+## Voir aussi
+
+- [Authentification & RBAC](auth.md) — les rôles et les utilisateurs cités par un texte.
+- [Types transverses](core.md) — les autres énumérations.

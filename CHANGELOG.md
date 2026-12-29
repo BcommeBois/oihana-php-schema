@@ -8,6 +8,19 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-29** — **A text to read or to accept, and each of its versions** — feat(legal): describe the texts people read or accept.
+  An application had nothing to tell the information on personal data or the terms of use it shows, nor what they said before.
+
+  - **`legal\LegalDocument`** (new) — what stays the same : `$agreementType`, `$roles`, `$currentVersion`, `$upcomingVersion`, `$draft`,
+    `$retiredAt`, `$retiredBy` ;
+  - **`legal\LegalDocumentVersion`** (new) — what the text says at a given time : `$changeSummary`, `$strategy`, `$deadline`,
+    `$reviewRequired`, `$validFrom`, `$validThrough`, `$publishedBy`, `$sha256`, `$cancelledAt`, `$cancelledBy`, `$cancelledReason` ;
+  - **`enumerations\LegalDocumentStatus`** (new) — draft, published, replaced, cancelled, retired ;
+  - **`constants\LegalAgreementType`**, **`LegalDocumentType`**, **`LegalStrategy`** (new) — the values of their fields ;
+  - **`CreativeWork`** — `$headline` and `$text` take an array too : a text by language could not be read back from a base.
+
+  They describe the texts, not who read them. The wiki (`wiki/{fr,en}/oihana/legal.md`) says it.
+
 - **2026-12-29** — **An account tells since when it is disabled** — feat(auth): date the disabling of a user.
   `$status` said that an account is disabled, and nothing said since when : an application could not remove an account disabled long ago.
 

@@ -1,0 +1,115 @@
+<?php
+
+namespace xyz\oihana\schema\legal;
+
+use oihana\reflect\attributes\HydrateWith;
+
+use org\schema\creativeWork\DigitalDocument;
+use org\schema\Person;
+
+use xyz\oihana\schema\auth\Role;
+use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
+
+/**
+ * A text people read or accept : the information on their personal data, terms of use, a security rule.
+ *
+ * It is what stays the same from one version to the next. What the text says is in its versions ({@see LegalDocumentVersion}).
+ *
+ * - **Its identity** : `name`, a short name that never changes, which a page asks for ; `alternateName`, its title, and
+ *   `description`, each a text or one by language ; `additionalType`, its kind, one of
+ *   {@see \xyz\oihana\schema\constants\LegalDocumentType}.
+ * - **What it asks, and of whom** : `agreementType` and `roles`.
+ * - **Its versions** : `currentVersion`, the one in force ; `upcomingVersion`, published for a later date ; `draft`, being
+ *   written. The others are read from the versions themselves, whose `isPartOf` is this text.
+ * - **Its end** : `retiredAt` and `retiredBy`. Its `creativeWorkStatus` is then
+ *   {@see \xyz\oihana\schema\enumerations\LegalDocumentStatus::RETIRED}.
+ *
+ * ### Example
+ * ```php
+ * use org\schema\constants\Schema;
+ * use xyz\oihana\schema\constants\LegalAgreementType;
+ * use xyz\oihana\schema\constants\LegalDocumentType;
+ * use xyz\oihana\schema\legal\LegalDocument;
+ *
+ * $document = new LegalDocument
+ * ([
+ *     Schema::NAME                  => 'personal-data' ,
+ *     Schema::ALTERNATE_NAME        => [ 'en' => 'Your data' , 'fr' => 'Vos données' ] ,
+ *     Schema::ADDITIONAL_TYPE       => LegalDocumentType::PRIVACY ,
+ *     LegalDocument::AGREEMENT_TYPE => LegalAgreementType::READ ,
+ * ]);
+ * ```
+ *
+ * @see LegalDocumentVersion
+ *
+ * @package xyz\oihana\schema\legal
+ * @category Legal
+ * @author  Marc Alcaraz (ekameleon)
+ * @since   1.6.0
+ */
+class LegalDocument extends DigitalDocument
+{
+    use LegalDocumentTrait ;
+
+    /**
+     * The @context of the json-ld representation of the thing.
+     */
+    public const string CONTEXT = Oihana::SCHEMA ;
+
+    /**
+     * What the text asks of its readers, one of {@see \xyz\oihana\schema\constants\LegalAgreementType} : to say they have
+     * read it, or to accept it.
+     *
+     * @var string|null
+     */
+    public ?string $agreementType ;
+
+    /**
+     * The version in force : a key, a projected array or a hydrated version. Null when none is : the text was never published,
+     * its only version was cancelled, or it has ended.
+     *
+     * @var string|array<string, mixed>|LegalDocumentVersion|null
+     */
+    #[ HydrateWith( LegalDocumentVersion::class ) ]
+    public null|string|array|LegalDocumentVersion $currentVersion ;
+
+    /**
+     * The version being written, never shown to the readers : a key, a projected array or a hydrated version. Null when there is
+     * none.
+     *
+     * @var string|array<string, mixed>|LegalDocumentVersion|null
+     */
+    #[ HydrateWith( LegalDocumentVersion::class ) ]
+    public null|string|array|LegalDocumentVersion $draft ;
+
+    /**
+     * When the text was withdrawn : it asks nothing of anybody any more. Null while it is used.
+     *
+     * @var string|null
+     */
+    public ?string $retiredAt ;
+
+    /**
+     * Who withdrew the text : a key, a projected array or a person. Null while it is used.
+     *
+     * @var string|array<string, mixed>|Person|null
+     */
+    public null|string|array|Person $retiredBy ;
+
+    /**
+     * The roles the text is for : keys, projected arrays or hydrated roles. Null or empty, it is for everybody.
+     *
+     * @var array<string|array<string, mixed>|Role>|null
+     */
+    #[ HydrateWith( Role::class ) ]
+    public ?array $roles ;
+
+    /**
+     * The version published for a later date : a key, a projected array or a hydrated version. Null when there is none.
+     *
+     * @var string|array<string, mixed>|LegalDocumentVersion|null
+     */
+    #[ HydrateWith( LegalDocumentVersion::class ) ]
+    public null|string|array|LegalDocumentVersion $upcomingVersion ;
+}

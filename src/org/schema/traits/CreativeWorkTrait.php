@@ -408,9 +408,11 @@ trait CreativeWorkTrait
     public null|string|DefinedTerm $genre ;
 
     /**
-     * The headline of this content.
+     * The headline of this content : a text, or one by language.
+     *
+     * @var string|object|array<string, string|null>|null
      */
-    public string|object|null $headline ;
+    public string|object|array|null $headline ;
 
     /**
      * The language of the content or performance or used in an action.
@@ -525,9 +527,11 @@ trait CreativeWorkTrait
     public string|object|null $thumbnailUrl ;
 
     /**
-     * The text of the creative work.
+     * The text of the creative work : a text, or one by language.
+     *
+     * @var string|object|array<string, string|null>|null
      */
-    public string|object|null $text ;
+    public string|object|array|null $text ;
 
     /**
      * Approximate or typical time it takes to work with or through this learning resource for the typical intended target audience, e.g. 'PT30M', 'PT1H25M'.
