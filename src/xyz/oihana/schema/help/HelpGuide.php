@@ -33,7 +33,8 @@ use xyz\oihana\schema\traits\HasIcon;
  *   publication.
  * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them.
  * - **Where a search found its words** : `match` ({@see HelpGuideMatch}), told in the results of a search only.
- * - **Its state** : `status` and `pending` ; `modified` and `modifiedBy` tell who changed it last.
+ * - **Its state** : `status` and `pending` ; `outdated`, the languages to read again ; `modified` and `modifiedBy` tell who changed it
+ *   last.
  *
  * The draft, the state and the last change are for those who write the guides : a reader is told nothing of them.
  *
@@ -131,6 +132,13 @@ class HelpGuide extends DigitalDocument
      * @var string|array<string, mixed>|Person|null
      */
     public null|string|array|Person $modifiedBy ;
+
+    /**
+     * The languages in which what is online is behind the first one : it was corrected there, and they were not. Null or empty, none is.
+     *
+     * @var list<string>|null
+     */
+    public ?array $outdated ;
 
     /**
      * Whether the guide is online with changes that wait to be published.

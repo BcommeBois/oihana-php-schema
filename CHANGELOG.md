@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-30** — **A translation of a help guide that is behind** — feat(help): tell which translations of a help guide are behind.
+  A guide was corrected in its first language, and nothing told that the others still said what it said before.
+
+  - **`help\HelpGuide`** — `$outdated`, the languages to read again.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`) says it.
+
 - **2026-12-30** — **Where a search found its words in a help guide** — feat(help): tell where a search found its words.
   The result of a search gave the guide, and nothing told a page which step to open it at, nor which words to show.
 

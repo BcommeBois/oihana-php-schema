@@ -86,11 +86,12 @@ $guide = new HelpGuide
 | `draft` | What is being written, a [`HelpGuideRevision`](#helpguiderevision). |
 | `status` | Its state, a value of [`HelpGuideStatus`](#helpguidestatus). |
 | `pending` | Whether the guide is online with changes to publish. |
+| `outdated` | The languages behind the first one: it was corrected, and they were not. |
 | `modified` *(inherited)*, `modifiedBy` | The date of its last change, and who made it. |
 
 The subject, the place, the pages, the color and the icon belong to the guide, not to what it says: changing them needs no publication.
 
-`draft`, `status`, `pending`, `modified` and `modifiedBy` are for those who write the guides. Keeping them from the readers is up to the application.
+`draft`, `status`, `pending`, `outdated`, `modified` and `modifiedBy` are for those who write the guides. Keeping them from the readers is up to the application.
 
 ---
 

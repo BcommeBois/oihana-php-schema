@@ -42,6 +42,7 @@ class HelpGuideTest extends TestCase
                 HelpGuide::DRAFT       => [ Schema::ALTERNATE_NAME => [ 'fr' => 'Faire un devis' ] ] ,
                 HelpGuide::ICON        => [ Schema::NAME => 'basket.svg' ] ,
                 HelpGuide::MODIFIED_BY => '4242' ,
+                HelpGuide::OUTDATED    => [ 'en' ] ,
                 HelpGuide::PENDING     => true ,
                 HelpGuide::PLACES      => [ 'basket' , 'quotes' ] ,
                 HelpGuide::STATUS      => HelpGuideStatus::PUBLISHED ,
@@ -57,6 +58,7 @@ class HelpGuideTest extends TestCase
         $this->assertSame( $title                     , $guide->alternateName );
         $this->assertSame( '#22C55E'                  , $guide->color         );
         $this->assertSame( '4242'                     , $guide->modifiedBy    );
+        $this->assertSame( [ 'en' ]                   , $guide->outdated      );
         $this->assertSame( [ 'basket' , 'quotes' ]    , $guide->places        );
         $this->assertSame( 2                          , $guide->position      );
         $this->assertSame( HelpGuideStatus::PUBLISHED , $guide->status        );
@@ -155,6 +157,7 @@ class HelpGuideTest extends TestCase
             HelpGuide::MATCH        ,
             HelpGuide::MEDIAS       ,
             HelpGuide::MODIFIED_BY  ,
+            HelpGuide::OUTDATED     ,
             HelpGuide::PENDING      ,
             HelpGuide::PUBLISHED_BY ,
             HelpGuide::STATUS       ,

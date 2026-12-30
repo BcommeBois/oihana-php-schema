@@ -107,6 +107,17 @@ trait HelpGuideTrait
     const string MODIFIED_BY = 'modifiedBy' ;
 
     /**
+     * The languages in which what is online is behind the first one.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $outdated ;
+     * ```
+     */
+    const string OUTDATED = 'outdated' ;
+
+    /**
      * Whether the guide is online with changes that wait to be published.
      *
      * Related model property:
