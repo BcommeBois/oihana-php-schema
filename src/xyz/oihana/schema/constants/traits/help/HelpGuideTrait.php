@@ -1,0 +1,130 @@
+<?php
+
+namespace xyz\oihana\schema\constants\traits\help;
+
+/**
+ * Defines the custom property names of the {@see \xyz\oihana\schema\help\HelpGuide} schema entity.
+ *
+ * Aggregated, through {@see \xyz\oihana\schema\constants\traits\HelpTrait}, into the global
+ * {@see \xyz\oihana\schema\constants\Oihana} constants class.
+ *
+ * ```php
+ * $guide[ HelpGuide::PLACES ] = [ 'basket' , 'quotes' ] ;
+ * ```
+ *
+ * @package xyz\oihana\schema\constants\traits\help
+ * @author  Marc Alcaraz (ekameleon)
+ * @since   1.6.0
+ */
+trait HelpGuideTrait
+{
+    /**
+     * The subject of the guide : its key, a projected array or a hydrated term.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public string|object|array|null $about ;
+     * ```
+     */
+    const string ABOUT = 'about' ;
+
+    /**
+     * The color a user interface shows the guide with, a `#RRGGBB` string.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $color ;
+     * ```
+     */
+    const string COLOR = 'color' ;
+
+    /**
+     * What is being written, never shown to the readers : a projected array or a hydrated revision. Null when nothing is.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|HelpGuideRevision $draft ;
+     * ```
+     */
+    const string DRAFT = 'draft' ;
+
+    /**
+     * The icon a user interface shows the guide with, an image of a media library.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|array|ImageObject $icon ;
+     * ```
+     */
+    const string ICON = 'icon' ;
+
+    /**
+     * Other words people may search the guide with, a list for each language.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|DefinedTerm|array $keywords ;
+     * ```
+     */
+    const string KEYWORDS = 'keywords' ;
+
+    /**
+     * Who changed the guide last : a key, a projected array or a person. The date is `modified`.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Person $modifiedBy ;
+     * ```
+     */
+    const string MODIFIED_BY = 'modifiedBy' ;
+
+    /**
+     * Whether the guide is online with changes that wait to be published.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $pending ;
+     * ```
+     */
+    const string PENDING = 'pending' ;
+
+    /**
+     * The pages of the application the guide is about, as the application names them.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $places ;
+     * ```
+     */
+    const string PLACES = 'places' ;
+
+    /**
+     * Who published what the guide says now : a key, a projected array or a person. The date is `datePublished`.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|string|array|Person $publishedBy ;
+     * ```
+     */
+    const string PUBLISHED_BY = 'publishedBy' ;
+
+    /**
+     * The state of the guide, one of {@see \xyz\oihana\schema\enumerations\HelpGuideStatus}.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?string $status ;
+     * ```
+     */
+    const string STATUS = 'status' ;
+}

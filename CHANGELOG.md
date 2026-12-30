@@ -8,6 +8,19 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-30** — **The help guides of an application** — feat(help): describe the help guides and their subjects.
+  An application shows its users how to do something, and nothing described these guides, nor what is being written while they are read.
+
+  - **`help\HelpGuide`** (new, a `DigitalDocument`) — what is online, by language, with `$draft` beside it ; `$about`, `$places`, `$color` and
+    `$icon` ; `$status`, `$pending`, `$modifiedBy`, `$publishedBy` ;
+  - **`help\HelpGuideRevision`** (new, a `DigitalDocument`) — what a guide says at a given moment : its draft, or a content published before ;
+  - **`enumerations\HelpGuideStatus`** (new) — draft, published, unpublished ;
+  - **`thesaurus\HelpSubjectTerm`** (new, a `ThesaurusTerm`) — `$position`, the place of a subject among the others.
+
+  The `$keywords` of the first two are told by language, and are read back from a base as they were written.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`, `thesaurus.md`) says it.
+
 - **2026-12-29** — **A text to go through in full before answering** — feat(legal): let a version ask to be read in full.
   A person could answer to a long text as soon as it opened.
 

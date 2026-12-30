@@ -1,0 +1,125 @@
+# `xyz\oihana\schema\help` — Guides d'aide
+
+L'espace de noms `xyz\oihana\schema\help` décrit **les guides d'aide d'une application** : de courts textes qui montrent comment faire quelque chose. Il garde le texte que tout le monde lit, le brouillon en cours, et les derniers contenus publiés.
+
+> 🇬🇧 This page is also available in [English](../../en/oihana/help.md).
+
+---
+
+## Quand l'utiliser
+
+Ces classes servent quand les guides s'écrivent dans l'application, sans attendre une livraison :
+
+- corriger un guide en ligne sans que personne ne lise un texte à moitié changé ;
+- cacher un guide sans perdre son contenu ;
+- revenir à un contenu publié avant ;
+- ranger les guides par sujet, et dire quelles pages de l'application ils concernent.
+
+Pour un texte à lire ou à accepter, dont chaque version doit être gardée, voir [`legal`](legal.md).
+
+Chaque entité porte `@context = 'https://schema.oihana.xyz'` dans la sortie JSON-LD.
+
+---
+
+## Le guide et ce qu'il dit
+
+| Classe | Ce qu'elle dit |
+|---|---|
+| [`HelpGuide`](../../../src/xyz/oihana/schema/help/HelpGuide.php) | **Un guide** : ce qui est en ligne, son brouillon, son sujet et son état. |
+| [`HelpGuideRevision`](../../../src/xyz/oihana/schema/help/HelpGuideRevision.php) | **Ce que dit un guide à un moment donné** : son brouillon, ou un contenu publié avant. |
+
+Les deux étendent `org\schema\creativeWork\DigitalDocument`. Le sujet d'un guide est un [`HelpSubjectTerm`](thesaurus.md).
+
+---
+
+## Exemple rapide
+
+Le guide « Du panier au devis » est en ligne. Marie corrige son titre : le brouillon attend d'être publié, et les lecteurs voient toujours l'ancien.
+
+```php
+use org\schema\constants\Schema;
+
+use xyz\oihana\schema\enumerations\HelpGuideStatus;
+use xyz\oihana\schema\help\HelpGuide;
+use xyz\oihana\schema\help\HelpGuideRevision;
+
+$guide = new HelpGuide
+([
+    Schema::NAME           => 'from-basket-to-quote' ,
+    Schema::ALTERNATE_NAME => [ 'en' => 'From the basket to the quote' , 'fr' => 'Du panier au devis' ] ,
+    Schema::DESCRIPTION    => [ 'en' => 'Turn a basket into a quote' , 'fr' => 'Transformer un panier en devis' ] ,
+    Schema::TEXT           => [ 'en' => '## Open the basket' , 'fr' => '## Ouvrez le panier' ] ,
+    Schema::KEYWORDS       => [ 'en' => [ 'offer' ] , 'fr' => [ 'offre' , 'proposition' ] ] ,
+    Schema::IN_LANGUAGE    => [ 'fr' , 'en' ] ,
+    Schema::POSITION       => 1 ,
+    HelpGuide::ABOUT       => 'selling' ,
+    HelpGuide::PLACES      => [ 'basket' , 'quotes' ] ,
+    HelpGuide::STATUS      => HelpGuideStatus::PUBLISHED ,
+    HelpGuide::PENDING     => true ,
+    HelpGuide::DRAFT       => new HelpGuideRevision
+    ([
+        Schema::ALTERNATE_NAME => [ 'en' => 'Make a quote' , 'fr' => 'Faire un devis' ] ,
+        Schema::AUTHOR         => '4242' ,
+        Schema::MODIFIED       => '2030-03-16T08:12:00Z' ,
+    ]) ,
+]);
+```
+
+---
+
+## <a id="helpguide"></a> `HelpGuide`
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `name` *(héritée)* | Le nom court du guide, qui ne change jamais : une page demande le guide par ce nom. |
+| `alternateName`, `description`, `text` *(héritées)* | Son titre, une phrase et son contenu, par langue : ce qui est en ligne. |
+| `keywords` | D'autres mots que les gens pourraient chercher : une liste par langue. |
+| `inLanguage` *(héritée)* | Les langues dans lesquelles il est écrit. |
+| `datePublished` *(héritée)*, `publishedBy` | Quand ce contenu a été publié, et par qui. |
+| `about` | Son sujet, un [`HelpSubjectTerm`](thesaurus.md). |
+| `position` *(héritée)* | Sa place dans son sujet. |
+| `places` | Les pages de l'application concernées, avec les noms que l'application leur donne. Vide : aucune en particulier. |
+| `color`, `icon` | Sa couleur (`#RRGGBB`) et son icône, une image d'une médiathèque. |
+| `draft` | Ce qui est en cours d'écriture, un [`HelpGuideRevision`](#helpguiderevision). |
+| `status` | Son état, une valeur de [`HelpGuideStatus`](#helpguidestatus). |
+| `pending` | Dit si le guide est en ligne avec des changements à publier. |
+| `modified` *(héritée)*, `modifiedBy` | La date de son dernier changement, et son auteur. |
+
+Le sujet, la place, les pages, la couleur et l'icône sont au guide, pas à ce qu'il dit : les changer ne demande aucune publication.
+
+`draft`, `status`, `pending`, `modified` et `modifiedBy` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
+
+---
+
+## <a id="helpguiderevision"></a> `HelpGuideRevision`
+
+Un contenu n'a ni numéro ni date d'effet : un guide se corrige librement.
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `isPartOf` *(héritée)* | Le guide. |
+| `alternateName`, `description`, `text` *(héritées)* | Le titre, la phrase et le contenu, par langue. |
+| `keywords` | Les autres mots, une liste par langue. |
+| `inLanguage` *(héritée)* | Les langues dans lesquelles il est écrit. |
+| `author`, `modified` *(héritées)* | Pour un brouillon : qui l'a écrit en dernier, et quand. |
+| `datePublished` *(héritée)*, `publishedBy` | Pour un contenu publié : quand, et par qui. |
+
+---
+
+## <a id="helpguidestatus"></a> `HelpGuideStatus`
+
+[`HelpGuideStatus`](../../../src/xyz/oihana/schema/enumerations/HelpGuideStatus.php) est une énumération de statut (`StatusEnumeration`). Chaque valeur est une adresse `https://schema.oihana.xyz/HelpGuideStatus#…`.
+
+| Constante | Valeur | Ce qu'elle veut dire |
+|---|---|---|
+| `DRAFT` | `…#Draft` | Jamais publié : les lecteurs ne savent pas qu'il existe. |
+| `PUBLISHED` | `…#Published` | En ligne. |
+| `UNPUBLISHED` | `…#Unpublished` | Publié avant, puis mis hors ligne. Son contenu est gardé. |
+
+---
+
+## Voir aussi
+
+- [Thésaurus](thesaurus.md) — `HelpSubjectTerm`, le sujet d'un guide.
+- [Médiathèque](medias.md) — `ImageObject`, l'icône d'un guide.
+- [Textes à lire ou à accepter](legal.md) — les textes dont chaque version est gardée.

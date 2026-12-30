@@ -14,6 +14,7 @@ use org\schema\Thing;
 
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\help\HelpGuide;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\medias\MediaFolder;
 use xyz\oihana\schema\products\Certification;
@@ -22,6 +23,7 @@ use xyz\oihana\schema\products\ProductType;
 use xyz\oihana\schema\products\TaxRate;
 use xyz\oihana\schema\thesaurus\DeliveryMethodTerm;
 use xyz\oihana\schema\thesaurus\DeliveryRouteTerm;
+use xyz\oihana\schema\thesaurus\HelpSubjectTerm;
 use xyz\oihana\schema\thesaurus\ProductCategoryTerm;
 use xyz\oihana\schema\thesaurus\ProductPriceCategoryTerm;
 use xyz\oihana\schema\thesaurus\ThesaurusDomain;
@@ -46,6 +48,8 @@ final class HasColorTest extends TestCase
             'a delivery method'    => [ DeliveryMethodTerm::class       ] ,
             'a delivery route'     => [ DeliveryRouteTerm::class        ] ,
             'a folder'             => [ MediaFolder::class              ] ,
+            'a help guide'         => [ HelpGuide::class                ] ,
+            'a help subject'       => [ HelpSubjectTerm::class          ] ,
             'a line of a document' => [ BusinessDocumentLine::class     ] ,
             'a price category'     => [ ProductPriceCategoryTerm::class ] ,
             'a price segmentation' => [ PriceSegmentation::class        ] ,

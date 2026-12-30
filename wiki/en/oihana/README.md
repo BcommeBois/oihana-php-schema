@@ -24,6 +24,7 @@ The `xyz\oihana\schema` namespace is the library's **house layer**: the domain t
 | [Shipping](shipping.md) | `…\shipping` | Standing shipping arrangements: `DeliveryRouteAssignment` — which delivery route serves an address, and when. |
 | [Statistics](statistics.md) | `…\statistics` | Bodies of already-measured figures: `Statistics` (subject, direction, year, step), `ObservationSeries` (one measure and its run), the ten trading measures, and the `CustomerStatistics` / `ProviderStatistics` families. |
 | [Thesaurus (SKOS)](thesaurus.md) | `…\thesaurus` | SKOS concept trees and the registry layer (`ThesaurusScheme`, `ThesaurusDomain`). |
+| [Help guides](help.md) | `…\help` | The help guides of an application, their draft and what they said before: `HelpGuide`, `HelpGuideRevision`, the `HelpGuideStatus` enumeration. |
 | [HTTP](http.md) | `…\http` | Structured request metadata: `UserAgentInfo`. |
 | [Cross-cutting types](core.md) | root | `Pagination`, `Log`, `AuditAction`, `InterfaceSettings`, audit enumerations. |
 

@@ -7,6 +7,7 @@ use xyz\oihana\schema\constants\traits\thesaurus\ConceptSchemeTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\ConceptTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\DeliveryMethodTermTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\DeliveryRouteTermTrait;
+use xyz\oihana\schema\constants\traits\thesaurus\HelpSubjectTermTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\SkosMappingsTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\SkosNotesTrait;
 use xyz\oihana\schema\constants\traits\thesaurus\ThesaurusSchemeTrait;
@@ -27,6 +28,7 @@ trait ThesaurusTrait
         ConceptTrait            ,
         DeliveryMethodTermTrait ,
         DeliveryRouteTermTrait  ,
+        HelpSubjectTermTrait    ,
         SkosMappingsTrait       ,
         SkosNotesTrait          ,
         ThesaurusSchemeTrait    ,

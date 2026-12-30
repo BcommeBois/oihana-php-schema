@@ -1,0 +1,136 @@
+<?php
+
+namespace xyz\oihana\schema\help;
+
+use oihana\reflect\attributes\HydrateAs;
+use oihana\reflect\attributes\HydrateWith;
+use oihana\reflect\enums\PhpType;
+
+use org\schema\creativeWork\DigitalDocument;
+use org\schema\DefinedTerm;
+use org\schema\Person;
+
+use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\constants\traits\help\HelpGuideTrait;
+use xyz\oihana\schema\thesaurus\HelpSubjectTerm;
+use xyz\oihana\schema\traits\HasColor;
+use xyz\oihana\schema\traits\HasIcon;
+
+/**
+ * A help guide of an application : a short text that shows how to do something.
+ *
+ * It holds what its readers see, and beside it what is being written. Publishing replaces the first by the second at once : nobody
+ * reads a guide half changed.
+ *
+ * - **Its identity** : `name`, a short name that never changes, which a page asks for.
+ * - **What it says, online** : `alternateName`, its title ; `description`, one sentence ; `text`, its content ; `keywords`, other
+ *   words people may search it with. Each is told by language, and `inLanguage` tells which ones. `datePublished` and
+ *   `publishedBy` tell when it was published, and by whom.
+ * - **What is being written** : `draft`, with the same fields ({@see HelpGuideRevision}).
+ * - **Where it is shown** : `about`, its subject ; `position`, its place in it ; `places`, the pages of the application it is about ;
+ *   `color` ({@see HasColor}) and `icon` ({@see HasIcon}). They belong to the guide, not to what it says : changing them needs no
+ *   publication.
+ * - **Its state** : `status` and `pending` ; `modified` and `modifiedBy` tell who changed it last.
+ *
+ * The draft, the state and the last change are for those who write the guides : a reader is told nothing of them.
+ *
+ * ### Example
+ * ```php
+ * use org\schema\constants\Schema;
+ * use xyz\oihana\schema\enumerations\HelpGuideStatus;
+ * use xyz\oihana\schema\help\HelpGuide;
+ *
+ * $guide = new HelpGuide
+ * ([
+ *     Schema::NAME           => 'from-basket-to-quote' ,
+ *     Schema::ALTERNATE_NAME => [ 'en' => 'From the basket to the quote' , 'fr' => 'Du panier au devis' ] ,
+ *     Schema::TEXT           => [ 'en' => '## Open the basket' , 'fr' => '## Ouvrez le panier' ] ,
+ *     Schema::POSITION       => 1 ,
+ *     HelpGuide::ABOUT       => 'selling' ,
+ *     HelpGuide::PLACES      => [ 'basket' , 'quotes' ] ,
+ *     HelpGuide::STATUS      => HelpGuideStatus::PUBLISHED ,
+ * ]);
+ * ```
+ *
+ * @see HelpGuideRevision
+ * @see HelpSubjectTerm
+ *
+ * @package xyz\oihana\schema\help
+ * @category Help
+ * @author  Marc Alcaraz (ekameleon)
+ * @since   1.6.0
+ */
+class HelpGuide extends DigitalDocument
+{
+    use HasColor       ,
+        HasIcon        ,
+        HelpGuideTrait ;
+
+    /**
+     * The @context of the json-ld representation of the thing.
+     */
+    public const string CONTEXT = Oihana::SCHEMA ;
+
+    /**
+     * The subject of the guide : its key, a projected array or a hydrated term.
+     *
+     * @var string|array<string, mixed>|HelpSubjectTerm|object|null
+     */
+    #[ HydrateWith( HelpSubjectTerm::class ) ]
+    public string|object|array|null $about ;
+
+    /**
+     * What is being written, never shown to the readers : a projected array or a hydrated revision. Null when nothing is.
+     *
+     * @var string|array<string, mixed>|HelpGuideRevision|null
+     */
+    #[ HydrateWith( HelpGuideRevision::class ) ]
+    public null|string|array|HelpGuideRevision $draft ;
+
+    /**
+     * Other words people may search the guide with, a list for each language.
+     *
+     * `keywords` comes from Schema.org, where it may be one {@see DefinedTerm} : read back from a base, a table by language would
+     * be taken for one, and the words would be lost. Here it stays as it is.
+     *
+     * @var string|DefinedTerm|array<string, list<string>>|null
+     */
+    #[ HydrateAs( PhpType::ARRAY ) ]
+    public null|string|DefinedTerm|array $keywords ;
+
+    /**
+     * Who changed the guide last, whatever changed : a key, a projected array or a person. The date is `modified`.
+     *
+     * @var string|array<string, mixed>|Person|null
+     */
+    public null|string|array|Person $modifiedBy ;
+
+    /**
+     * Whether the guide is online with changes that wait to be published.
+     *
+     * @var bool|null
+     */
+    public ?bool $pending ;
+
+    /**
+     * The pages of the application the guide is about, as the application names them. Null or empty, it is about none in
+     * particular.
+     *
+     * @var array<string>|null
+     */
+    public ?array $places ;
+
+    /**
+     * Who published what the guide says now : a key, a projected array or a person. The date is `datePublished`.
+     *
+     * @var string|array<string, mixed>|Person|null
+     */
+    public null|string|array|Person $publishedBy ;
+
+    /**
+     * The state of the guide, one of {@see \xyz\oihana\schema\enumerations\HelpGuideStatus}.
+     *
+     * @var string|null
+     */
+    public ?string $status ;
+}

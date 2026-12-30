@@ -18,6 +18,7 @@ use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\business\documents\BusinessDocumentLine;
 use xyz\oihana\schema\business\UserProfile;
 use xyz\oihana\schema\constants\Oihana;
+use xyz\oihana\schema\help\HelpGuide;
 use xyz\oihana\schema\legal\LegalDocument;
 use xyz\oihana\schema\legal\LegalDocumentVersion;
 use xyz\oihana\schema\medias\ImageObject;
@@ -29,6 +30,7 @@ use xyz\oihana\schema\products\ProductType;
 use xyz\oihana\schema\products\TaxRate;
 use xyz\oihana\schema\thesaurus\DeliveryMethodTerm;
 use xyz\oihana\schema\thesaurus\DeliveryRouteTerm;
+use xyz\oihana\schema\thesaurus\HelpSubjectTerm;
 use xyz\oihana\schema\thesaurus\ProductCategoryTerm;
 use xyz\oihana\schema\thesaurus\ProductPriceCategoryTerm;
 use xyz\oihana\schema\thesaurus\ThesaurusDomain;
@@ -67,6 +69,8 @@ final class HasIconTest extends TestCase
             'a certification'      => [ Certification::class            ] ,
             'a delivery method'    => [ DeliveryMethodTerm::class       ] ,
             'a delivery route'     => [ DeliveryRouteTerm::class        ] ,
+            'a help guide'         => [ HelpGuide::class                ] ,
+            'a help subject'       => [ HelpSubjectTerm::class          ] ,
             'a policy'             => [ Policy::class                   ] ,
             'a product category'   => [ ProductCategoryTerm::class      ] ,
             'a price category'     => [ ProductPriceCategoryTerm::class ] ,
