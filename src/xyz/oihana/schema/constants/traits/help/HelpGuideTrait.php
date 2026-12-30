@@ -74,6 +74,17 @@ trait HelpGuideTrait
     const string KEYWORDS = 'keywords' ;
 
     /**
+     * Where a search found its words in the content : a projected array or a hydrated match. Null when they are elsewhere.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public null|array|HelpGuideMatch $match ;
+     * ```
+     */
+    const string MATCH = 'match' ;
+
+    /**
      * The media its content shows, each with its key and its addresses.
      *
      * Related model property:

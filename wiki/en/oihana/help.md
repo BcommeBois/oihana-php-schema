@@ -26,9 +26,10 @@ Every entity exposes `@context = 'https://schema.oihana.xyz'` in the JSON-LD out
 | Class | What it tells |
 |---|---|
 | [`HelpGuide`](../../../src/xyz/oihana/schema/help/HelpGuide.php) | **A guide**: what is online, its draft, its subject and its state. |
+| [`HelpGuideMatch`](../../../src/xyz/oihana/schema/help/HelpGuideMatch.php) | **Where a search found its words**: the step and an extract. |
 | [`HelpGuideRevision`](../../../src/xyz/oihana/schema/help/HelpGuideRevision.php) | **What a guide says at a given moment**: its draft, or a content published before. |
 
-Both extend `org\schema\creativeWork\DigitalDocument`. The subject of a guide is a [`HelpSubjectTerm`](thesaurus.md).
+`HelpGuide` and `HelpGuideRevision` extend `org\schema\creativeWork\DigitalDocument`; `HelpGuideMatch` extends `org\schema\StructuredValue`. The subject of a guide is a [`HelpSubjectTerm`](thesaurus.md).
 
 ---
 
@@ -77,6 +78,7 @@ $guide = new HelpGuide
 | `inLanguage` *(inherited)* | The languages it is written in. |
 | `datePublished` *(inherited)*, `publishedBy` | When this content was published, and by whom. |
 | `medias` | The media its content shows, images above all. The content names a media by its key; this list gives the address where the reader of the guide finds it. A media that is gone is not in it. |
+| `match` | In the results of a search only: where its words are in the content, a [`HelpGuideMatch`](#helpguidematch). `null` when they are elsewhere (title, sentence, other words). |
 | `about` | Its subject, a [`HelpSubjectTerm`](thesaurus.md). |
 | `position` *(inherited)* | Its place in its subject. |
 | `places` | The pages of the application it is about, as the application names them. Empty: none in particular. |
@@ -89,6 +91,30 @@ $guide = new HelpGuide
 The subject, the place, the pages, the color and the icon belong to the guide, not to what it says: changing them needs no publication.
 
 `draft`, `status`, `pending`, `modified` and `modifiedBy` are for those who write the guides. Keeping them from the readers is up to the application.
+
+---
+
+## <a id="helpguidematch"></a> `HelpGuideMatch`
+
+Where a search found its words in a guide. It is worked out during the search, and never stored.
+
+| Property | What it holds |
+|---|---|
+| `heading` | The heading of the step, as the guide shows it. `null` when the words come before the first step. |
+| `text` | The extract, a plain text: neither Markdown nor HTML. |
+| `marks` | Where each word found is in the extract: its start and its end, the end not included. The list is empty when the words are only in the heading of the step. |
+
+The places are counted in UTF-16 units, as the strings of JavaScript are. A page puts a word in bold with `text.slice( start , end )`.
+
+```json
+{
+    "@type"    : "HelpGuideMatch" ,
+    "@context" : "https://schema.oihana.xyz" ,
+    "heading"  : "4. Ajustez un prix, si besoin" ,
+    "marks"    : [ [ 22 , 26 ] ] ,
+    "text"     : "… permet d’imposer un prix ou d’offrir l’article …"
+}
+```
 
 ---
 

@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-30** — **Where a search found its words in a help guide** — feat(help): tell where a search found its words.
+  The result of a search gave the guide, and nothing told a page which step to open it at, nor which words to show.
+
+  - **`help\HelpGuideMatch`** (new, a `StructuredValue`) — `$heading`, the step ; `$text`, a plain extract ; `$marks`, where the words are in
+    it, counted as JavaScript does ;
+  - **`help\HelpGuide`** — `$match`, worked out when the guides are searched, never stored.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`) says it.
+
 - **2026-12-30** — **The images of a help guide** — feat(help): tell the media a help guide shows.
   The content of a guide names an image by its key, and nothing told a page where to find it.
 

@@ -24,7 +24,7 @@ Le namespace `xyz\oihana\schema` est la **couche maison** de la bibliothèque : 
 | [Expédition](shipping.md) | `…\shipping` | Dispositions d'expédition permanentes : `DeliveryRouteAssignment` — quelle tournée dessert une adresse, et quand. |
 | [Statistiques](statistics.md) | `…\statistics` | Corps de chiffres déjà mesurés : `Statistics` (le sujet, la direction, l'année, le pas), `ObservationSeries` (une mesure et sa série), les dix mesures du négoce, et les familles `CustomerStatistics` / `ProviderStatistics`. |
 | [Thésaurus (SKOS)](thesaurus.md) | `…\thesaurus` | Arbres de concepts SKOS et couche registre (`ThesaurusScheme`, `ThesaurusDomain`). |
-| [Guides d'aide](help.md) | `…\help` | Les guides d'aide d'une application, leur brouillon et leurs contenus précédents : `HelpGuide`, `HelpGuideRevision`, l'énumération `HelpGuideStatus`. |
+| [Guides d'aide](help.md) | `…\help` | Les guides d'aide d'une application, leur brouillon et leurs contenus précédents : `HelpGuide`, `HelpGuideMatch`, `HelpGuideRevision`, l'énumération `HelpGuideStatus`. |
 | [HTTP](http.md) | `…\http` | Métadonnées structurées de requête : `UserAgentInfo`. |
 | [Types transverses](core.md) | racine | `Pagination`, `Log`, `AuditAction`, `InterfaceSettings`, énumérations d'audit. |
 

@@ -152,6 +152,7 @@ class HelpGuideTest extends TestCase
             HelpGuide::COLOR        ,
             HelpGuide::DRAFT        ,
             HelpGuide::ICON         ,
+            HelpGuide::MATCH        ,
             HelpGuide::MEDIAS       ,
             HelpGuide::MODIFIED_BY  ,
             HelpGuide::PENDING      ,

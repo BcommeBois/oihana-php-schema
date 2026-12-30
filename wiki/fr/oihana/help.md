@@ -26,9 +26,10 @@ Chaque entité porte `@context = 'https://schema.oihana.xyz'` dans la sortie JSO
 | Classe | Ce qu'elle dit |
 |---|---|
 | [`HelpGuide`](../../../src/xyz/oihana/schema/help/HelpGuide.php) | **Un guide** : ce qui est en ligne, son brouillon, son sujet et son état. |
+| [`HelpGuideMatch`](../../../src/xyz/oihana/schema/help/HelpGuideMatch.php) | **L'endroit où une recherche a trouvé ses mots** : l'étape et un extrait. |
 | [`HelpGuideRevision`](../../../src/xyz/oihana/schema/help/HelpGuideRevision.php) | **Ce que dit un guide à un moment donné** : son brouillon, ou un contenu publié avant. |
 
-Les deux étendent `org\schema\creativeWork\DigitalDocument`. Le sujet d'un guide est un [`HelpSubjectTerm`](thesaurus.md).
+`HelpGuide` et `HelpGuideRevision` étendent `org\schema\creativeWork\DigitalDocument` ; `HelpGuideMatch` étend `org\schema\StructuredValue`. Le sujet d'un guide est un [`HelpSubjectTerm`](thesaurus.md).
 
 ---
 
@@ -77,6 +78,7 @@ $guide = new HelpGuide
 | `inLanguage` *(héritée)* | Les langues dans lesquelles il est écrit. |
 | `datePublished` *(héritée)*, `publishedBy` | Quand ce contenu a été publié, et par qui. |
 | `medias` | Les médias que montre son contenu, des images surtout. Le contenu nomme un média par sa clé ; cette liste donne l'adresse où le lecteur du guide le trouve. Un média disparu n'y est pas. |
+| `match` | Dans les résultats d'une recherche seulement : l'endroit du contenu où les mots sont trouvés, un [`HelpGuideMatch`](#helpguidematch). `null` quand ils sont ailleurs (titre, phrase, autres mots). |
 | `about` | Son sujet, un [`HelpSubjectTerm`](thesaurus.md). |
 | `position` *(héritée)* | Sa place dans son sujet. |
 | `places` | Les pages de l'application concernées, avec les noms que l'application leur donne. Vide : aucune en particulier. |
@@ -89,6 +91,30 @@ $guide = new HelpGuide
 Le sujet, la place, les pages, la couleur et l'icône sont au guide, pas à ce qu'il dit : les changer ne demande aucune publication.
 
 `draft`, `status`, `pending`, `modified` et `modifiedBy` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
+
+---
+
+## <a id="helpguidematch"></a> `HelpGuideMatch`
+
+L'endroit d'un guide où une recherche a trouvé ses mots. Il est calculé au moment de la recherche, et n'est jamais enregistré.
+
+| Propriété | Ce qu'elle porte |
+|---|---|
+| `heading` | Le titre de l'étape, tel que le guide l'affiche. `null` quand les mots sont avant la première étape. |
+| `text` | L'extrait, en texte simple : ni Markdown, ni HTML. |
+| `marks` | La place de chaque mot trouvé dans l'extrait : son début et sa fin, la fin non comprise. La liste est vide quand les mots ne sont que dans le titre de l'étape. |
+
+Les places se comptent en unités UTF-16, comme les chaînes de JavaScript. Une page met donc un mot en gras avec `text.slice( start , end )`.
+
+```json
+{
+    "@type"    : "HelpGuideMatch" ,
+    "@context" : "https://schema.oihana.xyz" ,
+    "heading"  : "4. Ajustez un prix, si besoin" ,
+    "marks"    : [ [ 22 , 26 ] ] ,
+    "text"     : "… permet d’imposer un prix ou d’offrir l’article …"
+}
+```
 
 ---
 

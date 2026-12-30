@@ -32,6 +32,7 @@ use xyz\oihana\schema\traits\HasIcon;
  *   `color` ({@see HasColor}) and `icon` ({@see HasIcon}). They belong to the guide, not to what it says : changing them needs no
  *   publication.
  * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them.
+ * - **Where a search found its words** : `match` ({@see HelpGuideMatch}), told in the results of a search only.
  * - **Its state** : `status` and `pending` ; `modified` and `modifiedBy` tell who changed it last.
  *
  * The draft, the state and the last change are for those who write the guides : a reader is told nothing of them.
@@ -54,6 +55,7 @@ use xyz\oihana\schema\traits\HasIcon;
  * ]);
  * ```
  *
+ * @see HelpGuideMatch
  * @see HelpGuideRevision
  * @see HelpSubjectTerm
  *
@@ -99,6 +101,17 @@ class HelpGuide extends DigitalDocument
      */
     #[ HydrateAs( PhpType::ARRAY ) ]
     public null|string|DefinedTerm|array $keywords ;
+
+    /**
+     * Where a search found its words in the content : a projected array or a hydrated match. Null when they are elsewhere, in the
+     * title, the sentence or the keywords.
+     *
+     * It is worked out when the guides are searched, never stored.
+     *
+     * @var array<string, mixed>|HelpGuideMatch|null
+     */
+    #[ HydrateWith( HelpGuideMatch::class ) ]
+    public null|array|HelpGuideMatch $match ;
 
     /**
      * The media the content shows, images above all : for each, a projected array or a hydrated media, whatever its class.
