@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-30** — **The images of a help guide** — feat(help): tell the media a help guide shows.
+  The content of a guide names an image by its key, and nothing told a page where to find it.
+
+  - **`help\HelpGuide`** and **`help\HelpGuideRevision`** — `$medias`, the media the content shows, each with its key and its addresses.
+    They may be of any class of media : what was read of them stays as it is.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`) says it.
+
 - **2026-12-30** — **The help guides of an application** — feat(help): describe the help guides and their subjects.
   An application shows its users how to do something, and nothing described these guides, nor what is being written while they are read.
 

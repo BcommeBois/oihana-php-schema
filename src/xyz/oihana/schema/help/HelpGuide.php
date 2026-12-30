@@ -7,6 +7,7 @@ use oihana\reflect\attributes\HydrateWith;
 use oihana\reflect\enums\PhpType;
 
 use org\schema\creativeWork\DigitalDocument;
+use org\schema\creativeWork\MediaObject;
 use org\schema\DefinedTerm;
 use org\schema\Person;
 
@@ -30,6 +31,7 @@ use xyz\oihana\schema\traits\HasIcon;
  * - **Where it is shown** : `about`, its subject ; `position`, its place in it ; `places`, the pages of the application it is about ;
  *   `color` ({@see HasColor}) and `icon` ({@see HasIcon}). They belong to the guide, not to what it says : changing them needs no
  *   publication.
+ * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them.
  * - **Its state** : `status` and `pending` ; `modified` and `modifiedBy` tell who changed it last.
  *
  * The draft, the state and the last change are for those who write the guides : a reader is told nothing of them.
@@ -97,6 +99,18 @@ class HelpGuide extends DigitalDocument
      */
     #[ HydrateAs( PhpType::ARRAY ) ]
     public null|string|DefinedTerm|array $keywords ;
+
+    /**
+     * The media the content shows, images above all : for each, a projected array or a hydrated media, whatever its class.
+     *
+     * The content names a media by its key, and this list gives the address where the reader of the guide finds it. A media that
+     * is gone is missing here : the page shows its description instead.
+     *
+     * It is worked out when the guide is read, never stored.
+     *
+     * @var array<int, array<string, mixed>|MediaObject>|null
+     */
+    public ?array $medias ;
 
     /**
      * Who changed the guide last, whatever changed : a key, a projected array or a person. The date is `modified`.

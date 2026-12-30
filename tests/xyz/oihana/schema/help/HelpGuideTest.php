@@ -112,6 +112,35 @@ class HelpGuideTest extends TestCase
     }
 
     /**
+     * The media of its content are of any class : what was read of them stays as it is, those of its draft too.
+     *
+     * @throws ReflectionException
+     */
+    public function testTheMediasOfTheContentAreKeptAsTheyWereRead(): void
+    {
+        $online = [ [ Schema::_KEY => '100042' , Schema::CONTENT_URL => 'https://api.example.org/help/from-basket-to-quote/medias/100042' ] ] ;
+        $draft  = [ ...$online , [ Schema::_KEY => '100043' , Schema::ENCODING_FORMAT => 'image/webp' ] ] ;
+
+        $guide = new Reflection()->hydrate
+        (
+            [
+                HelpGuide::DRAFT  => [ HelpGuideRevision::MEDIAS => $draft ] ,
+                HelpGuide::MEDIAS => $online ,
+            ] ,
+            HelpGuide::class
+        );
+
+        $this->assertInstanceOf( HelpGuide::class         , $guide        );
+        $this->assertInstanceOf( HelpGuideRevision::class , $guide->draft );
+        $this->assertSame( $online , $guide->medias        );
+        $this->assertSame( $draft  , $guide->draft->medias );
+
+        $image = new ImageObject( [ Schema::NAME => 'basket.webp' ] ) ;
+
+        $this->assertSame( [ $image ] , new HelpGuide( [ HelpGuide::MEDIAS => [ $image ] ] )->medias );
+    }
+
+    /**
      * 🔑 The draft, the state and the last change are not for every reader : what was not read is absent, never null.
      */
     public function testWhatWasNotReadIsAbsentOfTheJson(): void
@@ -123,6 +152,7 @@ class HelpGuideTest extends TestCase
             HelpGuide::COLOR        ,
             HelpGuide::DRAFT        ,
             HelpGuide::ICON         ,
+            HelpGuide::MEDIAS       ,
             HelpGuide::MODIFIED_BY  ,
             HelpGuide::PENDING      ,
             HelpGuide::PUBLISHED_BY ,

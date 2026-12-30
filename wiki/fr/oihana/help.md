@@ -76,6 +76,7 @@ $guide = new HelpGuide
 | `keywords` | D'autres mots que les gens pourraient chercher : une liste par langue. |
 | `inLanguage` *(héritée)* | Les langues dans lesquelles il est écrit. |
 | `datePublished` *(héritée)*, `publishedBy` | Quand ce contenu a été publié, et par qui. |
+| `medias` | Les médias que montre son contenu, des images surtout. Le contenu nomme un média par sa clé ; cette liste donne l'adresse où le lecteur du guide le trouve. Un média disparu n'y est pas. |
 | `about` | Son sujet, un [`HelpSubjectTerm`](thesaurus.md). |
 | `position` *(héritée)* | Sa place dans son sujet. |
 | `places` | Les pages de l'application concernées, avec les noms que l'application leur donne. Vide : aucune en particulier. |
@@ -101,6 +102,7 @@ Un contenu n'a ni numéro ni date d'effet : un guide se corrige librement.
 | `alternateName`, `description`, `text` *(héritées)* | Le titre, la phrase et le contenu, par langue. |
 | `keywords` | Les autres mots, une liste par langue. |
 | `inLanguage` *(héritée)* | Les langues dans lesquelles il est écrit. |
+| `medias` | Les médias que montre ce contenu, avec leurs adresses. |
 | `author`, `modified` *(héritées)* | Pour un brouillon : qui l'a écrit en dernier, et quand. |
 | `datePublished` *(héritée)*, `publishedBy` | Pour un contenu publié : quand, et par qui. |
 
@@ -121,5 +123,5 @@ Un contenu n'a ni numéro ni date d'effet : un guide se corrige librement.
 ## Voir aussi
 
 - [Thésaurus](thesaurus.md) — `HelpSubjectTerm`, le sujet d'un guide.
-- [Médiathèque](medias.md) — `ImageObject`, l'icône d'un guide.
+- [Médiathèque](medias.md) — `ImageObject`, l'icône d'un guide et les images de son contenu.
 - [Textes à lire ou à accepter](legal.md) — les textes dont chaque version est gardée.

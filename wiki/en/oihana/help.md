@@ -76,6 +76,7 @@ $guide = new HelpGuide
 | `keywords` | Other words people may search: a list for each language. |
 | `inLanguage` *(inherited)* | The languages it is written in. |
 | `datePublished` *(inherited)*, `publishedBy` | When this content was published, and by whom. |
+| `medias` | The media its content shows, images above all. The content names a media by its key; this list gives the address where the reader of the guide finds it. A media that is gone is not in it. |
 | `about` | Its subject, a [`HelpSubjectTerm`](thesaurus.md). |
 | `position` *(inherited)* | Its place in its subject. |
 | `places` | The pages of the application it is about, as the application names them. Empty: none in particular. |
@@ -101,6 +102,7 @@ A content has neither a number nor a date it comes into force: a guide is correc
 | `alternateName`, `description`, `text` *(inherited)* | The title, the sentence and the content, by language. |
 | `keywords` | The other words, a list for each language. |
 | `inLanguage` *(inherited)* | The languages it is written in. |
+| `medias` | The media this content shows, with their addresses. |
 | `author`, `modified` *(inherited)* | For a draft: who wrote it last, and when. |
 | `datePublished` *(inherited)*, `publishedBy` | For a content that was published: when, and by whom. |
 
@@ -121,5 +123,5 @@ A content has neither a number nor a date it comes into force: a guide is correc
 ## See also
 
 - [Thesaurus](thesaurus.md) — `HelpSubjectTerm`, the subject of a guide.
-- [Media library](medias.md) — `ImageObject`, the icon of a guide.
+- [Media library](medias.md) — `ImageObject`, the icon of a guide and the images of its content.
 - [Texts to read or to accept](legal.md) — the texts whose every version is kept.

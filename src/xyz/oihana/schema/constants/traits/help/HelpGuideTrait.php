@@ -74,6 +74,17 @@ trait HelpGuideTrait
     const string KEYWORDS = 'keywords' ;
 
     /**
+     * The media its content shows, each with its key and its addresses.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $medias ;
+     * ```
+     */
+    const string MEDIAS = 'medias' ;
+
+    /**
      * Who changed the guide last : a key, a projected array or a person. The date is `modified`.
      *
      * Related model property:

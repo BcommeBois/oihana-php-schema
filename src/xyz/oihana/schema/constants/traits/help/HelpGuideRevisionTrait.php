@@ -30,6 +30,17 @@ trait HelpGuideRevisionTrait
     const string KEYWORDS = 'keywords' ;
 
     /**
+     * The media its content shows, each with its key and its addresses.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $medias ;
+     * ```
+     */
+    const string MEDIAS = 'medias' ;
+
+    /**
      * Who published it : a key, a projected array or a person. Null on a draft. The date is `datePublished`.
      *
      * Related model property:

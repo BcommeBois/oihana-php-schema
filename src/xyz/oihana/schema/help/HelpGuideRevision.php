@@ -6,6 +6,7 @@ use oihana\reflect\attributes\HydrateAs;
 use oihana\reflect\enums\PhpType;
 
 use org\schema\creativeWork\DigitalDocument;
+use org\schema\creativeWork\MediaObject;
 use org\schema\DefinedTerm;
 use org\schema\Person;
 
@@ -17,6 +18,7 @@ use xyz\oihana\schema\constants\traits\help\HelpGuideRevisionTrait;
  *
  * - **What it says** : `alternateName`, its title ; `description`, one sentence ; `text`, its content ; `keywords`, other words
  *   people may search it with. Each is told by language. `inLanguage` tells the languages it is written in.
+ * - **What it shows** : `medias`, the images its content names, with the addresses where who reads it finds them.
  * - **Being written**, it is the `draft` of its guide : `author` wrote it last, and `modified` tells when.
  * - **Published**, it tells when with `datePublished`, and by whom with `publishedBy`.
  *
@@ -66,6 +68,18 @@ class HelpGuideRevision extends DigitalDocument
      */
     #[ HydrateAs( PhpType::ARRAY ) ]
     public null|string|DefinedTerm|array $keywords ;
+
+    /**
+     * The media the content shows, images above all : for each, a projected array or a hydrated media, whatever its class.
+     *
+     * The content names a media by its key, and this list gives the address where who reads it finds it. A media that
+     * is gone is missing here : the page shows its description instead.
+     *
+     * It is worked out when the content is read, never stored.
+     *
+     * @var array<int, array<string, mixed>|MediaObject>|null
+     */
+    public ?array $medias ;
 
     /**
      * Who published it : a key, a projected array or a person. Null on a draft. The date is `datePublished`.
