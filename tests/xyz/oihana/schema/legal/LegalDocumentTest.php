@@ -11,6 +11,7 @@ use org\schema\constants\Schema;
 use org\schema\creativeWork\DigitalDocument;
 
 use xyz\oihana\schema\auth\Role;
+use xyz\oihana\schema\auth\User;
 use xyz\oihana\schema\constants\LegalAgreementType;
 use xyz\oihana\schema\constants\LegalDocumentType;
 use xyz\oihana\schema\constants\Oihana;
@@ -134,6 +135,42 @@ class LegalDocumentTest extends TestCase
     }
 
     /**
+     * 🔑 Read back from a base, who it is for finds its class. A record, which names them by their keys, is kept as it is.
+     *
+     * @throws ReflectionException
+     */
+    public function testWhoItIsForIsHydratedOrKeptByKey(): void
+    {
+        $document = new Reflection()->hydrate
+        (
+            [
+                LegalDocument::RESTRICTED => true ,
+                LegalDocument::ROLES      => [ [ Schema::NAME => 'editor' ] ] ,
+                LegalDocument::USERS      => [ [ Schema::_KEY => '4242' , Schema::GIVEN_NAME => 'Nadia' ] ] ,
+            ] ,
+            LegalDocument::class
+        );
+
+        $this->assertInstanceOf( LegalDocument::class , $document );
+        $this->assertTrue( $document->restricted );
+
+        $this->assertCount( 1 , $document->roles );
+        $this->assertInstanceOf( Role::class , $document->roles[ 0 ] );
+        $this->assertSame( 'editor' , $document->roles[ 0 ]->name );
+
+        $this->assertCount( 1 , $document->users );
+        $this->assertInstanceOf( User::class , $document->users[ 0 ] );
+        $this->assertSame( '4242'  , $document->users[ 0 ]->_key      );
+        $this->assertSame( 'Nadia' , $document->users[ 0 ]->givenName );
+
+        $record = new Reflection()->hydrate( [ LegalDocument::ROLES => [ '70007' ] , LegalDocument::USERS => [ '4242' ] ] , LegalDocument::class ) ;
+
+        $this->assertInstanceOf( LegalDocument::class , $record );
+        $this->assertSame( [ '70007' ] , $record->roles );
+        $this->assertSame( [ '4242' ]  , $record->users );
+    }
+
+    /**
      * 🔑 The draft and the version to come are not for every reader : what was not read is absent, never null. So is what the text
      * is for somebody, when it was read for nobody.
      */
@@ -149,8 +186,10 @@ class LegalDocumentTest extends TestCase
             LegalDocument::DRAFT            ,
             LegalDocument::ICON             ,
             LegalDocument::PENDING          ,
+            LegalDocument::RESTRICTED       ,
             LegalDocument::RETIRED_BY       ,
             LegalDocument::UPCOMING_VERSION ,
+            LegalDocument::USERS            ,
         ];
 
         foreach ( $absent as $property )

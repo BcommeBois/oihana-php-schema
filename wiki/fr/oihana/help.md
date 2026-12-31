@@ -14,6 +14,7 @@ Ces classes servent quand les guides s'écrivent dans l'application, sans attend
 - cacher un guide sans perdre son contenu ;
 - revenir à un contenu publié avant ;
 - ranger les guides par sujet, et dire quelles pages de l'application ils concernent ;
+- réserver un guide à certains rôles ou à certaines personnes ;
 - savoir ce que les gens cherchent sans le trouver.
 
 Pour un texte à lire ou à accepter, dont chaque version doit être gardée, voir [`legal`](legal.md).
@@ -85,15 +86,17 @@ $guide = new HelpGuide
 | `position` *(héritée)* | Sa place dans son sujet. |
 | `places` | Les pages de l'application concernées, avec les noms que l'application leur donne. Vide : aucune en particulier. |
 | `color`, `icon` | Sa couleur (`#RRGGBB`) et son icône, une image d'une médiathèque. |
+| `roles`, `users` | Les rôles et les personnes qui lisent le guide. Une personne le lit si elle a un des rôles, ou si elle est nommée. |
+| `restricted` | Dit si le guide est réservé à ces lecteurs. Il le reste quand le dernier d'entre eux disparaît : personne ne le lit alors. |
 | `draft` | Ce qui est en cours d'écriture, un [`HelpGuideRevision`](#helpguiderevision). |
 | `status` | Son état, une valeur de [`HelpGuideStatus`](#helpguidestatus). |
 | `pending` | Dit si le guide est en ligne avec des changements à publier. |
 | `outdated` | Les langues en retard sur la première : elle a été corrigée, et elles non. |
 | `modified` *(héritée)*, `modifiedBy` | La date de son dernier changement, et son auteur. |
 
-Le sujet, la place, les pages, la couleur et l'icône sont au guide, pas à ce qu'il dit : les changer ne demande aucune publication.
+Le sujet, la place, les pages, la couleur, l'icône et les lecteurs sont au guide, pas à ce qu'il dit : les changer ne demande aucune publication.
 
-`draft`, `status`, `pending`, `outdated`, `modified` et `modifiedBy` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
+`draft`, `status`, `pending`, `outdated`, `modified`, `modifiedBy`, `roles`, `users` et `restricted` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
 
 ---
 

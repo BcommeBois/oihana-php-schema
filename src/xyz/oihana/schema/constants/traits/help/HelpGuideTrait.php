@@ -151,6 +151,28 @@ trait HelpGuideTrait
     const string PUBLISHED_BY = 'publishedBy' ;
 
     /**
+     * Whether the guide is kept for the readers it names. It stays so when the last of them is gone : nobody reads it then.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $restricted ;
+     * ```
+     */
+    const string RESTRICTED = 'restricted' ;
+
+    /**
+     * The roles whose holders read the guide : keys, projected arrays or hydrated roles.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $roles ;
+     * ```
+     */
+    const string ROLES = 'roles' ;
+
+    /**
      * The state of the guide, one of {@see \xyz\oihana\schema\enumerations\HelpGuideStatus}.
      *
      * Related model property:
@@ -160,4 +182,15 @@ trait HelpGuideTrait
      * ```
      */
     const string STATUS = 'status' ;
+
+    /**
+     * The accounts that read the guide, beside its roles : keys, projected arrays or hydrated users.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $users ;
+     * ```
+     */
+    const string USERS = 'users' ;
 }

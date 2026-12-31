@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-31** — **Who reads a help guide or a legal text** — feat(help,legal): tell who a guide or a text is for.
+  A help guide was for everybody, a legal text for some roles only, and nothing kept one closed once its last reader was gone.
+
+  - **`help\HelpGuide`** — `$roles` and `$users`, its readers ; `$restricted`, whether it is kept for them ;
+  - **`legal\LegalDocument`** — `$users`, beside `$roles`, and `$restricted`.
+
+  `$restricted` stays true when both lists become empty : the guide, or the text, is for nobody then, never for everybody.
+  The wiki (`wiki/{fr,en}/oihana/help.md` and `legal.md`) says it.
+
 - **2026-12-31** — **A search that no help guide answers** — feat(help): describe a search that no guide answers.
   Someone searched the help, found nothing, and nobody else knew : nothing told which guide to write next.
 

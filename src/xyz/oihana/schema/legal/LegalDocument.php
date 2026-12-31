@@ -8,6 +8,7 @@ use org\schema\creativeWork\DigitalDocument;
 use org\schema\Person;
 
 use xyz\oihana\schema\auth\Role;
+use xyz\oihana\schema\auth\User;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\legal\LegalDocumentTrait;
 use xyz\oihana\schema\traits\HasColor;
@@ -23,7 +24,8 @@ use xyz\oihana\schema\traits\HasIcon;
  *   {@see \xyz\oihana\schema\constants\LegalDocumentType}.
  * - **Its display** : `color` ({@see HasColor}) and `icon`, an image of a media library ({@see HasIcon}). They belong to the
  *   text, not to its versions : changing them changes nothing of what people read.
- * - **What it asks, and of whom** : `agreementType` and `roles`.
+ * - **What it asks, and of whom** : `agreementType` ; everybody, or the holders of its `roles` and its `users` alone. `restricted` tells
+ *   which.
  * - **Its versions** : `currentVersion`, the one in force ; `upcomingVersion`, published for a later date ; `draft`, being
  *   written. The others are read from the versions themselves, whose `isPartOf` is this text.
  * - **What it is for the person who reads** : `agreement`, their last answer ; `pending`, whether it waits for one ; `blocking`,
@@ -117,6 +119,18 @@ class LegalDocument extends DigitalDocument
     public ?bool $pending ;
 
     /**
+     * Whether the text is kept for the people it names : the holders of its `$roles`, and its `$users`.
+     *
+     * It stays so when the last of them is gone. The text is for nobody then, until somebody chooses again : without it, two empty
+     * lists would put before everybody a text that was for a few.
+     *
+     * A text written before this property existed has none : its roles alone tell who it is for.
+     *
+     * @var bool|null
+     */
+    public ?bool $restricted ;
+
+    /**
      * When the text was withdrawn : it asks nothing of anybody any more. Null while it is used.
      *
      * @var string|null
@@ -131,7 +145,7 @@ class LegalDocument extends DigitalDocument
     public null|string|array|Person $retiredBy ;
 
     /**
-     * The roles the text is for : keys, projected arrays or hydrated roles. Null or empty, it is for everybody.
+     * The roles the text is for : keys, projected arrays or hydrated roles. Null or empty, it is for no role in particular.
      *
      * @var array<string|array<string, mixed>|Role>|null
      */
@@ -145,4 +159,13 @@ class LegalDocument extends DigitalDocument
      */
     #[ HydrateWith( LegalDocumentVersion::class ) ]
     public null|string|array|LegalDocumentVersion $upcomingVersion ;
+
+    /**
+     * The accounts the text is for, beside the holders of its roles : keys, projected arrays or hydrated users. Null or empty, none is
+     * named.
+     *
+     * @var array<string|array<string, mixed>|User>|null
+     */
+    #[ HydrateWith( User::class ) ]
+    public ?array $users ;
 }

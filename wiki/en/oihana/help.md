@@ -14,6 +14,7 @@ Reach for these classes when the guides are written in the application, without 
 - hide a guide without losing what it says;
 - go back to a content published before;
 - sort the guides by subject, and tell which pages of the application they are about;
+- keep a guide for some roles or some people;
 - know what people search without finding it.
 
 For a text to read or to accept, whose every version must be kept, see [`legal`](legal.md).
@@ -85,15 +86,17 @@ $guide = new HelpGuide
 | `position` *(inherited)* | Its place in its subject. |
 | `places` | The pages of the application it is about, as the application names them. Empty: none in particular. |
 | `color`, `icon` | Its color (`#RRGGBB`) and its icon, an image of a media library. |
+| `roles`, `users` | The roles and the people who read the guide. Somebody reads it when they hold one of the roles, or when they are named. |
+| `restricted` | Whether the guide is kept for these readers. It stays so when the last of them is gone: nobody reads it then. |
 | `draft` | What is being written, a [`HelpGuideRevision`](#helpguiderevision). |
 | `status` | Its state, a value of [`HelpGuideStatus`](#helpguidestatus). |
 | `pending` | Whether the guide is online with changes to publish. |
 | `outdated` | The languages behind the first one: it was corrected, and they were not. |
 | `modified` *(inherited)*, `modifiedBy` | The date of its last change, and who made it. |
 
-The subject, the place, the pages, the color and the icon belong to the guide, not to what it says: changing them needs no publication.
+The subject, the place, the pages, the color, the icon and the readers belong to the guide, not to what it says: changing them needs no publication.
 
-`draft`, `status`, `pending`, `outdated`, `modified` and `modifiedBy` are for those who write the guides. Keeping them from the readers is up to the application.
+`draft`, `status`, `pending`, `outdated`, `modified`, `modifiedBy`, `roles`, `users` and `restricted` are for those who write the guides. Keeping them from the readers is up to the application.
 
 ---
 

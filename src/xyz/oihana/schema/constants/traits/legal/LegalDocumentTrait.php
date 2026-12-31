@@ -112,6 +112,17 @@ trait LegalDocumentTrait
     const string PENDING = 'pending' ;
 
     /**
+     * Whether the text is kept for the people it names. It stays so when the last of them is gone : it is for nobody then.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?bool $restricted ;
+     * ```
+     */
+    const string RESTRICTED = 'restricted' ;
+
+    /**
      * When the text was withdrawn : it asks nothing of anybody any more. Null while it is used.
      *
      * Related model property:
@@ -134,7 +145,7 @@ trait LegalDocumentTrait
     const string RETIRED_BY = 'retiredBy' ;
 
     /**
-     * The roles the text is for : keys, projected arrays or hydrated roles. Null or empty, it is for everybody.
+     * The roles the text is for : keys, projected arrays or hydrated roles.
      *
      * Related model property:
      *
@@ -154,4 +165,15 @@ trait LegalDocumentTrait
      * ```
      */
     const string UPCOMING_VERSION = 'upcomingVersion' ;
+
+    /**
+     * The accounts the text is for, beside its roles : keys, projected arrays or hydrated users.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $users ;
+     * ```
+     */
+    const string USERS = 'users' ;
 }

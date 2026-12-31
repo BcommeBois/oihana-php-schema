@@ -10,6 +10,8 @@ use oihana\reflect\Reflection;
 use org\schema\constants\Schema;
 use org\schema\creativeWork\DigitalDocument;
 
+use xyz\oihana\schema\auth\Role;
+use xyz\oihana\schema\auth\User;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\enumerations\HelpGuideStatus;
 use xyz\oihana\schema\help\HelpGuide;
@@ -143,7 +145,43 @@ class HelpGuideTest extends TestCase
     }
 
     /**
-     * 🔑 The draft, the state and the last change are not for every reader : what was not read is absent, never null.
+     * 🔑 Read back from a base, who it is for finds its class. A record, which names them by their keys, is kept as it is.
+     *
+     * @throws ReflectionException
+     */
+    public function testWhoItIsForIsHydratedOrKeptByKey(): void
+    {
+        $guide = new Reflection()->hydrate
+        (
+            [
+                HelpGuide::RESTRICTED => true ,
+                HelpGuide::ROLES      => [ [ Schema::NAME => 'editor' ] ] ,
+                HelpGuide::USERS      => [ [ Schema::_KEY => '4242' , Schema::GIVEN_NAME => 'Nadia' ] ] ,
+            ] ,
+            HelpGuide::class
+        );
+
+        $this->assertInstanceOf( HelpGuide::class , $guide );
+        $this->assertTrue( $guide->restricted );
+
+        $this->assertCount( 1 , $guide->roles );
+        $this->assertInstanceOf( Role::class , $guide->roles[ 0 ] );
+        $this->assertSame( 'editor' , $guide->roles[ 0 ]->name );
+
+        $this->assertCount( 1 , $guide->users );
+        $this->assertInstanceOf( User::class , $guide->users[ 0 ] );
+        $this->assertSame( '4242'  , $guide->users[ 0 ]->_key      );
+        $this->assertSame( 'Nadia' , $guide->users[ 0 ]->givenName );
+
+        $record = new Reflection()->hydrate( [ HelpGuide::ROLES => [ '70007' ] , HelpGuide::USERS => [ '4242' ] ] , HelpGuide::class ) ;
+
+        $this->assertInstanceOf( HelpGuide::class , $record );
+        $this->assertSame( [ '70007' ] , $record->roles );
+        $this->assertSame( [ '4242' ]  , $record->users );
+    }
+
+    /**
+     * 🔑 The draft, the state, the last change and who reads it are not for every reader : what was not read is absent, never null.
      */
     public function testWhatWasNotReadIsAbsentOfTheJson(): void
     {
@@ -160,7 +198,10 @@ class HelpGuideTest extends TestCase
             HelpGuide::OUTDATED     ,
             HelpGuide::PENDING      ,
             HelpGuide::PUBLISHED_BY ,
+            HelpGuide::RESTRICTED   ,
+            HelpGuide::ROLES        ,
             HelpGuide::STATUS       ,
+            HelpGuide::USERS        ,
         ];
 
         foreach ( $absent as $property )

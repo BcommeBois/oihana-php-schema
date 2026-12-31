@@ -93,7 +93,8 @@ $agreement = new LegalAgreement
 | `creativeWorkStatus` *(inherited)* | Its state, a value of [`LegalDocumentStatus`](#legaldocumentstatus). |
 | `color`, `icon` | Its color (`#RRGGBB`) and its icon, an image of a media library. They belong to the text, not to its versions: changing them asks nobody to read again. |
 | `agreementType` | What the text asks: to have read it, or to accept it. A value of [`LegalAgreementType`](#lists). |
-| `roles` | The roles it is for. Empty, the text is for everybody. |
+| `roles`, `users` | The roles and the people it is for. When nothing is chosen, the text is for everybody. |
+| `restricted` | Whether the text is kept for these people. It stays so when the last of them is gone: it is for nobody then. |
 | `currentVersion` | The version in force, or nothing when none is. |
 | `upcomingVersion` | The version published for a later date. |
 | `draft` | The version being written. |

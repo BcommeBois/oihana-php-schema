@@ -11,6 +11,8 @@ use org\schema\creativeWork\MediaObject;
 use org\schema\DefinedTerm;
 use org\schema\Person;
 
+use xyz\oihana\schema\auth\Role;
+use xyz\oihana\schema\auth\User;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\help\HelpGuideTrait;
 use xyz\oihana\schema\thesaurus\HelpSubjectTerm;
@@ -31,12 +33,14 @@ use xyz\oihana\schema\traits\HasIcon;
  * - **Where it is shown** : `about`, its subject ; `position`, its place in it ; `places`, the pages of the application it is about ;
  *   `color` ({@see HasColor}) and `icon` ({@see HasIcon}). They belong to the guide, not to what it says : changing them needs no
  *   publication.
+ * - **Who reads it** : everybody, or the holders of its `roles` and its `users` alone. `restricted` tells which. They belong to the guide
+ *   too.
  * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them.
  * - **Where a search found its words** : `match` ({@see HelpGuideMatch}), told in the results of a search only.
  * - **Its state** : `status` and `pending` ; `outdated`, the languages to read again ; `modified` and `modifiedBy` tell who changed it
  *   last.
  *
- * The draft, the state and the last change are for those who write the guides : a reader is told nothing of them.
+ * The draft, the state, the last change and who reads it are for those who write the guides : a reader is told nothing of them.
  *
  * ### Example
  * ```php
@@ -163,9 +167,36 @@ class HelpGuide extends DigitalDocument
     public null|string|array|Person $publishedBy ;
 
     /**
+     * Whether the guide is kept for the readers it names : the holders of its `$roles`, and its `$users`.
+     *
+     * It stays so when the last of them is gone. Nobody reads the guide then, until somebody chooses its readers again : without it,
+     * two empty lists would open to everybody a guide that was kept for a few.
+     *
+     * @var bool|null
+     */
+    public ?bool $restricted ;
+
+    /**
+     * The roles whose holders read the guide : keys, projected arrays or hydrated roles. Null or empty, no role does.
+     *
+     * @var array<string|array<string, mixed>|Role>|null
+     */
+    #[ HydrateWith( Role::class ) ]
+    public ?array $roles ;
+
+    /**
      * The state of the guide, one of {@see \xyz\oihana\schema\enumerations\HelpGuideStatus}.
      *
      * @var string|null
      */
     public ?string $status ;
+
+    /**
+     * The accounts that read the guide, beside the holders of its roles : keys, projected arrays or hydrated users. Null or empty, none is
+     * named.
+     *
+     * @var array<string|array<string, mixed>|User>|null
+     */
+    #[ HydrateWith( User::class ) ]
+    public ?array $users ;
 }
