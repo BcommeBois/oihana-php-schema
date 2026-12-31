@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-31** — **A search that no help guide answers** — feat(help): describe a search that no guide answers.
+  Someone searched the help, found nothing, and nobody else knew : nothing told which guide to write next.
+
+  - **`help\HelpUnansweredSearch`** (new, a `Thing`) — `$search`, the words ; `$count`, how many times they were searched ; `$lastSearched`, the
+    day of the last time ; `$expiresAt`, when it is forgotten. It tells neither who searched nor at what time.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`) says it.
+
 - **2026-12-30** — **A translation of a help guide that is behind** — feat(help): tell which translations of a help guide are behind.
   A guide was corrected in its first language, and nothing told that the others still said what it said before.
 

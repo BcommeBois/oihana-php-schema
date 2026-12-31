@@ -13,7 +13,8 @@ Reach for these classes when the guides are written in the application, without 
 - correct a guide that is online without anybody reading a text half changed;
 - hide a guide without losing what it says;
 - go back to a content published before;
-- sort the guides by subject, and tell which pages of the application they are about.
+- sort the guides by subject, and tell which pages of the application they are about;
+- know what people search without finding it.
 
 For a text to read or to accept, whose every version must be kept, see [`legal`](legal.md).
 
@@ -28,8 +29,9 @@ Every entity exposes `@context = 'https://schema.oihana.xyz'` in the JSON-LD out
 | [`HelpGuide`](../../../src/xyz/oihana/schema/help/HelpGuide.php) | **A guide**: what is online, its draft, its subject and its state. |
 | [`HelpGuideMatch`](../../../src/xyz/oihana/schema/help/HelpGuideMatch.php) | **Where a search found its words**: the step and an extract. |
 | [`HelpGuideRevision`](../../../src/xyz/oihana/schema/help/HelpGuideRevision.php) | **What a guide says at a given moment**: its draft, or a content published before. |
+| [`HelpUnansweredSearch`](../../../src/xyz/oihana/schema/help/HelpUnansweredSearch.php) | **A search without an answer**: the words, and how many times they were searched. |
 
-`HelpGuide` and `HelpGuideRevision` extend `org\schema\creativeWork\DigitalDocument`; `HelpGuideMatch` extends `org\schema\StructuredValue`. The subject of a guide is a [`HelpSubjectTerm`](thesaurus.md).
+`HelpGuide` and `HelpGuideRevision` extend `org\schema\creativeWork\DigitalDocument`; `HelpGuideMatch` extends `org\schema\StructuredValue`, and `HelpUnansweredSearch` extends `org\schema\Thing`. The subject of a guide is a [`HelpSubjectTerm`](thesaurus.md).
 
 ---
 
@@ -132,6 +134,31 @@ A content has neither a number nor a date it comes into force: a guide is correc
 | `medias` | The media this content shows, with their addresses. |
 | `author`, `modified` *(inherited)* | For a draft: who wrote it last, and when. |
 | `datePublished` *(inherited)*, `publishedBy` | For a content that was published: when, and by whom. |
+
+---
+
+## <a id="helpunansweredsearch"></a> `HelpUnansweredSearch`
+
+A search that no guide answers. It shows which guide to write next, or which word an existing guide lacks.
+
+| Property | What it holds |
+|---|---|
+| `search` | The words searched, without the small ones (“how”, “a”), separated by a space. |
+| `count` | How many times they were searched. |
+| `lastSearched` | The day of the last search, without the time. |
+| `expiresAt` | When the search is forgotten, unless somebody makes it again. |
+
+The same words make one search only, even when they are searched a thousand times. It tells neither who searched, nor at what time.
+
+```json
+{
+    "@type"        : "HelpUnansweredSearch" ,
+    "@context"     : "https://schema.oihana.xyz" ,
+    "count"        : 12 ,
+    "lastSearched" : "2030-01-14" ,
+    "search"       : "redo invoice"
+}
+```
 
 ---
 

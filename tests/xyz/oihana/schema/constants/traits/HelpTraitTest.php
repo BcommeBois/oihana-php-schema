@@ -10,9 +10,11 @@ use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\help\HelpGuideMatchTrait;
 use xyz\oihana\schema\constants\traits\help\HelpGuideRevisionTrait;
 use xyz\oihana\schema\constants\traits\help\HelpGuideTrait;
+use xyz\oihana\schema\constants\traits\help\HelpUnansweredSearchTrait;
 use xyz\oihana\schema\help\HelpGuide;
 use xyz\oihana\schema\help\HelpGuideMatch;
 use xyz\oihana\schema\help\HelpGuideRevision;
+use xyz\oihana\schema\help\HelpUnansweredSearch;
 
 class HelpTraitTest extends TestCase
 {
@@ -23,9 +25,10 @@ class HelpTraitTest extends TestCase
     {
         return
         [
-            'guide'    => [ HelpGuideTrait::class         , HelpGuide::class         ] ,
-            'match'    => [ HelpGuideMatchTrait::class    , HelpGuideMatch::class    ] ,
-            'revision' => [ HelpGuideRevisionTrait::class , HelpGuideRevision::class ] ,
+            'guide'    => [ HelpGuideTrait::class            , HelpGuide::class            ] ,
+            'match'    => [ HelpGuideMatchTrait::class       , HelpGuideMatch::class       ] ,
+            'revision' => [ HelpGuideRevisionTrait::class    , HelpGuideRevision::class    ] ,
+            'search'   => [ HelpUnansweredSearchTrait::class , HelpUnansweredSearch::class ] ,
         ];
     }
 
