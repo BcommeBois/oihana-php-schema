@@ -92,11 +92,12 @@ $guide = new HelpGuide
 | `status` | Son état, une valeur de [`HelpGuideStatus`](#helpguidestatus). |
 | `pending` | Dit si le guide est en ligne avec des changements à publier. |
 | `outdated` | Les langues en retard sur la première : elle a été corrigée, et elles non. |
+| `buttons` | Les boutons de l'application que montre le texte en ligne, toutes langues réunies, avec les noms que l'application leur donne. Un bouton a pu quitter l'application depuis : en comparant cette liste avec la sienne, elle trouve les guides à corriger. |
 | `modified` *(héritée)*, `modifiedBy` | La date de son dernier changement, et son auteur. |
 
 Le sujet, la place, les pages, la couleur, l'icône et les lecteurs sont au guide, pas à ce qu'il dit : les changer ne demande aucune publication.
 
-`draft`, `status`, `pending`, `outdated`, `modified`, `modifiedBy`, `roles`, `users` et `restricted` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
+`draft`, `status`, `pending`, `outdated`, `buttons`, `modified`, `modifiedBy`, `roles`, `users` et `restricted` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
 
 ---
 

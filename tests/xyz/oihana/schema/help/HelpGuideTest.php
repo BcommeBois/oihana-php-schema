@@ -40,6 +40,7 @@ class HelpGuideTest extends TestCase
         (
             [
                 HelpGuide::ABOUT       => [ Schema::NAME => 'selling' , HelpSubjectTerm::POSITION => 1 ] ,
+                HelpGuide::BUTTONS     => [ 'basket.add' , 'basket.quote' ] ,
                 HelpGuide::COLOR       => '#22C55E' ,
                 HelpGuide::DRAFT       => [ Schema::ALTERNATE_NAME => [ 'fr' => 'Faire un devis' ] ] ,
                 HelpGuide::ICON        => [ Schema::NAME => 'basket.svg' ] ,
@@ -56,14 +57,15 @@ class HelpGuideTest extends TestCase
         );
 
         $this->assertInstanceOf( HelpGuide::class , $guide );
-        $this->assertSame( 'from-basket-to-quote'     , $guide->name          );
-        $this->assertSame( $title                     , $guide->alternateName );
-        $this->assertSame( '#22C55E'                  , $guide->color         );
-        $this->assertSame( '4242'                     , $guide->modifiedBy    );
-        $this->assertSame( [ 'en' ]                   , $guide->outdated      );
-        $this->assertSame( [ 'basket' , 'quotes' ]    , $guide->places        );
-        $this->assertSame( 2                          , $guide->position      );
-        $this->assertSame( HelpGuideStatus::PUBLISHED , $guide->status        );
+        $this->assertSame( 'from-basket-to-quote'            , $guide->name          );
+        $this->assertSame( $title                            , $guide->alternateName );
+        $this->assertSame( [ 'basket.add' , 'basket.quote' ] , $guide->buttons       );
+        $this->assertSame( '#22C55E'                         , $guide->color         );
+        $this->assertSame( '4242'                            , $guide->modifiedBy    );
+        $this->assertSame( [ 'en' ]                          , $guide->outdated      );
+        $this->assertSame( [ 'basket' , 'quotes' ]           , $guide->places        );
+        $this->assertSame( 2                                 , $guide->position      );
+        $this->assertSame( HelpGuideStatus::PUBLISHED        , $guide->status        );
         $this->assertTrue( $guide->pending );
 
         $this->assertInstanceOf( HelpSubjectTerm::class , $guide->about );
@@ -181,7 +183,8 @@ class HelpGuideTest extends TestCase
     }
 
     /**
-     * 🔑 The draft, the state, the last change and who reads it are not for every reader : what was not read is absent, never null.
+     * 🔑 The draft, the state, the buttons, the last change and who reads it are not for every reader : what was not read is absent,
+     * never null.
      */
     public function testWhatWasNotReadIsAbsentOfTheJson(): void
     {
@@ -189,6 +192,7 @@ class HelpGuideTest extends TestCase
 
         $absent =
         [
+            HelpGuide::BUTTONS      ,
             HelpGuide::COLOR        ,
             HelpGuide::DRAFT        ,
             HelpGuide::ICON         ,

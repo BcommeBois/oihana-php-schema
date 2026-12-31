@@ -30,6 +30,17 @@ trait HelpGuideTrait
     const string ABOUT = 'about' ;
 
     /**
+     * The buttons of the application that what is online shows, as the application names them.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $buttons ;
+     * ```
+     */
+    const string BUTTONS = 'buttons' ;
+
+    /**
      * The color a user interface shows the guide with, a `#RRGGBB` string.
      *
      * Related model property:

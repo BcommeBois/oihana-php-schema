@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2026-12-31** — **The buttons a help guide shows** — feat(help): tell the buttons a guide shows.
+  The text of a guide shows buttons of the application. When one of them left the application, nothing told which guides still showed it.
+
+  - **`help\HelpGuide`** — `$buttons`, the names of the buttons that what is online shows.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`) says it.
+
 - **2026-12-31** — **Who reads a help guide or a legal text** — feat(help,legal): tell who a guide or a text is for.
   A help guide was for everybody, a legal text for some roles only, and nothing kept one closed once its last reader was gone.
 

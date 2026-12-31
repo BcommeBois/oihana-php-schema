@@ -35,12 +35,14 @@ use xyz\oihana\schema\traits\HasIcon;
  *   publication.
  * - **Who reads it** : everybody, or the holders of its `roles` and its `users` alone. `restricted` tells which. They belong to the guide
  *   too.
- * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them.
+ * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them ; `buttons`, the buttons of
+ *   the application it names.
  * - **Where a search found its words** : `match` ({@see HelpGuideMatch}), told in the results of a search only.
  * - **Its state** : `status` and `pending` ; `outdated`, the languages to read again ; `modified` and `modifiedBy` tell who changed it
  *   last.
  *
- * The draft, the state, the last change and who reads it are for those who write the guides : a reader is told nothing of them.
+ * The draft, the state, the buttons, the last change and who reads it are for those who write the guides : a reader is told nothing of
+ * them.
  *
  * ### Example
  * ```php
@@ -87,6 +89,16 @@ class HelpGuide extends DigitalDocument
      */
     #[ HydrateWith( HelpSubjectTerm::class ) ]
     public string|object|array|null $about ;
+
+    /**
+     * The buttons of the application that what is online shows, in all its languages, as the application names them. Null or empty, it
+     * shows none.
+     *
+     * A button may have left the application since : comparing this list with its own, the application finds the guides to correct.
+     *
+     * @var list<string>|null
+     */
+    public ?array $buttons ;
 
     /**
      * What is being written, never shown to the readers : a projected array or a hydrated revision. Null when nothing is.
