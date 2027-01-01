@@ -12,6 +12,7 @@ use org\schema\creativeWork\DigitalDocument;
 
 use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\auth\User;
+use xyz\oihana\schema\business\UserProfile;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\enumerations\HelpGuideStatus;
 use xyz\oihana\schema\help\HelpGuide;
@@ -156,6 +157,7 @@ class HelpGuideTest extends TestCase
         $guide = new Reflection()->hydrate
         (
             [
+                HelpGuide::PROFILES   => [ [ Schema::_KEY => '4101' , Schema::NAME => 'Seller' , UserProfile::COLOR => '#2E7D32' ] ] ,
                 HelpGuide::RESTRICTED => true ,
                 HelpGuide::ROLES      => [ [ Schema::NAME => 'editor' ] ] ,
                 HelpGuide::USERS      => [ [ Schema::_KEY => '4242' , Schema::GIVEN_NAME => 'Nadia' ] ] ,
@@ -166,6 +168,12 @@ class HelpGuideTest extends TestCase
         $this->assertInstanceOf( HelpGuide::class , $guide );
         $this->assertTrue( $guide->restricted );
 
+        $this->assertCount( 1 , $guide->profiles );
+        $this->assertInstanceOf( UserProfile::class , $guide->profiles[ 0 ] );
+        $this->assertSame( '4101'    , $guide->profiles[ 0 ]->_key  );
+        $this->assertSame( 'Seller'  , $guide->profiles[ 0 ]->name  );
+        $this->assertSame( '#2E7D32' , $guide->profiles[ 0 ]->color );
+
         $this->assertCount( 1 , $guide->roles );
         $this->assertInstanceOf( Role::class , $guide->roles[ 0 ] );
         $this->assertSame( 'editor' , $guide->roles[ 0 ]->name );
@@ -175,11 +183,12 @@ class HelpGuideTest extends TestCase
         $this->assertSame( '4242'  , $guide->users[ 0 ]->_key      );
         $this->assertSame( 'Nadia' , $guide->users[ 0 ]->givenName );
 
-        $record = new Reflection()->hydrate( [ HelpGuide::ROLES => [ '70007' ] , HelpGuide::USERS => [ '4242' ] ] , HelpGuide::class ) ;
+        $record = new Reflection()->hydrate( [ HelpGuide::PROFILES => [ '4101' ] , HelpGuide::ROLES => [ '70007' ] , HelpGuide::USERS => [ '4242' ] ] , HelpGuide::class ) ;
 
         $this->assertInstanceOf( HelpGuide::class , $record );
-        $this->assertSame( [ '70007' ] , $record->roles );
-        $this->assertSame( [ '4242' ]  , $record->users );
+        $this->assertSame( [ '4101' ]  , $record->profiles );
+        $this->assertSame( [ '70007' ] , $record->roles    );
+        $this->assertSame( [ '4242' ]  , $record->users    );
     }
 
     /**
@@ -201,6 +210,7 @@ class HelpGuideTest extends TestCase
             HelpGuide::MODIFIED_BY  ,
             HelpGuide::OUTDATED     ,
             HelpGuide::PENDING      ,
+            HelpGuide::PROFILES     ,
             HelpGuide::PUBLISHED_BY ,
             HelpGuide::RESTRICTED   ,
             HelpGuide::ROLES        ,

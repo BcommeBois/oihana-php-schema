@@ -86,7 +86,7 @@ $guide = new HelpGuide
 | `position` *(héritée)* | Sa place dans son sujet. |
 | `places` | Les pages de l'application concernées, avec les noms que l'application leur donne. Vide : aucune en particulier. |
 | `color`, `icon` | Sa couleur (`#RRGGBB`) et son icône, une image d'une médiathèque. |
-| `roles`, `users` | Les rôles et les personnes qui lisent le guide. Une personne le lit si elle a un des rôles, ou si elle est nommée. |
+| `profiles`, `roles`, `users` | Les [profils](business.md), les rôles et les personnes qui lisent le guide. Une personne le lit si elle correspond à un des profils, si elle a un des rôles, ou si elle est nommée. Elle correspond à un profil quand son compte porte le rôle du profil **et** est relié à une fiche du type attendu. |
 | `restricted` | Dit si le guide est réservé à ces lecteurs. Il le reste quand le dernier d'entre eux disparaît : personne ne le lit alors. |
 | `draft` | Ce qui est en cours d'écriture, un [`HelpGuideRevision`](#helpguiderevision). |
 | `status` | Son état, une valeur de [`HelpGuideStatus`](#helpguidestatus). |
@@ -97,7 +97,7 @@ $guide = new HelpGuide
 
 Le sujet, la place, les pages, la couleur, l'icône et les lecteurs sont au guide, pas à ce qu'il dit : les changer ne demande aucune publication.
 
-`draft`, `status`, `pending`, `outdated`, `buttons`, `modified`, `modifiedBy`, `roles`, `users` et `restricted` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
+`draft`, `status`, `pending`, `outdated`, `buttons`, `modified`, `modifiedBy`, `profiles`, `roles`, `users` et `restricted` sont pour les personnes qui écrivent les guides. C'est à l'application de ne pas les donner aux lecteurs.
 
 ---
 

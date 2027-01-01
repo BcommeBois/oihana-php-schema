@@ -86,7 +86,7 @@ $guide = new HelpGuide
 | `position` *(inherited)* | Its place in its subject. |
 | `places` | The pages of the application it is about, as the application names them. Empty: none in particular. |
 | `color`, `icon` | Its color (`#RRGGBB`) and its icon, an image of a media library. |
-| `roles`, `users` | The roles and the people who read the guide. Somebody reads it when they hold one of the roles, or when they are named. |
+| `profiles`, `roles`, `users` | The [profiles](business.md), the roles and the people who read the guide. Somebody reads it when they are of one of the profiles, when they hold one of the roles, or when they are named. They are of a profile when their account holds its role **and** is linked to a person of the expected type. |
 | `restricted` | Whether the guide is kept for these readers. It stays so when the last of them is gone: nobody reads it then. |
 | `draft` | What is being written, a [`HelpGuideRevision`](#helpguiderevision). |
 | `status` | Its state, a value of [`HelpGuideStatus`](#helpguidestatus). |
@@ -97,7 +97,7 @@ $guide = new HelpGuide
 
 The subject, the place, the pages, the color, the icon and the readers belong to the guide, not to what it says: changing them needs no publication.
 
-`draft`, `status`, `pending`, `outdated`, `buttons`, `modified`, `modifiedBy`, `roles`, `users` and `restricted` are for those who write the guides. Keeping them from the readers is up to the application.
+`draft`, `status`, `pending`, `outdated`, `buttons`, `modified`, `modifiedBy`, `profiles`, `roles`, `users` and `restricted` are for those who write the guides. Keeping them from the readers is up to the application.
 
 ---
 

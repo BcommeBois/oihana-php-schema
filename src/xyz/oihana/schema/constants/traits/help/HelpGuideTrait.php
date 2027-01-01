@@ -151,6 +151,17 @@ trait HelpGuideTrait
     const string PLACES = 'places' ;
 
     /**
+     * The profiles of accounts that read the guide : keys, projected arrays or hydrated profiles.
+     *
+     * Related model property:
+     *
+     * ```php
+     * public ?array $profiles ;
+     * ```
+     */
+    const string PROFILES = 'profiles' ;
+
+    /**
      * Who published what the guide says now : a key, a projected array or a person. The date is `datePublished`.
      *
      * Related model property:
@@ -195,7 +206,7 @@ trait HelpGuideTrait
     const string STATUS = 'status' ;
 
     /**
-     * The accounts that read the guide, beside its roles : keys, projected arrays or hydrated users.
+     * The accounts that read the guide, beside its profiles and its roles : keys, projected arrays or hydrated users.
      *
      * Related model property:
      *

@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Added
 
+- **2027-01-01** — **The profiles that read a help guide** — feat(help): tell the profiles a guide is for.
+  A guide was kept for roles and people. A role alone does not tell those who hold it and are linked to a seller, for instance.
+
+  - **`help\HelpGuide`** — `$profiles`, the profiles of accounts that read it, beside `$roles` and `$users`.
+
+  The wiki (`wiki/{fr,en}/oihana/help.md`) says it.
+
 - **2026-12-31** — **The buttons a help guide shows** — feat(help): tell the buttons a guide shows.
   The text of a guide shows buttons of the application. When one of them left the application, nothing told which guides still showed it.
 

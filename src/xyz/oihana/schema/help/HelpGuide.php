@@ -13,6 +13,7 @@ use org\schema\Person;
 
 use xyz\oihana\schema\auth\Role;
 use xyz\oihana\schema\auth\User;
+use xyz\oihana\schema\business\UserProfile;
 use xyz\oihana\schema\constants\Oihana;
 use xyz\oihana\schema\constants\traits\help\HelpGuideTrait;
 use xyz\oihana\schema\thesaurus\HelpSubjectTerm;
@@ -33,8 +34,8 @@ use xyz\oihana\schema\traits\HasIcon;
  * - **Where it is shown** : `about`, its subject ; `position`, its place in it ; `places`, the pages of the application it is about ;
  *   `color` ({@see HasColor}) and `icon` ({@see HasIcon}). They belong to the guide, not to what it says : changing them needs no
  *   publication.
- * - **Who reads it** : everybody, or the holders of its `roles` and its `users` alone. `restricted` tells which. They belong to the guide
- *   too.
+ * - **Who reads it** : everybody, or those of its `profiles`, the holders of its `roles` and its `users` alone. `restricted` tells which.
+ *   They belong to the guide too.
  * - **What it shows** : `medias`, the images its content names, with the addresses where a reader finds them ; `buttons`, the buttons of
  *   the application it names.
  * - **Where a search found its words** : `match` ({@see HelpGuideMatch}), told in the results of a search only.
@@ -172,6 +173,16 @@ class HelpGuide extends DigitalDocument
     public ?array $places ;
 
     /**
+     * The profiles of accounts that read the guide : keys, projected arrays or hydrated profiles. Null or empty, no profile does.
+     *
+     * An account is of a profile when it holds its role and is linked to a person of the type it expects.
+     *
+     * @var array<string|array<string, mixed>|UserProfile>|null
+     */
+    #[ HydrateWith( UserProfile::class ) ]
+    public ?array $profiles ;
+
+    /**
      * Who published what the guide says now : a key, a projected array or a person. The date is `datePublished`.
      *
      * @var string|array<string, mixed>|Person|null
@@ -179,10 +190,10 @@ class HelpGuide extends DigitalDocument
     public null|string|array|Person $publishedBy ;
 
     /**
-     * Whether the guide is kept for the readers it names : the holders of its `$roles`, and its `$users`.
+     * Whether the guide is kept for the readers it names : those of its `$profiles`, the holders of its `$roles`, and its `$users`.
      *
      * It stays so when the last of them is gone. Nobody reads the guide then, until somebody chooses its readers again : without it,
-     * two empty lists would open to everybody a guide that was kept for a few.
+     * empty lists would open to everybody a guide that was kept for a few.
      *
      * @var bool|null
      */
@@ -204,8 +215,8 @@ class HelpGuide extends DigitalDocument
     public ?string $status ;
 
     /**
-     * The accounts that read the guide, beside the holders of its roles : keys, projected arrays or hydrated users. Null or empty, none is
-     * named.
+     * The accounts that read the guide, beside its profiles and its roles : keys, projected arrays or hydrated users. Null or empty, none
+     * is named.
      *
      * @var array<string|array<string, mixed>|User>|null
      */
